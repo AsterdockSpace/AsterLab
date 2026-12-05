@@ -1,0 +1,32 @@
+{
+  "format": "wormlab.gamepad/1",
+  "status": "placeholder_pending_operator_trials",
+  "sticks": {
+    "left_y": "move_x",
+    "left_x": "-move_y",
+    "right_y": "move_z",
+    "right_x": "-turn_z"
+  },
+  "sticks_turning": {
+    "left_y": "turn_y",
+    "left_x": "turn_x",
+    "right_y": "move_z",
+    "right_x": "-turn_z"
+  },
+  "buttons": {
+    "a": "dock",
+    "b": "hold",
+    "y": "resume",
+    "x": "assist",
+    "lb": "turn",
+    "rb": "fine",
+    "rt": "takeover",
+    "dpad_up": "faster",
+    "dpad_down": "slower",
+    "start": "frame"
+  },
+  "speed_m_s": 0.05,
+  "turn_deg_s": 15,
+  "fine": 0.2,
+  "deadzone": 0.15
+}

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>策略闭环：观测包送给策略，动作块逐个变成意图并经过控制器的检查</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8553d"/></marker>
+</defs>
+<rect width="960" height="400" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+<g font-size="13" fill="#1d2b3a" text-anchor="middle">
+<!-- policy side -->
+<rect x="30" y="40" width="200" height="130" rx="8" fill="#fff7e6" stroke="#d99a2b"/>
+<text x="130" y="64" font-weight="600">策略（独立进程或机器）</text>
+<text x="130" y="88" font-size="12" fill="#6b7a8c">模型，或脚本替身</text>
+<text x="130" y="112" font-size="12" fill="#6b7a8c">POST /reset　任务</text>
+<text x="130" y="130" font-size="12" fill="#6b7a8c">POST /act　观测包 → 动作块</text>
+<text x="130" y="152" font-size="12" fill="#6b7a8c">wormlab.policy/1</text>
+
+<!-- wormlab side -->
+<rect x="300" y="30" width="630" height="340" rx="10" fill="none" stroke="#c9d3de" stroke-dasharray="6 5"/>
+<text x="356" y="52" font-size="12" fill="#6b7a8c">WormLab</text>
+
+<rect x="330" y="70" width="170" height="80" rx="8" fill="#ffffff" stroke="#1d2b3a"/>
+<text x="415" y="94" font-weight="600">技能 follow_policy</text>
+<text x="415" y="114" font-size="12" fill="#6b7a8c">每 0.1 s 取一个动作</text>
+<text x="415" y="132" font-size="12" fill="#6b7a8c">动作块用完再问一次</text>
+
+<rect x="560" y="70" width="150" height="80" rx="8" fill="#ffffff" stroke="#c9d3de"/>
+<text x="635" y="94">格式检查</text>
+<text x="635" y="114" font-size="12" fill="#6b7a8c">六个有限数</text>
+<text x="635" y="132" font-size="12" fill="#6b7a8c">一步不超过 50 mm、20°</text>
+
+<rect x="560" y="200" width="150" height="90" rx="8" fill="#e2f3ec" stroke="#2f8f6b"/>
+<text x="635" y="224" font-weight="600">Controller.submit</text>
+<text x="635" y="244" font-size="12" fill="#2f8f6b">限位 · 间隙 · 对接门控</text>
+<text x="635" y="262" font-size="12" fill="#6b7a8c">EndPose / Transfer</text>
+<text x="635" y="280" font-size="12" fill="#6b7a8c">来源 policy:&lt;名称&gt;</text>
+
+<rect x="770" y="200" width="140" height="90" rx="8" fill="#ffffff" stroke="#c9d3de"/>
+<text x="840" y="232">后端</text>
+<text x="840" y="252" font-size="12" fill="#6b7a8c">仿真</text>
+<text x="840" y="270" font-size="12" fill="#6b7a8c">真机（阶段 6）</text>
+
+<rect x="330" y="200" width="170" height="90" rx="8" fill="#ffffff" stroke="#c9d3de"/>
+<text x="415" y="224">观测包</text>
+<text x="415" y="244" font-size="12" fill="#6b7a8c">任务 · 观测字段</text>
+<text x="415" y="262" font-size="12" fill="#6b7a8c">末端相机画面</text>
+<text x="415" y="280" font-size="12" fill="#6b7a8c">与录制用同一份数据</text>
+
+<rect x="330" y="316" width="170" height="40" rx="8" fill="#ffffff" stroke="#c8553d"/>
+<text x="415" y="341" fill="#c8553d">连续被拒 → 刹停，交还</text>
+<rect x="560" y="316" width="150" height="40" rx="8" fill="#ffffff" stroke="#d99a2b"/>
+<text x="635" y="341">人工接管：策略等待</text>
+</g>
+<g stroke="#1d2b3a" stroke-width="1.4" fill="none">
+<path d="M330 96 L230 96" marker-end="url(#a)"/><path d="M230 128 L330 128" marker-end="url(#a)"/>
+<path d="M500 110 L560 110" marker-end="url(#a)"/><path d="M635 150 L635 200" marker-end="url(#a)"/>
+<path d="M710 245 L770 245" marker-end="url(#a)"/>
+<path d="M840 290 L840 304 L415 304 L415 290" marker-end="url(#a)"/>
+<path d="M415 200 L415 150" marker-end="url(#a)"/>
+<path d="M560 268 L520 268 L520 336 L500 336" stroke="#c8553d" marker-end="url(#r)"/>
+</g>
+<g font-size="11" fill="#6b7a8c">
+<text x="238" y="90">观测包</text><text x="238" y="144">动作块</text><text x="526" y="262" fill="#c8553d">拒绝</text><text x="716" y="238">指令</text><text x="600" y="300">状态与画面</text>
+</g>
+</svg>

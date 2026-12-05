@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 230" width="960" height="230" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>取解流程：多起点、下滑、排序、精修</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C5B56"/></marker></defs>
+<rect width="960" height="230" rx="10" fill="#FAF9F5" stroke="#D8D6CE"/>
+<rect x="24.0" y="56.0" width="160.0" height="84.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="104.0" y="95.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">19 个起点</text>
+<text x="104.0" y="112.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">当前姿态 · 平面化 · 翻面</text>
+<text x="104.0" y="127.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">16 个标准拱形</text>
+<line x1="184.0" y1="98.0" x2="210.0" y2="98.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="210.0" y="56.0" width="160.0" height="84.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="290.0" y="95.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">到达目标</text>
+<text x="290.0" y="112.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">阻尼最小二乘</text>
+<text x="290.0" y="127.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">去重（差 5° 以内合并）</text>
+<line x1="370.0" y1="98.0" x2="396.0" y2="98.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="396.0" y="56.0" width="160.0" height="84.0" rx="6" fill="#fff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="476.0" y="95.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">沿零空间下滑</text>
+<text x="476.0" y="112.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">末端不动，代价下降</text>
+<text x="476.0" y="127.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">牛顿步，逐步拉回目标</text>
+<line x1="556.0" y1="98.0" x2="582.0" y2="98.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="582.0" y="56.0" width="160.0" height="84.0" rx="6" fill="#fff" stroke="#d9822b" stroke-width="1"/>
+<text x="662.0" y="95.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">按代价排序</text>
+<text x="662.0" y="112.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">同一极小点合并</text>
+<text x="662.0" y="127.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">从好到差</text>
+<line x1="742.0" y1="98.0" x2="768.0" y2="98.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="768.0" y="56.0" width="160.0" height="84.0" rx="6" fill="#fff" stroke="#17877f" stroke-width="1"/>
+<text x="848.0" y="95.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">精修与复核</text>
+<text x="848.0" y="112.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">续解到 1e-7 m</text>
+<text x="848.0" y="127.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">限位 + 间隙检查</text>
+<text x="480.0" y="34.0" font-size="13" text-anchor="middle" fill="#5C5B56" font-weight="400">Posture.solutions(target)：对一个目标约 0.15 s</text>
+<path d="M400 200 C 440 168, 500 172, 560 200" fill="none" stroke="#7a5bb5" stroke-width="2"/>
+<circle cx="416.0" cy="190.0" r="4" fill="#7a5bb5" stroke="none" stroke-width="1"/>
+<circle cx="480.0" cy="177.0" r="5" fill="#fff" stroke="#7a5bb5" stroke-width="2"/>
+<path d="M420 186 Q446 174 470 177" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="580.0" y="188.0" font-size="11" text-anchor="start" fill="#5C5B56" font-weight="400">曲线：满足同一末端位姿的一族解（冗余自由度）</text>
+<text x="580.0" y="206.0" font-size="11" text-anchor="start" fill="#5C5B56" font-weight="400">空心点：这一族里代价最低的位置</text>
+</svg>

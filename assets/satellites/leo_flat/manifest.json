@@ -1,0 +1,23 @@
+{
+  "schema": "wormlab.asset/1",
+  "id": "leo_flat",
+  "name": "小型互联网卫星（平板式）",
+  "class": "internet_small",
+  "note": "演示用占位资产。平板式本体，底面是平板天线，单侧一副大太阳翼；顶面一排五个锚点，两个工具座、一副可展开的副翼，以及工作位、备件位、停放位三个模块槽位和两个模块。",
+  "camera": {
+    "lookat": [
+      0,
+      0.6,
+      0
+    ],
+    "distance": 6.6,
+    "azimuth": 135,
+    "elevation": -28
+  },
+  "files": {
+    "shape": "shape.json",
+    "mass": "mass.json",
+    "interfaces": "interfaces.json",
+    "moving": "moving.json"
+  }
+}

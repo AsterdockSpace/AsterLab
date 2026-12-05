@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC','Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#ffffff" fill-opacity="0.07"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#f2f2f6" stroke-opacity="0.32" stroke-width="1"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8fbfac"/></marker>
+  </defs>
+  <rect width="1000" height="600" fill="#050506"/>
+  <rect width="1000" height="600" fill="url(#dots)"/>
+
+  <text x="40" y="46" fill="#8a8a92" font-size="12" letter-spacing="4" font-family="'SF Mono',Menlo,Consolas,monospace">ASTERLAB · CONTROL STACK AND TOOLCHAIN</text>
+  <text x="40" y="78" fill="#f2f2f6" font-size="24" font-weight="300" letter-spacing="1">米级交给几何，最后 120 毫米交给策略，一切经安全壳裁决</text>
+
+  <!-- six layers -->
+  <g font-size="14">
+    <g transform="translate(40,112)">
+      <rect width="560" height="58" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><rect width="56" height="58" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24"/>
+      <text x="28" y="35" text-anchor="middle" fill="#f2f2f6" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L5</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15">任务编排</text><text x="76" y="46" fill="#8a8a92" font-size="12.5">把任务拆成技能；只下达技能请求，不给关节角</text>
+      <text x="544" y="35" text-anchor="end" fill="#8a8a92" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">事件触发</text>
+    </g>
+    <g transform="translate(40,178)">
+      <rect width="560" height="58" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><rect width="56" height="58" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24"/>
+      <text x="28" y="35" text-anchor="middle" fill="#f2f2f6" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L4</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15">感知</text><text x="76" y="46" fill="#8a8a92" font-size="12.5">末端相机识别锚点；未经实测的锚点不参与自动对接</text>
+      <text x="544" y="35" text-anchor="end" fill="#8a8a92" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">10–30 Hz</text>
+    </g>
+    <g transform="translate(40,244)">
+      <rect width="560" height="58" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><rect width="56" height="58" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24"/>
+      <text x="28" y="35" text-anchor="middle" fill="#f2f2f6" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L3</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15">规划与动量</text><text x="76" y="46" fill="#8a8a92" font-size="12.5">七轴逆解、无碰撞路径；预估并补偿自由漂浮基座的扰动</text>
+      <text x="544" y="35" text-anchor="end" fill="#8a8a92" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">按需</text>
+    </g>
+    <g transform="translate(40,310)">
+      <rect width="560" height="58" fill="#8fbfac" fill-opacity="0.1" stroke="#8fbfac" stroke-opacity="0.8"/><rect width="56" height="58" fill="#8fbfac"/>
+      <text x="28" y="35" text-anchor="middle" fill="#0a0a0a" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L2</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15" font-weight="500">局部策略</text><text x="76" y="46" fill="#c6c6cc" font-size="12.5">只管最后 120 mm；模型在独立进程里，被拒的动作不执行</text>
+      <text x="544" y="35" text-anchor="end" fill="#8fbfac" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">10 Hz</text>
+    </g>
+    <g transform="translate(40,376)">
+      <rect width="560" height="58" fill="#ffffff" fill-opacity="0.04" stroke="#f2f2f6" stroke-opacity="0.7"/><rect width="56" height="58" fill="url(#hatch)" stroke="#f2f2f6" stroke-opacity="0.7"/>
+      <text x="28" y="35" text-anchor="middle" fill="#f2f2f6" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L1</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15" font-weight="500">安全壳与控制器</text><text x="76" y="46" fill="#c6c6cc" font-size="12.5">全部请求的唯一入口；绝不释放唯一的支撑端</text>
+      <text x="544" y="35" text-anchor="end" fill="#f2f2f6" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">100 Hz</text>
+    </g>
+    <g transform="translate(40,442)">
+      <rect width="560" height="58" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><rect width="56" height="58" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.24"/>
+      <text x="28" y="35" text-anchor="middle" fill="#f2f2f6" font-weight="600" font-family="'SF Mono',Menlo,Consolas,monospace">L0</text>
+      <text x="76" y="26" fill="#f2f2f6" font-size="15">伺服与后端</text><text x="76" y="46" fill="#8a8a92" font-size="12.5">急停是刹停并保持，不释放力矩</text>
+      <text x="544" y="35" text-anchor="end" fill="#8a8a92" font-size="12" font-family="'SF Mono',Menlo,Consolas,monospace">200–500 Hz</text>
+    </g>
+  </g>
+
+  <!-- backends -->
+  <g transform="translate(40,520)" font-size="13.5">
+    <text y="20" fill="#8a8a92" font-size="11" letter-spacing="2" font-family="'SF Mono',Menlo,Consolas,monospace">ONE BACKEND INTERFACE</text>
+    <rect x="232" y="0" width="112" height="32" fill="none" stroke="#ffffff" stroke-opacity="0.24"/><text x="288" y="21" text-anchor="middle" fill="#f2f2f6">MuJoCo 仿真</text>
+    <rect x="356" y="0" width="112" height="32" fill="none" stroke="#ffffff" stroke-opacity="0.24"/><text x="412" y="21" text-anchor="middle" fill="#f2f2f6">带误差实验台</text>
+    <rect x="480" y="0" width="120" height="32" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-dasharray="4 3"/><text x="540" y="21" text-anchor="middle" fill="#c6c6cc">真机九轴</text>
+  </g>
+
+  <!-- toolchain -->
+  <line x1="640" y1="112" x2="640" y2="552" stroke="#ffffff" stroke-opacity="0.24"/>
+  <text x="680" y="126" fill="#8a8a92" font-size="11" letter-spacing="2" font-family="'SF Mono',Menlo,Consolas,monospace">python -m wormlab.cli</text>
+  <g font-size="13">
+    <g transform="translate(680,144)"><rect width="280" height="62" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><text x="16" y="26" fill="#8fbfac" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14">asset</text><text x="16" y="47" fill="#c6c6cc">STEP / GLB 导入、锚点排布、通道校核</text></g>
+    <g transform="translate(680,216)"><rect width="280" height="62" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><text x="16" y="26" fill="#8fbfac" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14">data</text><text x="16" y="47" fill="#c6c6cc">批量示范、遥操作录制、LeRobot 导出</text></g>
+    <g transform="translate(680,288)"><rect width="280" height="62" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><text x="16" y="26" fill="#8fbfac" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14">train</text><text x="16" y="47" fill="#c6c6cc">训练预设、日志诊断、策略服务</text></g>
+    <g transform="translate(680,360)"><rect width="280" height="62" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><text x="16" y="26" fill="#8fbfac" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14">eval</text><text x="16" y="47" fill="#c6c6cc">4 星 13 用例基准、无辅助闭环评测</text></g>
+    <g transform="translate(680,432)"><rect width="280" height="62" fill="#09090b" stroke="#ffffff" stroke-opacity="0.24"/><text x="16" y="26" fill="#8fbfac" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14">ops</text><text x="16" y="47" fill="#c6c6cc">任务执行、星地演练、实验台标定</text></g>
+  </g>
+  <text x="680" y="524" fill="#8a8a92" font-size="12.5">人与 AI Agent 用的是同一套命令</text>
+  <text x="680" y="544" fill="#8a8a92" font-size="12.5">Agent Skills 在 .agents/skills/</text>
+</svg>

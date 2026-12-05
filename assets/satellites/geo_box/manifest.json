@@ -1,0 +1,23 @@
+{
+  "schema": "wormlab.asset/1",
+  "id": "geo_box",
+  "name": "通信卫星（箱式）",
+  "class": "communications",
+  "note": "演示用占位资产。箱式本体，南北两侧各一副太阳翼，东西两面各一个抛物面天线；顶面三乘三共九个锚点。",
+  "camera": {
+    "lookat": [
+      0,
+      0,
+      -0.6
+    ],
+    "distance": 10.5,
+    "azimuth": 140,
+    "elevation": -22
+  },
+  "files": {
+    "shape": "shape.json",
+    "mass": "mass.json",
+    "interfaces": "interfaces.json",
+    "moving": "moving.json"
+  }
+}

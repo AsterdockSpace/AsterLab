@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>控制器状态机</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C5B56"/></marker></defs>
+<rect width="960" height="360" rx="10" fill="#FAF9F5" stroke="#D8D6CE"/>
+<rect x="400.0" y="150.0" width="150.0" height="56.0" rx="6" fill="#fff" stroke="#17877f" stroke-width="1"/>
+<text x="475.0" y="175.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">IDLE</text>
+<text x="475.0" y="192.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">单端支撑，等待指令</text>
+<rect x="90.0" y="60.0" width="150.0" height="56.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="165.0" y="85.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">MOVING</text>
+<text x="165.0" y="102.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">执行规划轨迹</text>
+<rect x="90.0" y="240.0" width="150.0" height="56.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="165.0" y="265.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">TRANSFER</text>
+<text x="165.0" y="282.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">双端固定，等新端稳定</text>
+<rect x="700.0" y="60.0" width="150.0" height="56.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="775.0" y="85.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">JOGGING</text>
+<text x="775.0" y="102.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">实时跟随 / 关节点动</text>
+<rect x="700.0" y="240.0" width="150.0" height="56.0" rx="6" fill="#fff" stroke="#c8463c" stroke-width="1"/>
+<text x="775.0" y="265.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">HELD</text>
+<text x="775.0" y="282.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">停止并保持现有锚点</text>
+<path d="M400 160 L240 96" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="318" y="150" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">执行：起点一致</text>
+<text x="318" y="165" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">路径复检通过</text>
+<path d="M240 74 Q350 66 430 150" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="350" y="62" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">到位并停稳 0.2 s</text>
+<path d="M400 196 L240 258" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="318" y="204" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">请求换支撑</text>
+<text x="318" y="219" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">已对准且停稳</text>
+<path d="M240 282 Q350 290 430 206" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="372" y="274" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">双端稳定 0.25 s</text>
+<text x="372" y="289" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">释放旧端</text>
+<path d="M550 160 L700 96" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="636" y="150" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">拖拽 / 按键 / 点动</text>
+<path d="M700 74 Q600 66 520 150" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="598" y="62" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">到达并停稳</text>
+<path d="M775 116 L775 240" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="786" y="182" font-size="11" text-anchor="start" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">监视触发或停止</text>
+<path d="M700 258 L550 196" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="636" y="204" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">恢复：单端支撑</text>
+<text x="636" y="219" font-size="11" text-anchor="middle" fill="#5C5B56" stroke="#FAF9F5" stroke-width="5" paint-order="stroke" stroke-linejoin="round">姿态通过检查</text>
+<path d="M165 296 L165 326 Q165 336 175 336 L765 336 Q775 336 775 326 L775 300" fill="none" stroke="#c8463c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M775 304 L775 297" fill="none" stroke="#c8463c" stroke-width="1.4"/>
+<path d="M769 306 L775 296 L781 306z" fill="#c8463c"/>
+<path d="M60 116 L60 326 Q60 336 70 336 L175 336" fill="none" stroke="#c8463c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M60 116 L60 88 L90 88" fill="none" stroke="#c8463c" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="470" y="340" font-size="11" text-anchor="middle" fill="#c8463c" stroke="#FAF9F5" stroke-width="6" paint-order="stroke">MOVING、TRANSFER、JOGGING 都可能 → HELD：Esc、超时、锚定偏差、穿入、越限</text>
+</svg>

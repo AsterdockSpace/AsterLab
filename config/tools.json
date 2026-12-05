@@ -1,0 +1,31 @@
+{
+  "schema": "wormlab.tools/1",
+  "note": "作业部装在末端 T 形段顶部的法兰上，与对接接口同轴、朝向相反。形状写在作业部自己的坐标系里：原点在安装面中心，+Z 指向远离臂的一侧。尺寸、质量和接口形式都是演示用的占位值，没有实物或 CAD 依据。",
+  "mount": {"offset_m": 0.04, "status": "placeholder"},
+  "tools": {
+    "gripper": {
+      "title": "抓手",
+      "status": "placeholder",
+      "mass_kg": 0.25,
+      "tip_m": 0.115,
+      "jaw": {"fingers": [2, 3], "open_m": 0.034, "speed_m_s": 0.02, "grip_force_n": 15.0, "force_tolerance_n": 5.0, "stiffness_n_per_m": 50000.0, "status": "placeholder"},
+      "shapes": [
+        {"type": "cylinder", "size": [0.03, 0.012], "pos": [0, 0, 0.012], "color": [0.32, 0.36, 0.42, 1]},
+        {"type": "box", "size": [0.012, 0.022, 0.02], "pos": [0, 0, 0.044], "color": [0.32, 0.36, 0.42, 1]},
+        {"type": "box", "size": [0.005, 0.012, 0.026], "pos": [0.022, 0, 0.089], "color": [0.93, 0.62, 0.18, 1]},
+        {"type": "box", "size": [0.005, 0.012, 0.026], "pos": [-0.022, 0, 0.089], "color": [0.93, 0.62, 0.18, 1]}
+      ]
+    },
+    "plug": {
+      "title": "插拔工具",
+      "status": "placeholder",
+      "mass_kg": 0.18,
+      "tip_m": 0.14,
+      "shapes": [
+        {"type": "cylinder", "size": [0.03, 0.012], "pos": [0, 0, 0.012], "color": [0.32, 0.36, 0.42, 1]},
+        {"type": "cylinder", "size": [0.016, 0.03], "pos": [0, 0, 0.054], "color": [0.55, 0.6, 0.66, 1]},
+        {"type": "capsule", "size": [0.007, 0.028], "pos": [0, 0, 0.105], "color": [0.2, 0.75, 0.6, 1]}
+      ]
+    }
+  }
+}

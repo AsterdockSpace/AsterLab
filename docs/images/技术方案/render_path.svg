@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>一条渲染路径</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C5B56"/></marker></defs>
+<rect width="960" height="300" rx="10" fill="#FAF9F5" stroke="#D8D6CE"/>
+<rect x="30.0" y="110.0" width="150.0" height="70.0" rx="6" fill="#fff" stroke="#17877f" stroke-width="1"/>
+<text x="105.0" y="142.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">物理状态</text>
+<text x="105.0" y="159.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">MjModel / MjData</text>
+<rect x="230.0" y="110.0" width="190.0" height="70.0" rx="6" fill="#fff" stroke="#d9822b" stroke-width="1"/>
+<text x="325.0" y="142.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">rendering.View</text>
+<text x="325.0" y="159.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">总览场景 + 末端相机场景</text>
+<text x="325.0" y="174.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">mjr_render</text>
+<rect x="470.0" y="110.0" width="170.0" height="70.0" rx="6" fill="#fff" stroke="#d9822b" stroke-width="1"/>
+<text x="555.0" y="142.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">MuJoCo 离屏帧缓冲</text>
+<text x="555.0" y="159.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">多重采样</text>
+<rect x="700.0" y="40.0" width="230.0" height="62.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="815.0" y="68.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">窗口画布</text>
+<text x="815.0" y="85.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">glBlitFramebuffer · 原生像素</text>
+<rect x="700.0" y="118.0" width="230.0" height="62.0" rx="6" fill="#fff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="815.0" y="146.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">QPainter 叠加层</text>
+<text x="815.0" y="163.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">标签、手柄、准星、轨迹线</text>
+<rect x="700.0" y="214.0" width="230.0" height="62.0" rx="6" fill="#fff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="815.0" y="242.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">读回像素</text>
+<text x="815.0" y="259.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">录制 · 无窗口检查</text>
+<line x1="180.0" y1="145.0" x2="230.0" y2="145.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="420.0" y1="145.0" x2="470.0" y2="145.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M640 130 L670 130 Q680 130 680 120 L680 81 Q680 71 690 71 L700 71" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="815.0" y1="102.0" x2="815.0" y2="118.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M640 160 L670 160 Q680 160 680 170 L680 235 Q680 245 690 245 L700 245" fill="none" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="815.0" y="196.0" font-size="11" text-anchor="middle" fill="#c8463c" font-weight="600">显示层：不进入读回的像素</text>
+<text x="330.0" y="214.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">投影与拾取也用这台相机</text>
+<path d="M325 180 L325 200" fill="none" stroke="#5C5B56" stroke-width="1.4"/>
+<text x="480.0" y="30.0" font-size="13" text-anchor="middle" fill="#5C5B56" font-weight="400">窗口、录制、检查调用同一段绘制代码；差别只在最后一步是拷到屏幕还是读回内存</text>
+</svg>

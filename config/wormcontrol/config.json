@@ -1,0 +1,179 @@
+{
+  "config_version": 2,
+  "bitrate": 1000000,
+  "bus": {
+    "tick_hz": 30.0,
+    "max_tx_per_tick": 9,
+    "tx_min_interval_s": 0.002,
+    "link_probe_s": 0.5,
+    "bandwidth_guard": true
+  },
+  "motion": {
+    "jog_deg_s": 5.0,
+    "playback_stream_hz": 30.0,
+    "hold_strategy": "brake",
+    "drop_guard_deg_s": 90.0,
+    "drop_guard_jump_deg": 8.0,
+    "max_release_s": 120.0
+  },
+  "ui": {
+    "touch": "auto",
+    "scale": 1.0,
+    "fullscreen": false
+  },
+  "teaching": {
+    "xinxieji_release": "off",
+    "damiao_release": "mit",
+    "all_axes_confirm_s": 1.0
+  },
+  "stress_release": {
+    "rounds": 3,
+    "order": [
+      [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      [
+        "J4"
+      ],
+      [
+        "J5",
+        "J6",
+        "J7"
+      ]
+    ],
+    "release_settle_s": 0.6,
+    "lock_settle_s": 0.6
+  },
+  "clamp": {
+    "torque_stop_nm": 3.2,
+    "torque_hold_hi_nm": 2.0,
+    "torque_hold_lo_nm": 1.0,
+    "torque_abort_nm": 5.0,
+    "fast_speed_deg_s": 10.0,
+    "slow_speed_deg_s": 1.0,
+    "free_travel_deg": 40.0,
+    "max_travel_deg": 120.0,
+    "timeout_s": 180.0
+  },
+  "axes": [
+    {
+      "name": "L0",
+      "vendor": "damiao",
+      "motor_id": 8,
+      "role": "anchor",
+      "desc": "锚点 0",
+      "mst_id": 24,
+      "p_max": 12.5,
+      "v_max": 30.0,
+      "t_max": 10.0,
+      "jog_deg_s": 3.0,
+      "anchor": {
+        "mode": "clamp",
+        "clamp_style": "torque",
+        "clamp_deg": 200.91991041962663,
+        "release_deg": 139.63305387171985,
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J1",
+      "vendor": "xinxieji",
+      "motor_id": 1,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J2",
+      "vendor": "xinxieji",
+      "motor_id": 2,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J3",
+      "vendor": "xinxieji",
+      "motor_id": 3,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J4",
+      "vendor": "xinxieji",
+      "motor_id": 4,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J5",
+      "vendor": "xinxieji",
+      "motor_id": 5,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J6",
+      "vendor": "xinxieji",
+      "motor_id": 6,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "J7",
+      "vendor": "xinxieji",
+      "motor_id": 7,
+      "jog_deg_s": 5.0,
+      "anchor": {
+        "mode": "clamp",
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    },
+    {
+      "name": "L8",
+      "vendor": "damiao",
+      "motor_id": 9,
+      "role": "anchor",
+      "desc": "锚点 8",
+      "mst_id": 25,
+      "p_max": 12.5,
+      "v_max": 30.0,
+      "t_max": 10.0,
+      "jog_deg_s": 3.0,
+      "anchor": {
+        "mode": "clamp",
+        "clamp_style": "torque",
+        "clamp_deg": 136.90093651491233,
+        "release_deg": 75.15508425106191,
+        "speed_deg_s": 5.0,
+        "tol_deg": 3.0
+      }
+    }
+  ]
+}

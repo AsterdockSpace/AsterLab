@@ -1,0 +1,37 @@
+{
+  "schema": "wormlab.environment/1",
+  "id": "moon",
+  "name": "月面",
+  "about": "月球表面：六分之一重力，基座固定，太阳平行光",
+  "status": "placeholder",
+  "source": "重力取月面 1.62 m/s²；天空盒的星点与月壤贴图为本工具按随机种子绘制的占位画面，不是实测星图和月面影像；太阳光强、环境光与默认高度角为占位值",
+  "gravity_m_s2": 1.62,
+  "floating_base": false,
+  "sky": {
+    "file": "sky.png"
+  },
+  "ground": {
+    "file": "ground.png",
+    "terrain": true,
+    "repeat": 6.0,
+    "reflectance": 0.0,
+    "haze": [
+      0.012,
+      0.012,
+      0.012
+    ]
+  },
+  "light": {
+    "parallel": true,
+    "headlight": 0.18,
+    "ambient": 0.07,
+    "lamp": 1.0,
+    "azimuth_deg": 120.0,
+    "elevation_deg": 30.0,
+    "elevation_range_deg": [
+      0.0,
+      90.0
+    ]
+  },
+  "generator": "tools/build_environments.py"
+}

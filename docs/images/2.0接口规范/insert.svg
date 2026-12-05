@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" width="960" height="446" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>力引导的插入：漏斗和侧向柔顺把插头带进偏了位置的插座</title>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b7fc4"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8553d"/></marker>
+<g id="socket">
+<polygon points="60,200 84,224 84,330 164,330 164,224 188,200 200,200 200,344 48,344 48,200" fill="#4d5b6e" stroke="#1d2b3a"/>
+<polygon points="60,200 84,224 96,224 72,200" fill="#e0a030"/><polygon points="188,200 164,224 152,224 176,200" fill="#e0a030"/>
+</g>
+<g id="plug"><rect x="-14" y="-150" width="28" height="80" rx="3" fill="#8f9aa8" stroke="#6b7a8c"/><rect x="-7" y="-70" width="14" height="70" rx="7" fill="#33b894" stroke="#1f8a6c"/></g>
+</defs>
+<rect width="960" height="446" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+<g transform="translate(20,34)">
+<text x="10" y="0" font-size="14" font-weight="600" fill="#1d2b3a">① 沿场景给出的轴线慢速推入</text>
+<text x="10" y="20" font-size="12" fill="#6b7a8c">插座实际偏了几毫米，规划并不知道</text>
+<use href="#socket"/>
+<line x1="106" y1="40" x2="106" y2="350" stroke="#6b7a8c" stroke-dasharray="5 4"/>
+<line x1="124" y1="186" x2="124" y2="350" stroke="#c8553d" stroke-dasharray="5 4"/>
+<use href="#plug" transform="translate(106,196)"/>
+<text x="86" y="60" text-anchor="end" font-size="12" fill="#6b7a8c">场景里的轴线</text>
+<text x="132" y="362" font-size="12" fill="#c8553d">插座实际的轴线</text>
+<line x1="60" y1="70" x2="60" y2="120" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+<text x="54" y="100" text-anchor="end" font-size="12" fill="#3b7fc4">推入</text>
+</g>
+
+<g transform="translate(260,34)">
+<text x="10" y="0" font-size="14" font-weight="600" fill="#1d2b3a">② 碰到漏斗，顺着侧向力让位</text>
+<text x="10" y="20" font-size="12" fill="#6b7a8c">侧向力越大让得越快，最多让 4 mm</text>
+<use href="#socket"/>
+<line x1="124" y1="186" x2="124" y2="350" stroke="#c8553d" stroke-dasharray="5 4"/>
+<use href="#plug" transform="translate(114,214)"/>
+<line x1="86" y1="204" x2="104" y2="204" stroke="#c8553d" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="80" y="190" text-anchor="end" font-size="12" fill="#c8553d">漏斗给的侧向力</text>
+<line x1="150" y1="100" x2="176" y2="100" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+<text x="182" y="104" font-size="12" fill="#3b7fc4">让位</text>
+</g>
+
+<g transform="translate(500,34)">
+<text x="10" y="0" font-size="14" font-weight="600" fill="#1d2b3a">③ 到底，插座给出锁紧信号</text>
+<text x="10" y="20" font-size="12" fill="#6b7a8c">深度够、在轴线上，信号才有</text>
+<use href="#socket"/>
+<use href="#plug" transform="translate(124,322)"/>
+<circle cx="212" cy="300" r="6" fill="#33b894"/><text x="206" y="322" font-size="12" fill="#1f8a6c">锁紧</text>
+</g>
+
+<g transform="translate(740,34)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">阻力与处置</text>
+<line x1="20" y1="300" x2="200" y2="300" stroke="#1d2b3a"/><line x1="20" y1="300" x2="20" y2="60" stroke="#1d2b3a"/>
+<line x1="20" y1="120" x2="200" y2="120" stroke="#e08a2e" stroke-dasharray="5 4"/><text x="24" y="114" font-size="11" fill="#e08a2e">12 N：停下，退出，报卡阻</text>
+<line x1="20" y1="72" x2="200" y2="72" stroke="#c8553d" stroke-dasharray="5 4"/><text x="24" y="66" font-size="11" fill="#c8553d">40 N：立即保持</text>
+<polyline points="20,300 110,300 124,262 140,290 200,298" fill="none" stroke="#33b894" stroke-width="2.5"/>
+<polyline points="20,300 110,300 128,118" fill="none" stroke="#6b7a8c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="150" y="276" font-size="11" fill="#1f8a6c">有柔顺</text>
+<text x="136" y="150" font-size="11" fill="#6b7a8c">没有柔顺</text>
+<text x="110" y="318" text-anchor="middle" font-size="11" fill="#1d2b3a">行程</text>
+<text x="110" y="346" text-anchor="middle" font-size="11" fill="#6b7a8c">口部</text>
+<line x1="110" y1="300" x2="110" y2="330" stroke="#6b7a8c" stroke-dasharray="3 3"/>
+</g>
+<text x="30" y="432" font-size="12" fill="#1d2b3a">插座的接触是真实仿真：八片壁板围成孔，口部一圈斜面是漏斗。阻力来自作业部受到的接触力。</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "asset": "asterdock_logo.png",
+  "source": "用户提供的 Asterdock Space 黑底白字横版 PNG",
+  "sha256": "3bb549b0b45fbc31c2b7f6a11d0d0da97dc5af5dedb32810351043b553834a35",
+  "bitmap_changed": false,
+  "usage": "MuJoCo 展示牌原图贴图；UV 选取原图中的横版标识区域，牌面比例与 UV 区域一致"
+}

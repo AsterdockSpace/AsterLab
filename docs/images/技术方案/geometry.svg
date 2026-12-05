@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>连杆几何：零位与平面拱形</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C5B56"/></marker></defs>
+<rect width="960" height="480" rx="10" fill="#FAF9F5" stroke="#D8D6CE"/>
+<text x="165.0" y="34.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">零位（XZ 平面）</text>
+<circle cx="40.0" cy="58.0" r="6" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="52.0" y="62.0" font-size="11" text-anchor="start" fill="#5C5B56" font-weight="400">滚转：J1 J3 J5 J7，沿 Z 向连杆</text>
+<circle cx="40.0" cy="80.0" r="6" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<text x="52.0" y="84.0" font-size="11" text-anchor="start" fill="#5C5B56" font-weight="400">俯仰：J2 J4 J6，沿 X 向短杆</text>
+<polyline points="130.0,425.0 130.0,391.0 164.0,391.0 164.0,272.0 130.0,272.0 130.0,153.0 164.0,153.0 164.0,119.0" fill="none" stroke="#141413" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="130.0" cy="425.0" r="7" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="180.0" y="412.0" font-size="11" text-anchor="start" fill="#17877f" font-weight="600">J1 · 100 mm</text>
+<circle cx="130.0" cy="391.0" r="7" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<text x="114.0" y="395.0" font-size="11" text-anchor="end" fill="#d9822b" font-weight="600">J2 · 100 mm</text>
+<circle cx="164.0" cy="391.0" r="7" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="180.0" y="335.5" font-size="11" text-anchor="start" fill="#17877f" font-weight="600">J3 · 350 mm</text>
+<circle cx="164.0" cy="272.0" r="7" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<text x="114.0" y="276.0" font-size="11" text-anchor="end" fill="#d9822b" font-weight="600">J4 · 100 mm</text>
+<circle cx="130.0" cy="272.0" r="7" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="180.0" y="216.5" font-size="11" text-anchor="start" fill="#17877f" font-weight="600">J5 · 350 mm</text>
+<circle cx="130.0" cy="153.0" r="7" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<text x="114.0" y="157.0" font-size="11" text-anchor="end" fill="#d9822b" font-weight="600">J6 · 100 mm</text>
+<circle cx="164.0" cy="153.0" r="7" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="180.0" y="140.0" font-size="11" text-anchor="start" fill="#17877f" font-weight="600">J7 · 100 mm</text>
+<text x="130.0" y="451.0" font-size="12" text-anchor="middle" fill="#17877f" font-weight="700">A 端</text>
+<text x="164.0" y="105.0" font-size="12" text-anchor="middle" fill="#2f6fb3" font-weight="700">B 端</text>
+<line x1="340.0" y1="20.0" x2="340.0" y2="460.0" stroke="#D8D6CE" stroke-width="1"/>
+<text x="500.0" y="34.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">J3 = J5 = 0：平面拱形</text>
+<text x="500.0" y="54.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">三根俯仰轴平行，整条臂在一个平面内</text>
+<line x1="365.0" y1="344.0" x2="635.0" y2="344.0" stroke="#D8D6CE" stroke-width="2"/>
+<polyline points="405.4,330.0 432.4,330.0 434.4,330.0 501.0,263.2 499.0,263.2 565.6,330.0 567.6,330.0 594.6,330.0" fill="none" stroke="#141413" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="405.4" cy="330.0" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="432.4" cy="330.0" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="434.4" cy="330.0" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="501.0" cy="263.2" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="499.0" cy="263.2" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="565.6" cy="330.0" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="567.6" cy="330.0" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="500.0" y="372.0" font-size="11" text-anchor="middle" fill="#17877f" font-weight="600">最佳拟合平面外的偏离：0 mm</text>
+<text x="800.0" y="34.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">J3 = 70°，J5 = −50°：扭转</text>
+<text x="800.0" y="54.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">俯仰轴不再平行，臂离开平面</text>
+<line x1="665.0" y1="344.0" x2="935.0" y2="344.0" stroke="#D8D6CE" stroke-width="2"/>
+<polyline points="713.1,330.0 731.4,322.1 716.0,300.9 792.3,245.1 793.7,247.9 849.2,323.6 865.0,309.6 886.9,319.2" fill="none" stroke="#8E8C83" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="713.1" cy="330.0" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="731.4" cy="322.1" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="716.0" cy="300.9" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="792.3" cy="245.1" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="793.7" cy="247.9" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<circle cx="849.2" cy="323.6" r="6.5" fill="#fff" stroke="#d9822b" stroke-width="3"/>
+<circle cx="865.0" cy="309.6" r="6.5" fill="#fff" stroke="#17877f" stroke-width="3"/>
+<text x="800.0" y="372.0" font-size="11" text-anchor="middle" fill="#c8463c" font-weight="600">最佳拟合平面外的偏离：109 mm（奇异值）</text>
+<rect x="360.0" y="400.0" width="580.0" height="56.0" rx="6" fill="#fff" stroke="#D8D6CE" stroke-width="1"/>
+<text x="650.0" y="424.0" font-size="12" text-anchor="middle" fill="#141413" font-weight="600">姿态代价的“中段扭转”项就是 q₃² + q₅²：它为零 ⇔ 平面拱形</text>
+<text x="650.0" y="443.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">J1、J7 只决定这个平面朝哪里、末端怎么转</text>
+</svg>

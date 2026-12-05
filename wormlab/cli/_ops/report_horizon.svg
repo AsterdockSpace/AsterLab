@@ -1,0 +1,44 @@
+<svg class="hero-horizon-svg" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <filter id="rayleighBlur" x="-15%" y="-30%" width="130%" height="160%">
+          <feGaussianBlur stdDeviation="16" />
+        </filter>
+        <filter id="amberBlur" x="-15%" y="-30%" width="130%" height="160%">
+          <feGaussianBlur stdDeviation="5.5" />
+        </filter>
+        <filter id="sunriseBlur" x="-30%" y="-40%" width="160%" height="180%">
+          <feGaussianBlur stdDeviation="22" />
+        </filter>
+        <linearGradient id="rayleighArc" x1="8%" y1="0%" x2="92%" y2="0%">
+          <stop offset="0%" stop-color="rgba(75, 102, 195, 0.0)" />
+          <stop offset="22%" stop-color="rgba(75, 102, 195, 0.52)" />
+          <stop offset="52%" stop-color="rgba(75, 102, 195, 0.34)" />
+          <stop offset="82%" stop-color="rgba(46, 64, 138, 0.14)" />
+          <stop offset="100%" stop-color="rgba(30, 42, 96, 0.0)" />
+        </linearGradient>
+        <linearGradient id="terminatorEdge" x1="10%" y1="0%" x2="88%" y2="0%">
+          <stop offset="0%" stop-color="#4A1E0C" stop-opacity="0.0" />
+          <stop offset="18%" stop-color="#FFF8EB" stop-opacity="0.95" />
+          <stop offset="34%" stop-color="#D88946" stop-opacity="0.82" />
+          <stop offset="58%" stop-color="#7A3819" stop-opacity="0.48" />
+          <stop offset="82%" stop-color="#4A1E0C" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#1A0B05" stop-opacity="0.0" />
+        </linearGradient>
+        <radialGradient id="sunriseFlare" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF8EB" stop-opacity="0.62" />
+          <stop offset="38%" stop-color="#D88946" stop-opacity="0.26" />
+          <stop offset="72%" stop-color="#4B66C3" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="#060606" stop-opacity="0.0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Upper Cobalt/Indigo Rayleigh Scattering Halo -->
+      <circle cx="800" cy="2460" r="2366" fill="none" stroke="url(#rayleighArc)" stroke-width="26" filter="url(#rayleighBlur)" />
+      <!-- Left Limb Soft Sunrise Flare -->
+      <ellipse cx="420" cy="134" rx="190" ry="38" transform="rotate(-9.5 420 134)" fill="url(#sunriseFlare)" filter="url(#sunriseBlur)" />
+      <!-- Warm Solar-Ivory to Amber Terminator Rim Glow -->
+      <circle cx="800" cy="2460" r="2359" fill="none" stroke="url(#terminatorEdge)" stroke-width="6.5" filter="url(#amberBlur)" />
+      <circle cx="800" cy="2460" r="2358" fill="none" stroke="url(#terminatorEdge)" stroke-width="1.6" />
+      <!-- Pure Pitch-Black Planetary Umbral Disk Below -->
+      <circle cx="800" cy="2460" r="2357.5" fill="#060606" />
+    </svg>

@@ -1,0 +1,23 @@
+{
+  "schema": "wormlab.asset/1",
+  "id": "compute_large",
+  "name": "大尺寸算力卫星",
+  "class": "computing_large",
+  "note": "演示用占位资产。本体带一根桁架，两侧是超大面积太阳翼，桁架下挂两块大散热板；本体顶面和桁架顶面一排十个锚点。",
+  "camera": {
+    "lookat": [
+      1.2,
+      0,
+      -0.5
+    ],
+    "distance": 14.0,
+    "azimuth": 135,
+    "elevation": -24
+  },
+  "files": {
+    "shape": "shape.json",
+    "mass": "mass.json",
+    "interfaces": "interfaces.json",
+    "moving": "moving.json"
+  }
+}

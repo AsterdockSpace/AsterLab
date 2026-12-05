@@ -1,0 +1,52 @@
+{
+  "schema": "wormlab.task/1",
+  "name": "展开太阳翼",
+  "steps": [
+    {
+      "skill": "take_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g2"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "deploy_wing",
+      "params": {
+        "wing": "w1"
+      },
+      "retries": 0,
+      "on_failure": {
+        "steps": [
+          {
+            "skill": "assist_wing",
+            "params": {
+              "wing": "w1"
+            }
+          }
+        ],
+        "then": "skip"
+      }
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g0"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "stow_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    }
+  ]
+}

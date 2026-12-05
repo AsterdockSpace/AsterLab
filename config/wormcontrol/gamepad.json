@@ -1,0 +1,182 @@
+{
+  "format": "wormcontrol/gamepad-1",
+  "sticks": {
+    "left_x": {
+      "axis": "J1",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "left_y": {
+      "axis": "J2",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "right_x": {
+      "axis": "J3",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "right_y": {
+      "axis": "J4",
+      "invert": false,
+      "jog_deg_s": 8.0
+    }
+  },
+  "dpad": {
+    "dpad_up": {
+      "axis": "J5",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "dpad_down": {
+      "axis": "J6",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "dpad_left": {
+      "axis": "J7",
+      "invert": false,
+      "jog_deg_s": 8.0
+    },
+    "dpad_right": {
+      "axis": "L0",
+      "invert": false,
+      "jog_deg_s": 2.5
+    }
+  },
+  "anchors": {
+    "lb": {
+      "axis": "L8",
+      "invert": true,
+      "jog_deg_s": 2.5
+    },
+    "rb": {
+      "axis": "L8",
+      "invert": false,
+      "jog_deg_s": 2.5
+    }
+  },
+  "lt_speed": -0.1,
+  "rt_speed": 0.1,
+  "buttons": {
+    "record": {
+      "a": "record_point",
+      "b": "stop_playback",
+      "x": "delete_point",
+      "y": "play",
+      "lb": "hold_all",
+      "rb": "none",
+      "start": "switch_page",
+      "dpad_up": "step_prev",
+      "dpad_down": "step_next",
+      "dpad_left": "none",
+      "dpad_right": "none",
+      "lt": "teach_all",
+      "rt": "none"
+    },
+    "jog": {
+      "a": "hold_all",
+      "b": "none",
+      "x": "none",
+      "y": "clear_fault",
+      "lb": "anchor_release:L8",
+      "rb": "anchor_clamp:L8",
+      "start": "switch_page",
+      "dpad_up": "none",
+      "dpad_down": "none",
+      "dpad_left": "none",
+      "dpad_right": "none",
+      "lt": "none",
+      "rt": "none"
+    },
+    "teach": {
+      "a": "record_point",
+      "b": "none",
+      "x": "none",
+      "y": "none",
+      "lb": "none",
+      "rb": "teach_release",
+      "start": "none",
+      "dpad_up": "none",
+      "dpad_down": "none",
+      "dpad_left": "none",
+      "dpad_right": "none",
+      "lt": "teach_all",
+      "rt": "none"
+    },
+    "idle": {
+      "a": "none",
+      "b": "stop_playback",
+      "x": "none",
+      "y": "none",
+      "lb": "none",
+      "rb": "none",
+      "start": "none",
+      "dpad_up": "none",
+      "dpad_down": "none",
+      "dpad_left": "none",
+      "dpad_right": "none",
+      "lt": "none",
+      "rt": "none"
+    },
+    "playback": {
+      "a": "none",
+      "b": "stop_playback",
+      "x": "none",
+      "y": "none",
+      "lb": "none",
+      "rb": "none",
+      "start": "none",
+      "dpad_up": "none",
+      "dpad_down": "none",
+      "dpad_left": "none",
+      "dpad_right": "none",
+      "lt": "none",
+      "rt": "none"
+    }
+  },
+  "axis_bindings": {
+    "J1": {
+      "positive": "left_x",
+      "negative": "left_x",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J2": {
+      "positive": "left_y",
+      "negative": "left_y",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J6": {
+      "positive": "right_y",
+      "negative": "right_y",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J7": {
+      "positive": "right_x",
+      "negative": "right_x",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J4": {
+      "positive": "dpad_up",
+      "negative": "dpad_down",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J3": {
+      "positive": "dpad_left",
+      "negative": "dpad_right",
+      "invert": false,
+      "speed_deg_s": 5.0
+    },
+    "J5": {
+      "positive": "x",
+      "negative": "b",
+      "invert": false,
+      "speed_deg_s": 5.0
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source": "用户提供的 Asterdock 单行文字透明底 PNG 标识（深色与浅色各一版）",
+  "files": [
+    {
+      "file": "asterdock_logo_dark_transparent.png",
+      "sha256": "66fd68182520204211b629ebe2cb46b82ed2a01f1b20b50cb92ce8bb6d6e57dc",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "usage": "2.0 机械臂主长杆正反双侧曲面丝印标识源图（由 tools/build_robot_step_assets.py 生成贴图与 UV 网格）"
+    },
+    {
+      "file": "aster_doc_logo_light_transparent.png",
+      "sha256": "9eee4f9f8e51bddaf684df0bd94e172e88d5afd678d68c55b837767755128b46",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "usage": "深色底备用浅色透明标识"
+    }
+  ]
+}

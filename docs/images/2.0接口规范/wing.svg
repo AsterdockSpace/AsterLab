@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>太阳翼展开卡滞与辅助展开</title>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b7fc4"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#33b894"/></marker>
+<g id="mast"><rect x="-6" y="0" width="12" height="120" fill="#8a97a6" stroke="#6b7a8c"/><rect x="-60" y="120" width="120" height="8" fill="#dfe6ee" stroke="#c9d3de"/><circle cx="0" cy="0" r="6" fill="#c9d3de" stroke="#6b7a8c"/></g>
+<g id="panel"><rect x="6" y="-4" width="110" height="8" rx="2" fill="#213a73" stroke="#122552"/></g>
+<g id="pusher"><rect x="-64" y="-11" width="34" height="22" rx="3" fill="#8f9aa8" stroke="#6b7a8c"/><rect x="-30" y="-5" width="30" height="10" rx="5" fill="#33b894" stroke="#1f8a6c"/></g>
+</defs>
+<rect width="960" height="430" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+<g transform="translate(120,210)">
+<text x="-90" y="-176" font-size="14" font-weight="600" fill="#1d2b3a">① 释放后由弹簧展开</text>
+<text x="-90" y="-156" font-size="12" fill="#6b7a8c">收拢时压紧；释放后转向展开角</text>
+<use href="#mast"/>
+<use href="#panel" transform="rotate(-90)" opacity=".35"/>
+<use href="#panel" transform="rotate(-55)"/>
+<path d="M 0 -70 A 70 70 0 0 1 40 -57" fill="none" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+<text x="-20" y="-126" text-anchor="end" font-size="12" fill="#6b7a8c">收拢</text>
+<text x="80" y="-96" font-size="12" fill="#c8553d">卡在 35°</text>
+<text x="-90" y="160" font-size="12" fill="#1d2b3a">停住 1.5 s 且没有锁定信号：判为卡滞</text>
+</g>
+
+<g transform="translate(400,210)">
+<text x="-90" y="-176" font-size="14" font-weight="600" fill="#1d2b3a">② 从背面顺着展开方向推</text>
+<text x="-90" y="-156" font-size="12" fill="#6b7a8c">慢速直线，阻力到 15 N 就停</text>
+<use href="#mast"/>
+<use href="#panel" transform="rotate(-55)"/>
+<use href="#pusher" transform="translate(39,-67) rotate(35)"/>
+<line x1="-46" y1="-96" x2="-20" y2="-78" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+<text x="-52" y="-100" text-anchor="end" font-size="12" fill="#3b7fc4">推</text>
+<text x="-90" y="160" font-size="12" fill="#1d2b3a">推点在翼板背面，离铰链三分之二翼长</text>
+</g>
+
+<g transform="translate(680,210)">
+<text x="-90" y="-176" font-size="14" font-weight="600" fill="#1d2b3a">③ 脱开后自行展开并锁定</text>
+<text x="-90" y="-156" font-size="12" fill="#6b7a8c">推杆退回，等锁定信号</text>
+<use href="#mast"/>
+<use href="#panel" transform="rotate(-55)" opacity=".3"/>
+<use href="#panel"/>
+<path d="M 60 -52 A 80 80 0 0 1 80 -12" fill="none" stroke="#33b894" stroke-width="2" marker-end="url(#g)"/>
+<circle cx="126" cy="0" r="6" fill="#33b894"/><text x="120" y="22" font-size="12" fill="#1f8a6c">锁定</text>
+<text x="-90" y="160" font-size="12" fill="#1d2b3a">判据：展开角到位、有锁定信号、推力不超限</text>
+</g>
+
+<text x="30" y="414" font-size="12" fill="#6b7a8c">脱开力矩太大时，推到停止力就停下并退回，报告“推不动”，不硬推。太阳翼的弹簧、阻尼、卡滞角和脱开力矩都是占位。</text>
+</svg>

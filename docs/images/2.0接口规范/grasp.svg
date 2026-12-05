@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>抓取的四个阶段和夹持力</title>
+<defs>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b7fc4"/></marker>
+<g id="module">
+<rect x="20" y="228" width="140" height="56" rx="3" fill="#d7dbe2" stroke="#6b7a8c"/>
+<rect x="60" y="188" width="12" height="40" fill="#f09a3a" stroke="#b9741a"/><rect x="108" y="188" width="12" height="40" fill="#f09a3a" stroke="#b9741a"/>
+<rect x="56" y="180" width="68" height="12" rx="2" fill="#f09a3a" stroke="#b9741a"/>
+</g>
+<g id="pedestal"><rect x="30" y="284" width="120" height="34" fill="#8a97a6" stroke="#6b7a8c"/></g>
+</defs>
+<rect width="960" height="400" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+<g transform="translate(30,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">① 直线进到把手两侧</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">工作点对正把手后才允许合拢</text>
+<use href="#pedestal"/><use href="#module"/>
+<rect x="66" y="96" width="48" height="24" rx="3" fill="#5a6470" stroke="#1d2b3a"/>
+<rect x="40" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/><rect x="130" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/>
+<text x="150" y="150" font-size="12" fill="#b9741a">手指</text>
+<text x="166" y="192" font-size="12" fill="#b9741a">把手</text>
+<text x="166" y="260" font-size="12" fill="#6b7a8c">模块</text>
+</g>
+
+<g transform="translate(270,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">② 合拢到夹持力</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">15 ± 5 N，保持 0.25 s 后由抓手带着</text>
+<use href="#pedestal"/><use href="#module"/>
+<rect x="66" y="96" width="48" height="24" rx="3" fill="#5a6470" stroke="#1d2b3a"/>
+<rect x="46" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/><rect x="124" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/>
+<line x1="20" y1="186" x2="42" y2="186" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/><line x1="160" y1="186" x2="138" y2="186" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+</g>
+
+<g transform="translate(510,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">③ 直线提起并保持</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">提 60 mm，保持 2 s，滑移不超过 2 mm</text>
+<use href="#pedestal"/>
+<g transform="translate(0,-44)"><use href="#module"/>
+<rect x="66" y="96" width="48" height="24" rx="3" fill="#5a6470" stroke="#1d2b3a"/>
+<rect x="46" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/><rect x="124" y="120" width="10" height="92" fill="#e89a2c" stroke="#b9741a"/></g>
+<line x1="180" y1="270" x2="180" y2="226" stroke="#3b7fc4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b)"/>
+</g>
+
+<g transform="translate(750,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">夹持力</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">来自抓手的机构模型</text>
+<line x1="20" y1="290" x2="180" y2="290" stroke="#1d2b3a"/><line x1="20" y1="290" x2="20" y2="120" stroke="#1d2b3a"/>
+<rect x="20" y="150" width="160" height="40" fill="#eaf3fb"/>
+<polyline points="20,290 96,290 122,170 180,170" fill="none" stroke="#c8553d" stroke-width="2.5"/>
+<line x1="96" y1="290" x2="96" y2="130" stroke="#6b7a8c" stroke-dasharray="4 4"/>
+<text x="90" y="270" text-anchor="end" font-size="11" fill="#6b7a8c">碰到把手</text>
+<text x="24" y="146" font-size="11" fill="#3b7fc4">保持范围 10–20 N</text>
+<text x="100" y="306" text-anchor="middle" font-size="11" fill="#1d2b3a">手指行程</text>
+<text x="10" y="210" font-size="11" fill="#1d2b3a" transform="rotate(-90 10 210)">力</text>
+<text x="0" y="336" font-size="12" fill="#6b7a8c">碰不到东西就一直合到底，报“夹空”</text>
+</g>
+<text x="30" y="386" font-size="12" fill="#1d2b3a">放回时反过来：到座位上方，直线放下，位置在座位容差内才算坐回，张开手指后直线退出。</text>
+</svg>

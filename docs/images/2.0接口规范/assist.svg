@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>对接辅助的漏斗：锚点上方的空间怎样改写手动给出的目标</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f8f6b"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8553d"/></marker>
+</defs>
+<rect width="960" height="520" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+<text x="290" y="34" text-anchor="middle" font-size="14" fill="#1d2b3a" font-weight="600">锚点上方的漏斗（剖面，横向放大）</text>
+
+<!-- capture space -->
+<rect x="90" y="70" width="400" height="360" fill="#f1f5fa" stroke="#c9d3de" stroke-dasharray="6 5"/>
+<!-- funnel -->
+<path d="M90 70 L282 286 L282 430 L298 430 L298 286 L490 70 Z" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="1.6"/>
+<!-- axis -->
+<line x1="290" y1="52" x2="290" y2="456" stroke="#1d2b3a" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="296" y="62" font-size="12" fill="#6b7a8c">对接轴</text>
+<!-- anchor -->
+<rect x="230" y="430" width="120" height="26" rx="4" fill="#d5dde7" stroke="#8b99a8"/>
+<rect x="278" y="424" width="24" height="12" fill="#fbfcfe" stroke="#8b99a8"/>
+<text x="290" y="474" text-anchor="middle" font-size="12" fill="#1d2b3a">锚点 · 对接位姿</text>
+
+<!-- height levels -->
+<g font-size="12" fill="#6b7a8c">
+<line x1="60" y1="70" x2="490" y2="70" stroke="#c9d3de"/><text x="54" y="74" text-anchor="end">250 mm</text><text x="498" y="74" fill="#1d2b3a">捕获高度：半径 80 mm 内开始起作用</text>
+<line x1="60" y1="257" x2="490" y2="257" stroke="#c9d3de"/><text x="54" y="261" text-anchor="end">120 mm</text><text x="498" y="261" fill="#1d2b3a">对正高度：姿态转正后才能再往下</text>
+<line x1="60" y1="286" x2="490" y2="286" stroke="#c9d3de"/><text x="54" y="290" text-anchor="end">100 mm</text><text x="498" y="290" fill="#1d2b3a">颈部：目标留在轴线上（±0.8 mm），</text><text x="498" y="306" fill="#1d2b3a">领先末端不超过 5 mm</text>
+<line x1="60" y1="315" x2="490" y2="315" stroke="#c9d3de"/><text x="54" y="319" text-anchor="end">80 mm</text><text x="498" y="327" fill="#1d2b3a">慢行区：沿轴的指令按高度缩小，最低 15%</text>
+<line x1="60" y1="344" x2="490" y2="344" stroke="#c8553d" stroke-dasharray="5 4"/><text x="54" y="348" text-anchor="end" fill="#c8553d">60 mm</text><text x="498" y="348" fill="#c8553d">门：末端本身偏轴 ≤ 1.2 mm、≤ 1.2° 才放行</text>
+<line x1="60" y1="424" x2="490" y2="424" stroke="#c9d3de"/><text x="54" y="428" text-anchor="end">4 mm</text><text x="498" y="428" fill="#1d2b3a">落座：目标取对接位姿本身</text>
+</g>
+
+<!-- pressing on the wall -->
+<circle cx="420" cy="190" r="5" fill="#c8553d"/>
+<line x1="420" y1="190" x2="420" y2="236" stroke="#c8553d" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<line x1="420" y1="190" x2="388" y2="190" stroke="#2f8f6b" stroke-width="2" marker-end="url(#g)"/>
+<text x="428" y="222" font-size="12" fill="#c8553d">手往下压</text>
+<text x="376" y="180" text-anchor="end" font-size="12" fill="#2f8f6b">目标被带向轴线</text>
+<!-- sliding path -->
+<path d="M384 190 L300 284 L292 300 L290 420" fill="none" stroke="#2f8f6b" stroke-width="2" marker-end="url(#g)"/>
+
+<!-- free above -->
+<circle cx="230" cy="130" r="5" fill="#1d2b3a"/>
+<line x1="230" y1="130" x2="120" y2="100" stroke="#1d2b3a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="150" y="150" font-size="12" fill="#1d2b3a">平移或上升：不改写</text>
+
+<!-- legend -->
+<g font-size="12" fill="#1d2b3a">
+<rect x="90" y="488" width="14" height="10" fill="#e2f3ec" stroke="#2f8f6b"/><text x="110" y="497">漏斗内：目标可以下行，下压同时把姿态转向对接姿态</text>
+<rect x="500" y="488" width="14" height="10" fill="#f1f5fa" stroke="#c9d3de"/><text x="520" y="497">漏斗壁外：不能下行，下压量变成向轴线的移动</text>
+</g>
+</svg>

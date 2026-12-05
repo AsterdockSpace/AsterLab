@@ -1,0 +1,9 @@
+# Optional hardware-reference video inspection (not required by the app).
+imageio-ffmpeg==0.8.1
+# Bringing a spacecraft's STEP model in as an asset (tools/import_step.py).
+cascadio==0.1.1
+trimesh==5.2.2
+fast-simplification==0.2.0
+# Reading a published GLB model packed with Draco or Meshopt (tools/import_step.py with a .glb file).
+DracoPy==2.2.0
+meshoptimizer==0.2.30a0

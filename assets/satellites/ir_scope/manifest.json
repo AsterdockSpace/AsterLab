@@ -1,0 +1,23 @@
+{
+  "schema": "wormlab.asset/1",
+  "id": "ir_scope",
+  "name": "红外卫星",
+  "class": "infrared",
+  "note": "演示用占位资产。圆柱形本体横放，一端是望远镜镜筒和遮阳罩，一侧一副太阳翼，另一侧是散热板；圆柱顶部三排共九个锚点。",
+  "camera": {
+    "lookat": [
+      0.6,
+      0,
+      -0.5
+    ],
+    "distance": 7.2,
+    "azimuth": 120,
+    "elevation": -24
+  },
+  "files": {
+    "shape": "shape.json",
+    "mass": "mass.json",
+    "interfaces": "interfaces.json",
+    "moving": "moving.json"
+  }
+}

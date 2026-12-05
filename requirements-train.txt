@@ -1,0 +1,13 @@
+# The AsterWorm training environment: LeRobot with dataset, training, diffusion, VLA and PEFT components.
+# Kept strictly isolated from the MuJoCo simulation environment (.venv).
+#
+# macOS (Apple Silicon MPS):
+#   uv venv .venv-train --python 3.12
+#   uv pip install --python .venv-train/bin/python -r requirements-train.txt
+#
+# Windows / Linux with NVIDIA RTX 4090 (CUDA 13.2 + full AsterWorm VLA/LoRA suite):
+#   uv venv .venv-train --python 3.12
+#   uv pip install --python .venv-train/Scripts/python.exe "torch==2.15.0" "torchvision==0.29.2" --index-url https://download.pytorch.org/whl/cu132
+#   uv pip install --python .venv-train/Scripts/python.exe "lerobot[dataset,training,diffusion,smolvla,pi,peft,groot]==0.7.0"
+#   (groot brings dm-tree and decord, which GR00T N1.7 needs at its first forward pass.)
+lerobot[dataset,training,diffusion]==0.7.0

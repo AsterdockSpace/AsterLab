@@ -1,0 +1,59 @@
+{
+  "schema": "wormlab.task/1",
+  "name": "卫星上展开副翼",
+  "steps": [
+    {
+      "skill": "take_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "a3"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "deploy_wing",
+      "params": {
+        "wing": "w1"
+      },
+      "retries": 0,
+      "on_failure": {
+        "steps": [
+          {
+            "skill": "assist_wing",
+            "params": {
+              "wing": "w1"
+            }
+          }
+        ],
+        "then": "skip"
+      }
+    },
+    {
+      "skill": "observe",
+      "params": {
+        "target": "a4"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "a1"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "stow_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    }
+  ]
+}

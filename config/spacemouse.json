@@ -1,0 +1,22 @@
+{
+  "format": "wormlab.spacemouse/1",
+  "status": "placeholder_pending_operator_trials",
+  "convention": "轴按 3Dconnexion HID 报文的顺序与正负，除以满量程后在 -1 到 1 之间：tx 向右，ty 朝向操作者，tz 向下，rx、ry、rz 绕这三个方向按右手定则转动。尚未用实机确认。",
+  "axes": {
+    "tx": "move_x",
+    "ty": "-move_y",
+    "tz": "-move_z",
+    "rx": "turn_x",
+    "ry": "-turn_y",
+    "rz": "-turn_z"
+  },
+  "buttons": {
+    "0": "takeover",
+    "1": "dock"
+  },
+  "speed_m_s": 0.05,
+  "turn_deg_s": 15,
+  "fine": 0.2,
+  "deadzone": 0.08,
+  "curve": 1.5
+}

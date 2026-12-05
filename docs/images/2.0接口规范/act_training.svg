@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>ACT 训练：动作损失随训练步数下降并走平；不开对接辅助时闭环成功次数始终很低</title>
+<rect width="960" height="340" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+<text x="70" y="36" font-size="13.5" font-weight="600" fill="#1d2b3a">训练损失：预测动作与示范动作的平均差（归一化后）</text>
+<line x1="70" y1="270.0" x2="440" y2="270.0" stroke="#e3e8ee" stroke-width="1"/><text x="62" y="274.0" font-size="11" text-anchor="end" fill="#6b7a8c">0.0</text>
+<line x1="70" y1="203.3" x2="440" y2="203.3" stroke="#e3e8ee" stroke-width="1"/><text x="62" y="207.3" font-size="11" text-anchor="end" fill="#6b7a8c">0.2</text>
+<line x1="70" y1="136.7" x2="440" y2="136.7" stroke="#e3e8ee" stroke-width="1"/><text x="62" y="140.7" font-size="11" text-anchor="end" fill="#6b7a8c">0.4</text>
+<line x1="70" y1="70.0" x2="440" y2="70.0" stroke="#e3e8ee" stroke-width="1"/><text x="62" y="74.0" font-size="11" text-anchor="end" fill="#6b7a8c">0.6</text>
+<text x="70.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">0</text>
+<text x="193.3" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">10k</text>
+<text x="316.7" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">20k</text>
+<text x="440.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">30k</text>
+<text x="255.0" y="308" font-size="11" text-anchor="middle" fill="#6b7a8c">训练步数</text>
+<polyline fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="73.1,96.0 76.2,143.0 79.2,163.7 82.3,172.7 85.4,176.7 88.5,184.0 91.6,191.7 94.7,196.7 97.8,202.3 100.8,204.7 103.9,208.0 107.0,211.0 110.1,213.0 113.2,215.7 116.2,217.3 119.3,221.0 122.4,221.3 125.5,222.3 128.6,225.3 131.7,225.3 134.8,228.3 137.8,228.3 140.9,228.7 144.0,230.7 147.1,232.0 150.2,232.7 153.2,232.7 156.3,233.3 159.4,235.7 162.5,235.3 165.6,235.3 168.7,235.7 171.8,237.0 174.8,237.7 177.9,236.7 181.0,237.7 184.1,238.7 187.2,239.3 190.2,239.3 193.3,239.7 196.4,241.0 199.5,240.3 202.6,239.7 205.7,241.0 208.8,241.7 211.8,241.7 214.9,241.7 218.0,242.3 221.1,242.7 224.2,242.3 227.2,242.7 230.3,243.3 233.4,242.3 236.5,243.3 239.6,243.7 242.7,243.7 245.8,244.3 248.8,245.3 251.9,245.3 255.0,244.7 258.1,244.7 261.2,245.3 264.2,245.3 267.3,245.3 270.4,244.7 273.5,246.3 276.6,247.0 279.7,246.3 282.8,246.3 285.8,246.7 288.9,246.3 292.0,246.7 295.1,247.3 298.2,247.7 301.2,247.7 304.3,247.7 307.4,247.3 310.5,247.7 313.6,248.3 316.7,247.7 319.8,248.3 322.8,247.7 325.9,248.3 329.0,248.3 332.1,249.0 335.2,249.7 338.2,249.0 341.3,248.3 344.4,248.3 347.5,249.0 350.6,248.7 353.7,249.7 356.8,250.3 359.8,249.7 362.9,249.3 366.0,249.3 369.1,249.3 372.2,249.7 375.2,249.0 378.3,250.0 381.4,249.7 384.5,250.3 387.6,250.7 390.7,250.3 393.8,249.7 396.8,250.7 399.9,250.0 403.0,250.7 406.1,250.7 409.2,251.0 412.2,251.0 415.3,249.7 418.4,251.7 421.5,250.3 424.6,250.3 427.7,250.7 430.8,251.3 433.8,251.7 436.9,251.0 440.0,251.0"/>
+<circle cx="73.1" cy="96.0" r="4" fill="#2a78d6" stroke="#fbfcfe" stroke-width="2"/><text x="81.1" y="86.0" font-size="11.5" text-anchor="start" fill="#1d2b3a">0.522</text>
+<circle cx="440.0" cy="251.0" r="4" fill="#2a78d6" stroke="#fbfcfe" stroke-width="2"/><text x="440.0" y="241.0" font-size="11.5" text-anchor="end" fill="#1d2b3a">0.057</text>
+<text x="530" y="36" font-size="13.5" font-weight="600" fill="#1d2b3a">闭环成功次数：模型单独执行，17 个没见过的目标位置</text>
+<line x1="560" y1="270.0" x2="910" y2="270.0" stroke="#e3e8ee" stroke-width="1"/><text x="552" y="274.0" font-size="11" text-anchor="end" fill="#6b7a8c">0</text>
+<line x1="560" y1="211.2" x2="910" y2="211.2" stroke="#e3e8ee" stroke-width="1"/><text x="552" y="215.2" font-size="11" text-anchor="end" fill="#6b7a8c">5</text>
+<line x1="560" y1="152.4" x2="910" y2="152.4" stroke="#e3e8ee" stroke-width="1"/><text x="552" y="156.4" font-size="11" text-anchor="end" fill="#6b7a8c">10</text>
+<line x1="560" y1="93.5" x2="910" y2="93.5" stroke="#e3e8ee" stroke-width="1"/><text x="552" y="97.5" font-size="11" text-anchor="end" fill="#6b7a8c">15</text>
+<line x1="560" y1="70.0" x2="910" y2="70.0" stroke="#6b7a8c" stroke-width="1" stroke-dasharray="5 4"/><text x="910" y="63.0" font-size="11" text-anchor="end" fill="#6b7a8c">规划基线 17 / 17</text>
+<line x1="583.0" y1="270" x2="607.0" y2="270" stroke="#2a78d6" stroke-width="2"/>
+<text x="595.0" y="263.0" font-size="12" text-anchor="middle" fill="#1d2b3a">0</text><text x="595.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">5k</text>
+<path d="M653.0 270 V262.2 a4 4 0 0 1 4 -4 h16 a4 4 0 0 1 4 4 V270 z" fill="#2a78d6"/>
+<text x="665.0" y="251.2" font-size="12" text-anchor="middle" fill="#1d2b3a">1</text><text x="665.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">10k</text>
+<path d="M723.0 270 V226.9 a4 4 0 0 1 4 -4 h16 a4 4 0 0 1 4 4 V270 z" fill="#2a78d6"/>
+<text x="735.0" y="215.9" font-size="12" text-anchor="middle" fill="#1d2b3a">4</text><text x="735.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">15k</text>
+<path d="M793.0 270 V238.7 a4 4 0 0 1 4 -4 h16 a4 4 0 0 1 4 4 V270 z" fill="#2a78d6"/>
+<text x="805.0" y="227.7" font-size="12" text-anchor="middle" fill="#1d2b3a">3</text><text x="805.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">20k</text>
+<path d="M863.0 270 V250.5 a4 4 0 0 1 4 -4 h16 a4 4 0 0 1 4 4 V270 z" fill="#2a78d6"/>
+<text x="875.0" y="239.5" font-size="12" text-anchor="middle" fill="#1d2b3a">2</text><text x="875.0" y="288" font-size="11" text-anchor="middle" fill="#6b7a8c">30k</text>
+<line x1="560" y1="270" x2="910" y2="270" stroke="#c9d3de" stroke-width="1"/><text x="735.0" y="308" font-size="11" text-anchor="middle" fill="#6b7a8c">检查点（训练步数）</text>
+<text x="480" y="326" font-size="11" text-anchor="middle" fill="#6b7a8c">损失在 1 万步后基本走平；成功次数没有随步数上升。失败都是末端偏离对接轴 2 到 5 mm、下行被间隙检查拒绝。</text>
+</svg>

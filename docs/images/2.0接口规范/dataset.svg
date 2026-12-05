@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>从片段到数据集：录制、列出、挑选、划分、写成带版本的清单</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+</defs>
+<rect width="960" height="300" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+<g font-size="13" fill="#1d2b3a" text-anchor="middle">
+<text x="110" y="34" font-size="13" fill="#6b7a8c">谁录的</text>
+<rect x="30" y="50" width="160" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="110" y="77">窗口里手动示教</text>
+<rect x="30" y="106" width="160" height="44" rx="8" fill="#e2f3ec" stroke="#2f8f6b"/><text x="110" y="126">规划器自动示范</text><text x="110" y="143" font-size="11" fill="#2f8f6b">随机化 · 一个种子一条</text>
+<rect x="30" y="162" width="160" height="44" rx="8" fill="#ffffff" stroke="#c9d3de" stroke-dasharray="5 4"/><text x="110" y="189" fill="#6b7a8c">真机录制（阶段 6）</text>
+
+<rect x="236" y="84" width="178" height="96" rx="8" fill="#ffffff" stroke="#1d2b3a"/><text x="325" y="108" font-weight="600">片段目录</text>
+<text x="325" y="128" font-size="11" fill="#6b7a8c">metadata · observations</text><text x="325" y="144" font-size="11" fill="#6b7a8c">scene · robot_config · 图像</text><text x="325" y="164" font-size="11" fill="#c8553d">labels.json（录后标注）</text>
+
+<rect x="450" y="50" width="130" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="515" y="70">列出</text><text x="515" y="86" font-size="11" fill="#6b7a8c">index.json</text>
+<rect x="450" y="110" width="130" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="515" y="130">挑选</text><text x="515" y="146" font-size="11" fill="#6b7a8c">字段=值，去掉废弃的</text>
+<rect x="450" y="170" width="130" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="515" y="190">划分</text><text x="515" y="206" font-size="11" fill="#6b7a8c">整条 / 目标位置 / 场景</text>
+
+<rect x="640" y="84" width="170" height="96" rx="8" fill="#fff7e6" stroke="#d99a2b"/><text x="725" y="108" font-weight="600">数据集清单</text>
+<text x="725" y="128" font-size="11" fill="#6b7a8c">名称 · 版本 · 指纹</text><text x="725" y="144" font-size="11" fill="#6b7a8c">每条片段：场景、标定版本、</text><text x="725" y="160" font-size="11" fill="#6b7a8c">操作员、校验值、所属部分</text>
+
+<rect x="850" y="110" width="84" height="44" rx="8" fill="#e2f3ec" stroke="#2f8f6b"/><text x="892" y="130">导出</text><text x="892" y="146" font-size="11" fill="#2f8f6b">LeRobot v3.0</text>
+</g>
+<g stroke="#1d2b3a" stroke-width="1.4" fill="none">
+<path d="M190 72 L236 110" marker-end="url(#a)"/><path d="M190 128 L236 130" marker-end="url(#a)"/><path d="M190 184 L236 154" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<path d="M414 112 L450 76" marker-end="url(#a)"/><path d="M515 94 L515 110" marker-end="url(#a)"/><path d="M515 154 L515 170" marker-end="url(#a)"/>
+<path d="M580 192 L640 152" marker-end="url(#a)"/><path d="M810 132 L850 132" marker-end="url(#a)"/>
+</g>
+<text x="480" y="262" text-anchor="middle" font-size="12" fill="#6b7a8c">划分只按整条片段进行，不按帧随机划分；录下的数据不被改写，标注放在旁边</text>
+</svg>

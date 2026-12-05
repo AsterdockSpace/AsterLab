@@ -1,0 +1,231 @@
+{
+  "status": "placeholder",
+  "source": "演示用外形：按公开资料里这一类航天器的一般样子画的，不对应任何具体型号，尺寸为假设",
+  "parts": [
+    {
+      "name": "bus",
+      "type": "box",
+      "size": [
+        1.2,
+        0.6,
+        0.5
+      ],
+      "position": [
+        0,
+        0,
+        -0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.78,
+        0.74,
+        0.62,
+        1
+      ]
+    },
+    {
+      "name": "boom",
+      "type": "box",
+      "size": [
+        1.5,
+        0.15,
+        0.12
+      ],
+      "position": [
+        2.7,
+        0,
+        -0.12
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.25,
+        0.28,
+        0.33,
+        1
+      ]
+    },
+    {
+      "name": "wing_port_yoke",
+      "type": "box",
+      "size": [
+        0.06,
+        0.3,
+        0.03
+      ],
+      "position": [
+        0,
+        0.9,
+        -0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.25,
+        0.28,
+        0.33,
+        1
+      ]
+    },
+    {
+      "name": "wing_port",
+      "type": "box",
+      "size": [
+        1.1,
+        3.0,
+        0.02
+      ],
+      "position": [
+        0,
+        4.2,
+        -0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.16,
+        0.38,
+        1
+      ]
+    },
+    {
+      "name": "wing_starboard_yoke",
+      "type": "box",
+      "size": [
+        0.06,
+        0.3,
+        0.03
+      ],
+      "position": [
+        0,
+        -0.9,
+        -0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.25,
+        0.28,
+        0.33,
+        1
+      ]
+    },
+    {
+      "name": "wing_starboard",
+      "type": "box",
+      "size": [
+        1.1,
+        3.0,
+        0.02
+      ],
+      "position": [
+        0,
+        -4.2,
+        -0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.16,
+        0.38,
+        1
+      ]
+    },
+    {
+      "name": "radiator_port",
+      "type": "box",
+      "size": [
+        1.2,
+        0.02,
+        0.9
+      ],
+      "position": [
+        2.8,
+        0.42,
+        -1.25
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.86,
+        0.88,
+        0.9,
+        1
+      ]
+    },
+    {
+      "name": "radiator_starboard",
+      "type": "box",
+      "size": [
+        1.2,
+        0.02,
+        0.9
+      ],
+      "position": [
+        2.8,
+        -0.42,
+        -1.25
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.86,
+        0.88,
+        0.9,
+        1
+      ]
+    },
+    {
+      "name": "compute_bay",
+      "type": "box",
+      "size": [
+        0.8,
+        0.45,
+        0.15
+      ],
+      "position": [
+        0,
+        0,
+        -1.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.9,
+        0.91,
+        0.93,
+        1
+      ]
+    }
+  ]
+}

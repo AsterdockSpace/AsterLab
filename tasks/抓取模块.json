@@ -1,0 +1,48 @@
+{
+  "schema": "wormlab.task/1",
+  "name": "抓取模块",
+  "steps": [
+    {
+      "skill": "take_tool",
+      "params": {
+        "holder": "h1"
+      },
+      "retries": 1
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g2"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "grasp",
+      "params": {
+        "object": "m1"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "place",
+      "params": {
+        "object": "m1"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g0"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "stow_tool",
+      "params": {
+        "holder": "h1"
+      },
+      "retries": 1
+    }
+  ]
+}

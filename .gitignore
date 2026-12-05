@@ -1,0 +1,71 @@
+# Local dependencies, Python caches and tooling
+/.venv
+/.venv-train
+.venv/
+.venv-train/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+
+# Captures, validation output and release bundles
+/outputs/
+.index_cache.json
+/design-qa.md
+*.log
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.lnk
+
+# Local leftovers of the retired PDF technical proposal (0.3.8); docs/技术方案.md replaces it
+/docs/技术方案/
+
+# Local release payloads. Keep provenance and upstream package notices.
+/release/wormlab/
+/release/wormcontrol/*
+!/release/wormcontrol/PACKAGE-INFO.txt
+!/release/wormcontrol/THIRD_PARTY_LICENSES.md
+
+# Reference source archives are inputs. Adapter installers stay local.
+!/reference/旧代源码/legacy-host-gen1-slcan.zip
+!/reference/旧代源码/legacy-host-gen2-candlelight.zip
+/reference/适配器CANable/*.exe
+
+# Temporary files used to recover the release history
+/.git-history-import/
+
+# Assets brought in from customers' CAD models with tools/import_step.py; theirs to share, so kept on this machine
+/assets/imported/
+
+# Settings of this machine alone: its default posture configuration and archived window settings
+/local/
+
+# Sources the orbital sky is baked from; fetched by tools/fetch_sky_sources.py
+/assets/earth/nasa_blue_marble_200412_21600.jpg
+/assets/earth/nasa_black_marble_2016_3km.jpg
+/assets/space/nasa_deep_star_map_16k.jpg
+

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>WormLab 架构：界面进程与规划子进程</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141413"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5C5B56"/></marker></defs>
+<rect width="960" height="560" rx="10" fill="#FAF9F5" stroke="#D8D6CE"/>
+<rect x="20.0" y="20.0" width="560.0" height="520.0" rx="10" fill="#F3F2EC" stroke="#D8D6CE" stroke-width="1"/>
+<text x="36.0" y="44.0" font-size="13" text-anchor="start" fill="#5C5B56" font-weight="600">界面进程 · Qt 主线程 · 16 ms 定时器</text>
+<rect x="620.0" y="20.0" width="320.0" height="520.0" rx="10" fill="#F3F2EC" stroke="#D8D6CE" stroke-width="1"/>
+<text x="636.0" y="44.0" font-size="13" text-anchor="start" fill="#5C5B56" font-weight="600">规划子进程 · planner_process</text>
+<rect x="40.0" y="64.0" width="250.0" height="58.0" rx="6" fill="#ffffff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="165.0" y="90.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">hud · interaction</text>
+<text x="165.0" y="107.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">面板、画布、三维手柄与拾取</text>
+<rect x="40.0" y="150.0" width="250.0" height="58.0" rx="6" fill="#ffffff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="165.0" y="176.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">workbench</text>
+<text x="165.0" y="193.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">主循环、界面状态、暂停与回溯</text>
+<rect x="40.0" y="236.0" width="250.0" height="58.0" rx="6" fill="#ffffff" stroke="#2f6fb3" stroke-width="1"/>
+<text x="165.0" y="262.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">routes</text>
+<text x="165.0" y="279.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">路线、导航、展示牌、回正的步骤</text>
+<rect x="40.0" y="322.0" width="250.0" height="58.0" rx="6" fill="#ffffff" stroke="#17877f" stroke-width="1"/>
+<text x="165.0" y="348.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">controller</text>
+<text x="165.0" y="365.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">状态机、门控、监视、实时跟随</text>
+<rect x="40.0" y="430.0" width="250.0" height="70.0" rx="6" fill="#ffffff" stroke="#17877f" stroke-width="1"/>
+<text x="165.0" y="462.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">scene.Physics</text>
+<text x="165.0" y="479.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">MuJoCo 模型、积分</text>
+<text x="165.0" y="494.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">伺服与重力前馈</text>
+<rect x="330.0" y="322.0" width="230.0" height="58.0" rx="6" fill="#ffffff" stroke="#d9822b" stroke-width="1"/>
+<text x="445.0" y="348.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">rendering.View</text>
+<text x="445.0" y="365.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">唯一渲染器：总览与末端相机</text>
+<rect x="330.0" y="236.0" width="230.0" height="58.0" rx="6" fill="#ffffff" stroke="#d9822b" stroke-width="1"/>
+<text x="445.0" y="262.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">recording</text>
+<text x="445.0" y="279.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">同步录制 · 写盘线程</text>
+<rect x="640.0" y="150.0" width="280.0" height="58.0" rx="6" fill="#ffffff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="780.0" y="176.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">planning</text>
+<text x="780.0" y="193.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">取解顺序、绕障、对接、速度规划</text>
+<rect x="640.0" y="250.0" width="130.0" height="58.0" rx="6" fill="#ffffff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="705.0" y="276.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">posture</text>
+<text x="705.0" y="293.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">姿态代价与取解</text>
+<rect x="790.0" y="250.0" width="130.0" height="58.0" rx="6" fill="#ffffff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="855.0" y="276.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">CollisionChecker</text>
+<text x="855.0" y="293.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">间隙与线段检查</text>
+<rect x="640.0" y="350.0" width="130.0" height="58.0" rx="6" fill="#ffffff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="705.0" y="376.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">kinematics</text>
+<text x="705.0" y="393.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">双向正逆运动学</text>
+<rect x="790.0" y="350.0" width="130.0" height="58.0" rx="6" fill="#ffffff" stroke="#7a5bb5" stroke-width="1"/>
+<text x="855.0" y="376.0" font-size="13" text-anchor="middle" fill="#141413" font-weight="600">reaction</text>
+<text x="855.0" y="393.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">基座反作用</text>
+<line x1="165.0" y1="122.0" x2="165.0" y2="150.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="165.0" y1="208.0" x2="165.0" y2="236.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="165.0" y1="294.0" x2="165.0" y2="322.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="165.0" y1="380.0" x2="165.0" y2="430.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="290.0" y1="196.0" x2="330.0" y2="250.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="290.0" y1="204.0" x2="330.0" y2="336.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M445 380 Q445 465 300 465" fill="none" stroke="#5C5B56" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+<text x="456.0" y="440.0" font-size="11" text-anchor="start" fill="#5C5B56" font-weight="400">读取同一份物理状态</text>
+<line x1="290.0" y1="168.0" x2="640.0" y2="168.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="465.0" y="160.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">请求 / 取消（JSON 行）</text>
+<line x1="640.0" y1="192.0" x2="290.0" y2="192.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="465.0" y="208.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">进度 / 结果</text>
+<line x1="705.0" y1="208.0" x2="705.0" y2="250.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="855.0" y1="208.0" x2="855.0" y2="250.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="705.0" y1="308.0" x2="705.0" y2="350.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<line x1="770.0" y1="300.0" x2="800.0" y2="350.0" stroke="#141413" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M270 380 L270 396 Q270 404 278 404 L598 404 Q606 404 606 412 L606 420 Q606 428 614 428 L772 428 Q780 428 780 420 L780 330 Q780 322 786 316 L792 310" fill="none" stroke="#5C5B56" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+<text x="440.0" y="398.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">实时拖拽在本进程内使用同一个检查器</text>
+<rect x="640.0" y="440.0" width="280.0" height="80.0" rx="6" fill="#ffffff" stroke="#D8D6CE" stroke-width="1"/>
+<text x="780.0" y="464.0" font-size="12" text-anchor="middle" fill="#141413" font-weight="600">请求里是完整快照</text>
+<text x="780.0" y="484.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">关节角 · 支撑端 · 场景 · 载荷 · 权重</text>
+<text x="780.0" y="502.0" font-size="11" text-anchor="middle" fill="#5C5B56" font-weight="400">基座质量与偏转 · robot.json 摘要</text>
+</svg>

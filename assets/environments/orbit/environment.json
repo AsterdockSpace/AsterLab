@@ -1,0 +1,36 @@
+{
+  "schema": "wormlab.environment/1",
+  "id": "orbit",
+  "name": "在轨",
+  "about": "近地轨道：微重力，航天器自由漂浮，太阳平行光",
+  "status": "placeholder",
+  "source": "天空盒为 tools/build_orbit_sky.py 由 NASA 地球影像烘焙的 assets/orbit_skybox.png；没有地面；太阳光强与环境光为占位值，画面里的太阳和地球位置固定，不随光照角度移动",
+  "gravity_m_s2": 0.0,
+  "floating_base": true,
+  "sky": {
+    "file": "../../orbit_skybox.png"
+  },
+  "ground": {
+    "terrain": false,
+    "repeat": 10.0,
+    "reflectance": 0.05,
+    "haze": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "light": {
+    "parallel": true,
+    "headlight": 0.3,
+    "ambient": 0.1,
+    "lamp": 1.0,
+    "azimuth_deg": 105.0,
+    "elevation_deg": 35.0,
+    "elevation_range_deg": [
+      -90.0,
+      90.0
+    ]
+  },
+  "generator": "tools/build_environments.py"
+}

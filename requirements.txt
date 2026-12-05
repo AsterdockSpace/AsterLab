@@ -1,0 +1,10 @@
+mujoco==4.0.1
+numpy==2.5.5
+scipy==1.18.1
+PySide6-Essentials==6.12.0
+Pillow==13.0.0
+pytest==9.2.0
+# wormcontrol: CAN adapter (candleLight / gs_usb), the libusb it needs, and SDL2 for gamepads where XInput is absent.
+python-can[gs-usb]==4.6.1
+libusb-package==1.0.30.1
+pysdl2-dll==2.32.10; sys_platform != "win32"

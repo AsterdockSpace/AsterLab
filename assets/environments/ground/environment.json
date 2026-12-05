@@ -1,0 +1,36 @@
+{
+  "schema": "wormlab.environment/1",
+  "id": "ground",
+  "name": "地面实验室",
+  "about": "地面实验室：正常重力，基座固定，顶部照明",
+  "status": "placeholder",
+  "source": "天空盒为本工具按灰度渐变绘制的占位画面，地面为实验室方格地板；重力取标准值 9.81 m/s²；灯光取 0.3.5 版起沿用的顶灯与头灯设置",
+  "gravity_m_s2": 9.81,
+  "floating_base": false,
+  "sky": {
+    "file": "sky.png"
+  },
+  "ground": {
+    "terrain": true,
+    "repeat": 10.0,
+    "reflectance": 0.05,
+    "haze": [
+      0.105,
+      0.122,
+      0.14
+    ]
+  },
+  "light": {
+    "parallel": false,
+    "headlight": 0.75,
+    "ambient": 0.35,
+    "lamp": 0.7,
+    "azimuth_deg": 326.30993,
+    "elevation_deg": 70.17297,
+    "elevation_range_deg": [
+      5.0,
+      90.0
+    ]
+  },
+  "generator": "tools/build_environments.py"
+}

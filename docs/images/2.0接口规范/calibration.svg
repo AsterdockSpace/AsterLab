@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>锚点标定：图纸上的锚点、实验台上实际的锚点、手动走一圈的顺序，以及四个步骤</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f8f6b"/></marker></defs>
+<rect width="960" height="420" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+<text x="30" y="34" font-size="14" font-weight="600" fill="#1d2b3a">实验台俯视（偏差放大 9 倍画出）</text>
+<line x1="91.9" y1="313.3" x2="214.3" y2="325.3" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="259.7" y1="323.1" x2="370.9" y2="299.8" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="398.0" y1="273.1" x2="408.4" y2="209.7" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="390.5" y1="183.0" x2="237.9" y2="161.6" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="192.1" y1="158.8" x2="102.2" y2="160.6" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<line x1="77.0" y1="183.1" x2="71.3" y2="287.2" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="70.0" cy="311.2" r="16" fill="#1d2b3a" stroke="#1d2b3a" stroke-width="2"/>
+<text x="70.0" y="315.7" font-size="12" text-anchor="middle" fill="#ffffff">r0</text>
+<text x="70.0" y="351.2" font-size="11" text-anchor="middle" fill="#1d2b3a">基准：按图纸</text>
+<circle cx="228.4" cy="311.2" r="16" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="238.2" cy="327.6" r="16" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/>
+<text x="238.2" y="332.1" font-size="12" text-anchor="middle" fill="#1d2b3a">r1</text>
+<text x="228.4" y="351.2" font-size="11" text-anchor="middle" fill="#6b7a8c">图纸差 7.0 mm / 3.4°</text>
+<text x="228.4" y="366.2" font-size="11" text-anchor="middle" fill="#2f8f6b">标定后差 0.19 mm / 0.02°</text>
+<circle cx="386.8" cy="311.2" r="16" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="394.4" cy="294.8" r="16" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/>
+<text x="394.4" y="299.3" font-size="12" text-anchor="middle" fill="#1d2b3a">r2</text>
+<text x="386.8" y="351.2" font-size="11" text-anchor="middle" fill="#6b7a8c">图纸差 6.1 mm / 4.1°</text>
+<text x="386.8" y="366.2" font-size="11" text-anchor="middle" fill="#2f8f6b">标定后差 0.34 mm / 0.04°</text>
+<circle cx="386.8" cy="152.8" r="16" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="412.3" cy="186.0" r="16" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/>
+<text x="412.3" y="190.5" font-size="12" text-anchor="middle" fill="#1d2b3a">r3</text>
+<text x="386.8" y="122.8" font-size="11" text-anchor="middle" fill="#6b7a8c">图纸差 14.2 mm / 0.8°</text>
+<text x="386.8" y="107.8" font-size="11" text-anchor="middle" fill="#2f8f6b">标定后差 0.57 mm / 0.05°</text>
+<circle cx="228.4" cy="152.8" r="16" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="214.1" cy="158.3" r="16" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/>
+<text x="214.1" y="162.8" font-size="12" text-anchor="middle" fill="#1d2b3a">r4</text>
+<text x="228.4" y="122.8" font-size="11" text-anchor="middle" fill="#6b7a8c">图纸差 5.9 mm / 1.4°</text>
+<text x="228.4" y="107.8" font-size="11" text-anchor="middle" fill="#2f8f6b">标定后差 0.18 mm / 0.04°</text>
+<circle cx="70.0" cy="152.8" r="16" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="78.2" cy="161.1" r="16" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/>
+<text x="78.2" y="165.6" font-size="12" text-anchor="middle" fill="#1d2b3a">r5</text>
+<text x="70.0" y="122.8" font-size="11" text-anchor="middle" fill="#6b7a8c">图纸差 4.9 mm / 1.5°</text>
+<text x="70.0" y="107.8" font-size="11" text-anchor="middle" fill="#2f8f6b">标定后差 0.20 mm / 0.04°</text>
+<g font-size="11" fill="#6b7a8c"><circle cx="46" cy="396" r="8" fill="none" stroke="#8a97a8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="62" y="400">图纸上的位置</text>
+<circle cx="166" cy="396" r="8" fill="#e2f3ec" stroke="#2f8f6b" stroke-width="2"/><text x="182" y="400">实际位置</text>
+<line x1="258" y1="396" x2="296" y2="396" stroke="#2f8f6b" stroke-width="2" marker-end="url(#a)"/><text x="304" y="400">手动走一圈的顺序，最后回到 r0 闭环</text></g>
+<rect x="560" y="58" width="370" height="64" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="576" y="80" font-size="13" font-weight="600" fill="#1d2b3a">1　图纸</text><text x="576" y="98" font-size="11.5" fill="#1d2b3a">除基准外的锚点标为“未标定”</text><text x="576" y="114" font-size="11.5" fill="#6b7a8c">规划器、策略和常规对接都拒绝去</text>
+<line x1="745" y1="122" x2="745" y2="136" stroke="#1d2b3a" stroke-width="1.5"/>
+<rect x="560" y="138" width="370" height="64" rx="8" fill="#e2f3ec" stroke="#2f8f6b"/><text x="576" y="160" font-size="13" font-weight="600" fill="#1d2b3a">2　手动走一圈</text><text x="576" y="178" font-size="11.5" fill="#1d2b3a">看到锚点 → 辅助把手引到看到的位置</text><text x="576" y="194" font-size="11.5" fill="#6b7a8c">锁紧处承载 → 按关节角登记锚点位姿</text>
+<line x1="745" y1="202" x2="745" y2="216" stroke="#1d2b3a" stroke-width="1.5"/>
+<rect x="560" y="218" width="370" height="64" rx="8" fill="#ffffff" stroke="#1d2b3a"/><text x="576" y="240" font-size="13" font-weight="600" fill="#1d2b3a">3　平差</text><text x="576" y="258" font-size="11.5" fill="#1d2b3a">每次交接是一条测量，回到 r0 多出一条</text><text x="576" y="274" font-size="11.5" fill="#6b7a8c">把锚点放在各条测量最一致的位置</text>
+<line x1="745" y1="282" x2="745" y2="296" stroke="#1d2b3a" stroke-width="1.5"/>
+<rect x="560" y="298" width="370" height="64" rx="8" fill="#fdf0ec" stroke="#c8553d"/><text x="576" y="320" font-size="13" font-weight="600" fill="#1d2b3a">4　标定后的场景</text><text x="576" y="338" font-size="11.5" fill="#1d2b3a">写到 outputs/calibration/，等人确认</text><text x="576" y="354" font-size="11.5" fill="#6b7a8c">规划器在真实的实验台上走完同一圈</text>
+</svg>

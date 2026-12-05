@@ -1,0 +1,10 @@
+{
+  "schema": "wormlab.task/1",
+  "name": "取回展示牌",
+  "steps": [
+    {"skill": "walk", "params": {"to": "t3"}, "retries": 1},
+    {"skill": "show_board", "params": {}, "retries": 0},
+    {"skill": "walk", "params": {"to": "t0"}, "retries": 1,
+     "on_failure": {"steps": [{"skill": "walk", "params": {"to": "t1"}, "retries": 0}], "then": "retry"}}
+  ]
+}

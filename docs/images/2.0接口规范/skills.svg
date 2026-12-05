@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>任务、技能、执行器与控制器之间的往来</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8553d"/></marker>
+</defs>
+<rect width="960" height="470" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+<!-- who asks -->
+<text x="110" y="34" text-anchor="middle" font-size="13" fill="#6b7a8c">谁提出</text>
+<g font-size="13" fill="#1d2b3a" text-anchor="middle">
+<rect x="30" y="50" width="160" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="110" y="77">任务文件 / 列表</text>
+<rect x="30" y="106" width="160" height="44" rx="8" fill="#ffffff" stroke="#c9d3de"/><text x="110" y="133">一句话（规则占位）</text>
+<rect x="30" y="162" width="160" height="44" rx="8" fill="#ffffff" stroke="#c9d3de" stroke-dasharray="5 4"/><text x="110" y="189" fill="#6b7a8c">语言模型（阶段 4 后）</text>
+</g>
+<text x="110" y="232" text-anchor="middle" font-size="12" fill="#6b7a8c">都只能给出技能请求：</text>
+<text x="110" y="250" text-anchor="middle" font-size="12" fill="#6b7a8c">名称 + 参数</text>
+<line x1="190" y1="128" x2="246" y2="128" stroke="#1d2b3a" stroke-width="2" marker-end="url(#a)"/>
+
+<!-- runner -->
+<rect x="250" y="26" width="330" height="330" rx="10" fill="#fff6ec" stroke="#e08a2e" stroke-width="1.5"/>
+<text x="266" y="50" font-size="14" font-weight="600" fill="#1d2b3a">执行器 Runner</text>
+<text x="564" y="50" text-anchor="end" font-size="12" fill="#6b7a8c">正在执行的技能，外层在上</text>
+<g font-size="13" fill="#1d2b3a">
+<rect x="266" y="62" width="298" height="38" rx="6" fill="#ffffff" stroke="#e08a2e"/><text x="280" y="86">task　任务：第 1 步 / 共 3 步</text>
+<rect x="286" y="106" width="278" height="38" rx="6" fill="#ffffff" stroke="#e08a2e"/><text x="300" y="130">walk　走到 t3</text>
+<rect x="306" y="150" width="258" height="38" rx="6" fill="#ffffff" stroke="#e08a2e"/><text x="320" y="174">dock　对接 t2</text>
+</g>
+<text x="266" y="214" font-size="12" fill="#6b7a8c">技能的执行体每次交出一步，等结果回来再往下走：</text>
+<g font-size="12" fill="#1d2b3a">
+<rect x="266" y="224" width="92" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="312" y="244" text-anchor="middle">Ready 可中断点</text>
+<rect x="364" y="224" width="96" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="412" y="244" text-anchor="middle">Move 规划并运动</text>
+<rect x="466" y="224" width="98" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="515" y="244" text-anchor="middle">Call 调用技能</text>
+<rect x="266" y="260" width="92" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="312" y="280" text-anchor="middle">Settle 等停稳</text>
+<rect x="364" y="260" width="96" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="412" y="280" text-anchor="middle">Dwell 停留</text>
+<rect x="466" y="260" width="98" height="30" rx="5" fill="#eaf3fb" stroke="#3b7fc4"/><text x="515" y="280" text-anchor="middle">Record 记一步</text>
+</g>
+<text x="266" y="316" font-size="12" fill="#6b7a8c">每个技能：能否开始 ready → 执行体 run → 成功判据 achieved</text>
+<text x="266" y="336" font-size="12" fill="#6b7a8c">在可中断点可以暂停、单步停住，或换成另一个技能</text>
+
+<!-- planner -->
+<rect x="640" y="26" width="290" height="92" rx="10" fill="#ffffff" stroke="#c9d3de"/>
+<text x="656" y="50" font-size="14" font-weight="600" fill="#1d2b3a">规划</text>
+<text x="656" y="72" font-size="12" fill="#6b7a8c">窗口里是规划进程，测试和工具里当场求解</text>
+<text x="656" y="92" font-size="12" fill="#6b7a8c">逆解、碰撞路径、对接通道</text>
+<line x1="580" y1="56" x2="636" y2="56" stroke="#1d2b3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="608" y="48" text-anchor="middle" font-size="11" fill="#1d2b3a">request</text>
+<line x1="640" y1="92" x2="584" y2="92" stroke="#1d2b3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="610" y="110" text-anchor="middle" font-size="11" fill="#1d2b3a">accept / reject</text>
+
+<!-- controller -->
+<rect x="640" y="150" width="290" height="206" rx="10" fill="#eaf3fb" stroke="#3b7fc4" stroke-width="1.5"/>
+<text x="656" y="174" font-size="14" font-weight="600" fill="#1d2b3a">控制器 Controller</text>
+<text x="656" y="198" font-size="12" fill="#1d2b3a">submit(意图)：Trajectory、Transfer、</text>
+<text x="656" y="216" font-size="12" fill="#1d2b3a">Grasp、PutDown、Resume</text>
+<text x="656" y="244" font-size="12" fill="#1d2b3a">技能读到的状态：阶段、支撑端、锚点、</text>
+<text x="656" y="262" font-size="12" fill="#1d2b3a">对接偏差、时钟、基座偏转</text>
+<line x1="656" y1="280" x2="914" y2="280" stroke="#c9d3de"/>
+<text x="656" y="302" font-size="12" fill="#6b7a8c">安全壳、九轴、换支撑三步都在这一侧。</text>
+<text x="656" y="320" font-size="12" fill="#6b7a8c">技能够不到后端和仿真模型。</text>
+<line x1="580" y1="206" x2="636" y2="206" stroke="#1d2b3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="608" y="198" text-anchor="middle" font-size="11" fill="#1d2b3a">意图</text>
+<line x1="640" y1="252" x2="584" y2="252" stroke="#1d2b3a" stroke-width="2" marker-end="url(#a)"/>
+<text x="610" y="270" text-anchor="middle" font-size="11" fill="#1d2b3a">状态</text>
+
+<!-- failure -->
+<rect x="30" y="378" width="900" height="72" rx="10" fill="#fdf1ee" stroke="#c8553d"/>
+<text x="46" y="402" font-size="14" font-weight="600" fill="#1d2b3a">一个技能没做成时</text>
+<text x="46" y="424" font-size="12" fill="#6b7a8c">规划失败、运动被保持、意图被拒绝、成功判据不满足</text>
+<g font-size="13" fill="#1d2b3a" text-anchor="middle">
+<rect x="360" y="394" width="120" height="40" rx="6" fill="#ffffff" stroke="#c8553d"/><text x="420" y="419">重试 retries 次</text>
+<rect x="520" y="394" width="130" height="40" rx="6" fill="#ffffff" stroke="#c8553d"/><text x="585" y="419">处置流程 on_failure</text>
+<rect x="690" y="394" width="224" height="40" rx="6" fill="#ffffff" stroke="#c8553d"/><text x="802" y="419">then：再试一次 / 跳过 / 停止</text>
+</g>
+<line x1="480" y1="414" x2="516" y2="414" stroke="#c8553d" stroke-width="2" marker-end="url(#r)"/>
+<line x1="650" y1="414" x2="686" y2="414" stroke="#c8553d" stroke-width="2" marker-end="url(#r)"/>
+</svg>

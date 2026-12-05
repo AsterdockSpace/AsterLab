@@ -1,0 +1,153 @@
+{
+  "status": "placeholder",
+  "source": "演示用外形：按公开资料里这一类航天器的一般样子画的，不对应任何具体型号，尺寸为假设",
+  "parts": [
+    {
+      "name": "bus",
+      "type": "cylinder",
+      "size": [
+        0.7,
+        0.9
+      ],
+      "position": [
+        0,
+        0,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "color": [
+        0.78,
+        0.74,
+        0.62,
+        1
+      ]
+    },
+    {
+      "name": "telescope",
+      "type": "cylinder",
+      "size": [
+        0.48,
+        0.65
+      ],
+      "position": [
+        1.55,
+        0,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "color": [
+        0.25,
+        0.28,
+        0.33,
+        1
+      ]
+    },
+    {
+      "name": "sunshade",
+      "type": "cylinder",
+      "size": [
+        0.62,
+        0.25
+      ],
+      "position": [
+        2.45,
+        0,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        90,
+        0
+      ],
+      "color": [
+        0.8,
+        0.62,
+        0.22,
+        1
+      ]
+    },
+    {
+      "name": "wing_yoke",
+      "type": "box",
+      "size": [
+        0.05,
+        0.225,
+        0.025
+      ],
+      "position": [
+        -0.4,
+        -1.0,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.25,
+        0.28,
+        0.33,
+        1
+      ]
+    },
+    {
+      "name": "wing",
+      "type": "box",
+      "size": [
+        0.65,
+        1.3,
+        0.015
+      ],
+      "position": [
+        -0.4,
+        -2.5,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.16,
+        0.38,
+        1
+      ]
+    },
+    {
+      "name": "radiator",
+      "type": "box",
+      "size": [
+        0.45,
+        0.015,
+        0.35
+      ],
+      "position": [
+        -0.3,
+        0.72,
+        -0.7
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.86,
+        0.88,
+        0.9,
+        1
+      ]
+    }
+  ]
+}

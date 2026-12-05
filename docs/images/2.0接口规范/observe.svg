@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>抵近观察的几何关系与成功判据</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b7fc4"/></marker>
+</defs>
+<rect width="960" height="400" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+<text x="30" y="36" font-size="14" font-weight="600" fill="#1d2b3a">观察位姿</text>
+<!-- target surface -->
+<rect x="60" y="318" width="470" height="14" fill="#dfe6ee" stroke="#c9d3de"/>
+<text x="536" y="330" font-size="12" fill="#6b7a8c">目标所在表面</text>
+<circle cx="290" cy="318" r="5" fill="#c8553d"/>
+<text x="290" y="352" text-anchor="middle" font-size="12" fill="#c8553d">目标点</text>
+<!-- normal -->
+<line x1="290" y1="312" x2="290" y2="262" stroke="#6b7a8c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="298" y="270" font-size="12" fill="#6b7a8c">外法线</text>
+<!-- tilt fan -->
+<g stroke="#3b7fc4" stroke-width="1" stroke-dasharray="3 4" fill="none">
+<line x1="290" y1="318" x2="216" y2="115"/><line x1="290" y1="318" x2="166" y2="141"/><line x1="290" y1="318" x2="124" y2="179"/>
+<line x1="290" y1="318" x2="364" y2="115"/><line x1="290" y1="318" x2="414" y2="141"/><line x1="290" y1="318" x2="456" y2="179"/>
+</g>
+<path d="M124 179 A216 216 0 0 1 456 179" fill="none" stroke="#3b7fc4" stroke-width="1"/>
+<text x="470" y="176" font-size="12" fill="#3b7fc4">偏斜 20°、35°、50°</text>
+<text x="470" y="194" font-size="12" fill="#3b7fc4">各 6 个方向</text>
+<!-- end with camera, straight on -->
+<g>
+<rect x="262" y="60" width="56" height="76" rx="4" fill="#eaf3fb" stroke="#3b7fc4" stroke-width="1.5"/>
+<rect x="278" y="60" width="24" height="76" fill="#fbfcfe" stroke="#3b7fc4" stroke-dasharray="3 3"/>
+<circle cx="290" cy="102" r="6" fill="#1d2b3a"/>
+<line x1="246" y1="136" x2="334" y2="136" stroke="#1d2b3a" stroke-width="2"/>
+<text x="340" y="140" font-size="12" fill="#1d2b3a">对接面</text>
+<text x="330" y="100" font-size="12" fill="#1d2b3a">相机在对接面后 35 mm，</text>
+<text x="330" y="118" font-size="12" fill="#1d2b3a">沿对接轴向外看，视场 120°</text>
+<text x="254" y="76" text-anchor="end" font-size="12" fill="#6b7a8c">活动端</text>
+</g>
+<line x1="290" y1="110" x2="290" y2="308" stroke="#3b7fc4" stroke-width="2" marker-end="url(#b)"/>
+<line x1="236" y1="102" x2="236" y2="318" stroke="#1d2b3a" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="228" y="214" text-anchor="end" font-size="12" fill="#1d2b3a">相机到目标</text>
+<text x="228" y="232" text-anchor="end" font-size="12" fill="#1d2b3a">250 ± 20 mm</text>
+<text x="60" y="376" font-size="12" fill="#6b7a8c">先试正对目标的位姿，够不到或被挡住时再试偏斜的。绕视线的滚转不限，每个方向试 6 个。</text>
+
+<!-- image -->
+<text x="640" y="36" font-size="14" font-weight="600" fill="#1d2b3a">末端相机画面 480 × 320</text>
+<rect x="640" y="56" width="288" height="192" fill="#10202e" stroke="#1d2b3a"/>
+<line x1="784" y1="56" x2="784" y2="248" stroke="#3a5068" stroke-dasharray="4 4"/>
+<line x1="640" y1="152" x2="928" y2="152" stroke="#3a5068" stroke-dasharray="4 4"/>
+<circle cx="784" cy="152" r="14.4" fill="none" stroke="#e08a2e" stroke-width="2"/>
+<circle cx="788" cy="149" r="4" fill="#c8553d"/>
+<text x="806" y="140" font-size="12" fill="#e08a2e">偏心 ≤ 0.15 个半幅高</text>
+<g font-size="12" fill="#1d2b3a">
+<text x="640" y="276">成功判据（占位值）：</text>
+<text x="640" y="298">· 目标在画面内，偏离中心不超过 0.15 个半幅高</text>
+<text x="640" y="318">· 相机到目标 250 ± 20 mm</text>
+<text x="640" y="338">· 视线上离目标 30 mm 以外没有实体</text>
+<text x="640" y="358">· 关节速度低于 2°/s，保持 1 s</text>
+</g>
+</svg>

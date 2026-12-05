@@ -1,0 +1,193 @@
+{
+  "status": "placeholder",
+  "source": "假设：锚点按 0.5 m 间距布在机器人能站的表面上，真实航天器上的位置和数量未知",
+  "anchors": [
+    {
+      "id": "a1",
+      "name": "a1",
+      "surface_point": [
+        -0.5,
+        -0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a2",
+      "name": "a2",
+      "surface_point": [
+        0.0,
+        -0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a3",
+      "name": "a3",
+      "surface_point": [
+        0.5,
+        -0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a4",
+      "name": "a4",
+      "surface_point": [
+        -0.5,
+        0.0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a5",
+      "name": "a5",
+      "surface_point": [
+        0.0,
+        0.0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a6",
+      "name": "a6",
+      "surface_point": [
+        0.5,
+        0.0,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a7",
+      "name": "a7",
+      "surface_point": [
+        -0.5,
+        0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a8",
+      "name": "a8",
+      "surface_point": [
+        0.0,
+        0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "a9",
+      "name": "a9",
+      "surface_point": [
+        0.5,
+        0.5,
+        0
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "start": "a1",
+  "route": [
+    "a2",
+    "a3",
+    "a6",
+    "a9",
+    "a8",
+    "a7",
+    "a4",
+    "a5",
+    "a2",
+    "a1"
+  ],
+  "holders": [],
+  "slots": [],
+  "sockets": []
+}

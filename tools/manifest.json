@@ -1,0 +1,685 @@
+{
+  "schema": "wormlab.tools-catalog/1",
+  "categories": [
+    {
+      "id": "asset",
+      "title": "航天器与机器人资产构建、多表面锚点布设与巡检诊断"
+    },
+    {
+      "id": "task",
+      "title": "任务无头执行与实验台误差标定"
+    },
+    {
+      "id": "data_policy",
+      "title": "示范录制、数据集划分、LeRobot 导出与策略服务"
+    },
+    {
+      "id": "evaluation",
+      "title": "基准测试与各技能专项能力评测"
+    },
+    {
+      "id": "verification",
+      "title": "窗口交互、HUD 布局与分模块回归验证"
+    },
+    {
+      "id": "docs_release",
+      "title": "文档网页构建、配图截取与跨平台源码打包"
+    },
+    {
+      "id": "wormcontrol",
+      "title": "真机手柄上位机通信点名、压测与界面冒烟"
+    }
+  ],
+  "tools": [
+    {
+      "id": "import_step",
+      "path": "tools/import_step.py",
+      "cli": "python -m wormlab.cli asset import-step",
+      "category": "asset",
+      "env": ".venv + requirements-tools.txt",
+      "gui_entry": "workbench_library.py",
+      "summary": "将航天器 STEP 包络导入为四文件资产（光学材质、双面法线网格、安全包络方盒、多表面跨平面锚点与通道校核）"
+    },
+    {
+      "id": "layout_anchors",
+      "path": "tools/layout_anchors.py",
+      "cli": "python -m wormlab.cli asset anchors",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "针对指定机器人型号在已有航天器资产或场景上自动重排多表面跨平面锚点（82–165 mm 零扭转折棱桥接），或校核多型号 80 mm 对接通道与全路线规划"
+    },
+    {
+      "id": "inspect_asset",
+      "path": "tools/inspect_asset.py",
+      "cli": "python -m wormlab.cli asset inspect",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "离屏渲染场景或航天器资产八宫格多视角巡检图（总览、六主向表面、末端第一视角），并输出穿入检查、数据来源与可执行任务清单"
+    },
+    {
+      "id": "build_environments",
+      "path": "tools/build_environments.py",
+      "cli": "python -m wormlab.cli asset environments",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "生成 assets/environments/ 下的地面实验室、在轨、月面三套环境资产（天空盒、地面贴图、光照与重力设置）"
+    },
+    {
+      "id": "build_placeholder_satellites",
+      "path": "tools/build_placeholder_satellites.py",
+      "cli": "python -m wormlab.cli asset placeholder-satellites",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "生成 assets/satellites/ 下的四型演示用占位航天器资产（平板互联网星、箱式通信星、圆柱红外星、大尺寸算力星）"
+    },
+    {
+      "id": "build_robot_step_assets",
+      "path": "tools/build_robot_step_assets.py",
+      "cli": "python -m wormlab.cli asset robot-step",
+      "category": "asset",
+      "env": ".venv + requirements-tools.txt",
+      "gui_entry": null,
+      "summary": "由 2.0 机械臂与三爪底座 STEP 模型生成凸包碰撞 STL、解析法线多材质视觉 MSH 及三级锁紧齿轮网格"
+    },
+    {
+      "id": "fetch_sky_sources",
+      "path": "tools/fetch_sky_sources.py",
+      "cli": "python -m wormlab.cli asset fetch-sky",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "拉取烘焙轨道天空盒所需的 NASA 昼夜地球与深空星图源图像"
+    },
+    {
+      "id": "build_orbit_sky",
+      "path": "tools/build_orbit_sky.py",
+      "cli": "python -m wormlab.cli asset build-sky",
+      "category": "asset",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "离线烘焙带大气单次散射与地球弧面的轨道立方体天空盒贴图"
+    },
+    {
+      "id": "run_task",
+      "path": "tools/run_task.py",
+      "cli": "python -m wormlab.cli ops run-task",
+      "category": "task",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "无窗口运行任务 JSON 或自然语言指令，支持指定场景/资产、机器人型号（--robot）与故障注入（--faults）"
+    },
+    {
+      "id": "calibrate_bench",
+      "path": "tools/calibrate_bench.py",
+      "cli": "python -m wormlab.cli ops calibrate",
+      "category": "task",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "在带锚点安装偏差与未知横梁的仿真实验台上完成手动巡测平差、未观测空间保守避障与路线复验"
+    },
+    {
+      "id": "generate_demos",
+      "path": "tools/generate_demos.py",
+      "cli": "python -m wormlab.cli data record",
+      "category": "data_policy",
+      "env": ".venv",
+      "gui_entry": "workbench_data.py",
+      "summary": "在多表面场景（--base / --mix s1）、双端支撑与多机型下多进程并行录制紧凑型漏斗纠偏示范片段"
+    },
+    {
+      "id": "dataset",
+      "path": "tools/dataset.py",
+      "cli": "python -m wormlab.cli data index",
+      "category": "data_policy",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "列出、校验、标注录制片段并按整条片段构建带版本的数据集划分清单"
+    },
+    {
+      "id": "export_lerobot",
+      "path": "tools/export_lerobot.py",
+      "cli": "python -m wormlab.cli data export",
+      "category": "data_policy",
+      "env": ".venv-train",
+      "gui_entry": "workbench_data.py",
+      "summary": "将数据集清单导出为 LeRobot v3 数据集并执行回读一致性校验"
+    },
+    {
+      "id": "policy_server",
+      "path": "tools/policy_server.py",
+      "cli": "python -m wormlab.cli train serve-scripted",
+      "category": "data_policy",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "将内置脚本替身策略以独立进程运行为 wormlab.policy/3 网络服务"
+    },
+    {
+      "id": "lerobot_policy_server",
+      "path": "tools/lerobot_policy_server.py",
+      "cli": "python -m wormlab.cli train serve",
+      "category": "data_policy",
+      "env": ".venv-train",
+      "gui_entry": "serving.py",
+      "summary": "加载 LeRobot 训练检查点（ACT、Diffusion Policy、SmolVLA 等）并提供闭环推理服务"
+    },
+    {
+      "id": "run_benchmark",
+      "path": "tools/run_benchmark.py",
+      "cli": "python -m wormlab.cli eval benchmark",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": "workbench_evaluation.py",
+      "summary": "在四型占位卫星上并行运行行走、巡检、模块更换与太阳翼辅助展开（含故障注入）基准用例并校验末态静止"
+    },
+    {
+      "id": "evaluate_policy",
+      "path": "tools/evaluate_policy.py",
+      "cli": "python -m wormlab.cli eval policy",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": "workbench_evaluation.py",
+      "summary": "在未见布置上闭环评测策略与规划基线的成功率、对接偏差、安全拒绝数与响应延迟"
+    },
+    {
+      "id": "evaluate_assist",
+      "path": "tools/evaluate_assist.py",
+      "cli": "python -m wormlab.cli eval assist",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "用脚本操作员对比各内置场景上有无对接辅助时的手动对接与整轮行走指标"
+    },
+    {
+      "id": "evaluate_observe",
+      "path": "tools/evaluate_observe.py",
+      "cli": "python -m wormlab.cli eval observe",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "遍历内置场景全部锚点评测抵近观察技能的可达性与成像几何"
+    },
+    {
+      "id": "evaluate_grasp",
+      "path": "tools/evaluate_grasp.py",
+      "cli": "python -m wormlab.cli eval grasp",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "遍历多种模块摆放位姿评测抓手抓取与放回成功率"
+    },
+    {
+      "id": "evaluate_insert",
+      "path": "tools/evaluate_insert.py",
+      "cli": "python -m wormlab.cli eval insert",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "遍历插座位置偏差评测有无接触力柔顺时的插头插入与拔出表现"
+    },
+    {
+      "id": "evaluate_wing",
+      "path": "tools/evaluate_wing.py",
+      "cli": "python -m wormlab.cli eval wing",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "遍历卡滞角与脱开力矩评测太阳翼背面推展辅助展开能力"
+    },
+    {
+      "id": "benchmark_planning",
+      "path": "tools/benchmark_planning.py",
+      "cli": "python -m wormlab.cli eval planning",
+      "category": "evaluation",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "在固定规划输入集上串行测量逆解、碰撞与轨迹规划耗时中位数"
+    },
+    {
+      "id": "run_checks",
+      "path": "tools/run_checks.py",
+      "cli": "python -m wormlab.cli ops checks",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "按 AGENTS.md 改动范围执行分级回归检查、校验工具资产清单完整性并审计界面中文文案与文档同步"
+    },
+    {
+      "id": "verify_ui_controls",
+      "path": "tools/verify_ui_controls.py",
+      "cli": "python -m wormlab.cli ops verify ui-controls",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查真实窗口在规划、运动与支撑交接过程中的空格暂停与继续控制"
+    },
+    {
+      "id": "verify_manual_controls",
+      "path": "tools/verify_manual_controls.py",
+      "cli": "python -m wormlab.cli ops verify manual-controls",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查键盘末端点动、底部关节条拖拽、双端锁定状态与按钮样式"
+    },
+    {
+      "id": "verify_hud_text_layout",
+      "path": "tools/verify_hud_text_layout.py",
+      "cli": "python -m wormlab.cli ops verify hud-text-layout",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查左侧面板各页面文案不裁切、无空行且不超出面板宽度（无横向滚动条）"
+    },
+    {
+      "id": "verify_hud_v040",
+      "path": "tools/verify_hud_v040.py",
+      "cli": "python -m wormlab.cli ops verify hud-v040",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "离线整体验收调用的多分辨率原生 HUD 透明混合、收起与全屏检查"
+    },
+    {
+      "id": "verify_scene_refinements",
+      "path": "tools/verify_scene_refinements.py",
+      "cli": "python -m wormlab.cli ops verify scene-refinements",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查矩形表面尺寸、内置场景闭环与展示牌背面接口对接"
+    },
+    {
+      "id": "verify_assist_entry",
+      "path": "tools/verify_assist_entry.py",
+      "cli": "python -m wormlab.cli ops verify assist-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口内键盘/坐标轴进出对接通道、脚本手柄辅助下压对接、Back 急停与策略 RT 接管"
+    },
+    {
+      "id": "verify_task_entry",
+      "path": "tools/verify_task_entry.py",
+      "cli": "python -m wormlab.cli ops verify task-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口任务页清单、成套任务模板、自然语言解析执行、取放作业部与故障注入"
+    },
+    {
+      "id": "verify_library_entry",
+      "path": "tools/verify_library_entry.py",
+      "cli": "python -m wormlab.cli ops verify library-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查场景库分组筛选、机器人型号切换与归档恢复、光照切换及窗口内导入 STEP 模型"
+    },
+    {
+      "id": "verify_calibration_entry",
+      "path": "tools/verify_calibration_entry.py",
+      "cli": "python -m wormlab.cli ops verify calibration-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口标定页的实验台加载、实测锚点登记、平差写出保守场景与人工确认放开未观测空间"
+    },
+    {
+      "id": "verify_data_entry",
+      "path": "tools/verify_data_entry.py",
+      "cli": "python -m wormlab.cli ops verify data-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口数据页、评测页与状态页通过后台进程调用自动示范、基准用例与替身策略评测"
+    },
+    {
+      "id": "verify_policy_entry",
+      "path": "tools/verify_policy_entry.py",
+      "cli": "python -m wormlab.cli ops verify policy-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口策略面板选择替身或检查点、对齐评测种子布置并闭环完成对接"
+    },
+    {
+      "id": "verify_review_entry",
+      "path": "tools/verify_review_entry.py",
+      "cli": "python -m wormlab.cli ops verify review-entry",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "检查窗口录制片段回看、接管段与分段标注、弃用标记及结束后恢复原场景"
+    },
+    {
+      "id": "verify_camera_v038",
+      "path": "tools/verify_camera_v038.py",
+      "cli": "python -m wormlab.cli ops verify camera-v038",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "测量观察视角平滑跟随响应速率上限与双段物理对接全程整机入画（0.3.8 基线复验）"
+    },
+    {
+      "id": "verify_lighting_v037",
+      "path": "tools/verify_lighting_v037.py",
+      "cli": "python -m wormlab.cli ops verify lighting-v037",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "比对物理与控制数组哈希签名下的轨道日出与场景光照渲染回归（0.3.7 基线复验）"
+    },
+    {
+      "id": "build_tech_doc",
+      "path": "tools/build_tech_doc.py",
+      "cli": "python -m wormlab.cli ops docs",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "将 docs/ 下七份核心 Markdown 文档转换为带侧栏目录的同名 HTML 网页，支持 --check 一致性校验"
+    },
+    {
+      "id": "build_manual_figures",
+      "path": "tools/build_manual_figures.py",
+      "cli": "python -m wormlab.cli ops figures manual",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "由窗口自身画面合成截取 docs/images/操作手册/ 下的各页配图"
+    },
+    {
+      "id": "build_asset_figures",
+      "path": "tools/build_asset_figures.py",
+      "cli": "python -m wormlab.cli ops figures asset",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "渲染四型占位航天器部署机器人的示意图至 docs/images/2.0接口规范/"
+    },
+    {
+      "id": "build_tech_figures",
+      "path": "tools/build_tech_figures.py",
+      "cli": "python -m wormlab.cli ops figures tech",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "生成 docs/images/技术方案/ 下的架构与算法矢量 SVG 配图"
+    },
+    {
+      "id": "build_plan_figures",
+      "path": "tools/build_plan_figures.py",
+      "cli": "python -m wormlab.cli ops figures plan",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "生成 docs/images/2.0研发规划/ 下的阶段路线矢量 SVG 配图"
+    },
+    {
+      "id": "package_release",
+      "path": "tools/package_release.py",
+      "cli": "python -m wormlab.cli ops package",
+      "category": "docs_release",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "校验当前版本验收报告后构建 Windows (.zip) 与 macOS/Linux (.tar.gz) 离线源码发布包"
+    },
+    {
+      "id": "wormcontrol_smoke_ui",
+      "path": "tools/wormcontrol/smoke_ui.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "wormControl 离屏端到端界面装配冒烟（建窗、仿真连接、点动、记点、急停、恢复与关窗）"
+    },
+    {
+      "id": "wormcontrol_smoke_3d_gl",
+      "path": "tools/wormcontrol/smoke_3d_gl.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "wormControl 真实窗口 OpenGL 三维视图渲染冒烟"
+    },
+    {
+      "id": "wormcontrol_ping_readonly",
+      "path": "tools/wormcontrol/ping_readonly.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "真机 CAN 总线只读点名（仅发送读取帧确认 J1–J7 在线状态，不发动作帧）"
+    },
+    {
+      "id": "wormcontrol_hw_probe",
+      "path": "tools/wormcontrol/hw_probe.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "真机通信与松力矩回包体检工具"
+    },
+    {
+      "id": "wormcontrol_bandwidth",
+      "path": "tools/wormcontrol/bandwidth.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "USB/CAN 适配器链路帧率与带宽压测工具"
+    },
+    {
+      "id": "wormcontrol_make_touch_shortcut",
+      "path": "tools/wormcontrol/make_touch_shortcut.py",
+      "cli": null,
+      "category": "wormcontrol",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "在 Windows 桌面创建触屏掌机模式快捷方式"
+    }
+  ],
+  "scopes": {
+    "anchors": {
+      "description": "多表面锚点重排、STEP 资产导入与多型号对接通道校验",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_import_step.py",
+          "tests/test_anchor_layout.py",
+          "tests/test_assets.py",
+          "tests/test_catalog.py",
+          "-q"
+        ],
+        [
+          "tools/layout_anchors.py",
+          "audit",
+          "assets/satellites/geo_box",
+          "--robot",
+          "default,worm_2_0_077",
+          "--fast"
+        ]
+      ]
+    },
+    "assets": {
+      "description": "资源页、型号切换、场景列表、环境与模型导入入口",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_catalog.py",
+          "tests/test_import_step.py",
+          "tests/test_assets.py",
+          "tests/test_twin.py",
+          "tests/test_environment.py",
+          "-q"
+        ],
+        [
+          "tools/verify_library_entry.py"
+        ]
+      ]
+    },
+    "planning": {
+      "description": "运动学、碰撞间隙、姿态代价与轨迹规划",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_kinematics.py",
+          "tests/test_planning.py",
+          "tests/test_docking_v034.py",
+          "-q"
+        ]
+      ]
+    },
+    "assist": {
+      "description": "手动操控、对接辅助与手柄输入",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_assist.py",
+          "tests/test_teleop.py",
+          "-q"
+        ],
+        [
+          "tools/verify_assist_entry.py"
+        ]
+      ]
+    },
+    "tasks": {
+      "description": "技能、成套任务模板、作业部与太阳翼展开",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_skills.py",
+          "tests/test_scenarios_stage.py",
+          "tests/test_wing.py",
+          "-q"
+        ],
+        [
+          "tools/verify_task_entry.py"
+        ]
+      ]
+    },
+    "calibration": {
+      "description": "实验台标定、未观测空间与支撑交接",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_calibration.py",
+          "tests/test_space.py",
+          "-q"
+        ],
+        [
+          "tools/calibrate_bench.py",
+          "--seed",
+          "0"
+        ],
+        [
+          "tools/verify_calibration_entry.py"
+        ]
+      ]
+    },
+    "data": {
+      "description": "录制、自动示范、片段库与 LeRobot 导出",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_demonstrations.py",
+          "tests/test_episode_v3.py",
+          "tests/test_exporting.py",
+          "tests/test_fiducial.py",
+          "tests/test_pods.py",
+          "tests/test_teleop.py",
+          "tests/test_mining.py",
+          "-q"
+        ],
+        [
+          "tools/verify_review_entry.py"
+        ]
+      ]
+    },
+    "link": {
+      "description": "星地链路：遥测帧与链路仿真",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_telemetry.py",
+          "tests/test_link.py",
+          "tests/test_mission.py",
+          "tests/test_drills.py",
+          "tests/test_shadow.py",
+          "-q"
+        ]
+      ]
+    },
+    "policy": {
+      "description": "策略客户端、替身服务与闭环评测",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_policy.py",
+          "-q"
+        ],
+        [
+          "tools/evaluate_policy.py",
+          "--policy",
+          "local:servo",
+          "--privileged",
+          "--seeds",
+          "100-103"
+        ],
+        [
+          "tools/verify_policy_entry.py"
+        ]
+      ]
+    },
+    "ui": {
+      "description": "窗口样式、HUD 文本宽度、暂停与手动交互",
+      "commands": [
+        [
+          "tools/verify_hud_text_layout.py"
+        ],
+        [
+          "tools/verify_ui_controls.py"
+        ],
+        [
+          "tools/verify_manual_controls.py"
+        ]
+      ]
+    },
+    "docs": {
+      "description": "核心文档与同名 HTML 网页一致性及链接完整性",
+      "commands": [
+        [
+          "tools/build_tech_doc.py",
+          "--check"
+        ]
+      ]
+    },
+    "wormcontrol": {
+      "description": "真机手柄上位机单测与离屏界面冒烟",
+      "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/wormcontrol",
+          "-q"
+        ],
+        [
+          "tools/wormcontrol/smoke_ui.py"
+        ]
+      ]
+    }
+  }
+}

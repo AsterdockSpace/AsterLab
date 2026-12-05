@@ -1,0 +1,120 @@
+{
+  "schema": "wormlab.model_catalog/1",
+  "brand": "AsterWorm",
+  "brand_zh": "星尺物理 AI 模型族",
+  "release_version": "0.0.3",
+  "released_date": "2026-11-27",
+  "contract": {
+    "export_schema": "wormlab.lerobot_export/2",
+    "wire_schema": "wormlab.policy/2",
+    "rate_hz": 10,
+    "frame_convention": "outward_docking_frame (+X right, +Y down, +Z out of docking mouth)",
+    "inputs": {
+      "observation.state": {"dtype": "float32", "shape": [32], "components": "6D tracking lag + 6D local contact wrench + lock torque + joint limit margin + 3-step RMA lag history"},
+      "observation.images.active_end": {"dtype": "uint8_video", "shape": [3, 160, 160], "description": "Active-end center-bore camera 160x160 native center ROI"},
+      "observation.images.active_end_depth": {"dtype": "uint8_video", "shape": [3, 160, 160], "description": "3-scale structured-light metric depth ROI (400 mm / 120 mm / 40 mm)"},
+      "task": {"dtype": "string", "description": "Natural-language task instruction"}
+    },
+    "outputs": {
+      "action": {"dtype": "float32", "shape": [7], "components": "6D local pose delta ee_delta_local + discrete lock trigger clamp_free_end"}
+    }
+  },
+  "dataset_provenance": {
+    "name": "funnel",
+    "version": "2.3",
+    "fingerprint_sha256": "c2ee8a8d75bf30a9941daa258af66a5ab4a2fd6d7e973be4ebdfe725e9c2417f",
+    "episodes": 1000,
+    "total_frames": 127025,
+    "splits": {
+      "train": {"episodes": 790, "frames": 98194},
+      "val": {"episodes": 97, "frames": 12875},
+      "test": {"episodes": 113, "frames": 14956}
+    }
+  },
+  "models": [
+    {
+      "model_id": "AsterWorm-Fast-52M",
+      "run_id": "act_funnel_2.3",
+      "architecture": "ACT v2 (Action Chunking Transformer + Dual ResNet-18)",
+      "policy_type": "act",
+      "status": "production_recommended_low_latency",
+      "onboard_compute_tier": "266 TOPS (>= 16 GB RAM)",
+      "total_parameters": 51581831,
+      "learnable_parameters": 51581831,
+      "checkpoint_safetensors_mb": 196.9,
+      "chunk_size": 16,
+      "recommended_exec_steps": 6,
+      "recommended_serving_flags": ["--device", "cuda", "--fp16", "--steps", "6"],
+      "rtx4090_mean_latency_ms": 42.6,
+      "unassisted_success_rate": {
+        "new_position": 1.0,
+        "unseen_scene_wall": 0.75,
+        "support_b": 0.625
+      },
+      "mean_docking_error_mm": 0.384
+    },
+    {
+      "model_id": "AsterWorm-Slim-41M",
+      "run_id": "diffusion_slim_2.3",
+      "architecture": "Slim 1D Temporal UNet [128, 256, 512] + DDIM Denoising Diffusion Policy",
+      "policy_type": "diffusion",
+      "status": "production_recommended_precision",
+      "onboard_compute_tier": "266-500 TOPS (>= 16 GB RAM)",
+      "total_parameters": 41011655,
+      "learnable_parameters": 41011655,
+      "checkpoint_safetensors_mb": 156.6,
+      "chunk_size": 16,
+      "recommended_exec_steps": 4,
+      "recommended_serving_flags": ["--device", "cuda", "--fp16", "--ddim-steps", "8", "--steps", "4"],
+      "rtx4090_mean_latency_ms": 112.8,
+      "unassisted_success_rate": {
+        "new_position": 0.9,
+        "unseen_scene_wall": 0.625,
+        "support_b": 0.625
+      },
+      "mean_docking_error_mm": 0.301
+    },
+    {
+      "model_id": "AsterWorm-VLA-450M",
+      "run_id": "smolvla_funnel_2.3",
+      "architecture": "SmolVLM2-500M Vision-Language Backbone + Flow-Matching Action Expert",
+      "policy_type": "smolvla",
+      "status": "production_flagship_generalist",
+      "onboard_compute_tier": "500 TOPS (>= 32 GB RAM)",
+      "total_parameters": 450046176,
+      "learnable_parameters": 99880992,
+      "checkpoint_safetensors_mb": 864.7,
+      "chunk_size": 16,
+      "recommended_exec_steps": 12,
+      "recommended_serving_flags": ["--device", "cuda", "--fp16", "--steps", "12"],
+      "rtx4090_mean_latency_ms": 366.1,
+      "unassisted_success_rate": {
+        "new_position": 1.0,
+        "unseen_scene_wall": 0.75,
+        "support_b": 1.0
+      },
+      "mean_docking_error_mm": 0.325
+    },
+    {
+      "model_id": "AsterWorm-Pro-3B",
+      "run_id": "pi05_lora_2.3",
+      "architecture": "OpenPI pi0.5 (PaliGemma-2B + Gemma-300M Flow Expert) + Merged Rank-16 LoRA",
+      "policy_type": "pi05",
+      "status": "research_preview_s3_foundation",
+      "onboard_compute_tier": "1000 TOPS (>= 64 GB RAM) / Ground Teacher",
+      "total_parameters": 4144757520,
+      "learnable_parameters": 1352704,
+      "checkpoint_safetensors_mb": 7903.0,
+      "chunk_size": 16,
+      "recommended_exec_steps": 12,
+      "recommended_serving_flags": ["--device", "cuda", "--steps", "12"],
+      "rtx4090_mean_latency_ms": 333.7,
+      "unassisted_success_rate": {
+        "new_position": 0.4,
+        "unseen_scene_wall": 0.25,
+        "support_b": 0.125
+      },
+      "mean_docking_error_mm": 1.938
+    }
+  ]
+}

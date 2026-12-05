@@ -1,0 +1,48 @@
+{
+  "schema": "wormlab.task/1",
+  "name": "插拔",
+  "steps": [
+    {
+      "skill": "take_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g2"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "insert",
+      "params": {
+        "socket": "s1"
+      },
+      "retries": 1
+    },
+    {
+      "skill": "extract",
+      "params": {
+        "socket": "s1"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "walk",
+      "params": {
+        "to": "g0"
+      },
+      "retries": 0
+    },
+    {
+      "skill": "stow_tool",
+      "params": {
+        "holder": "h2"
+      },
+      "retries": 1
+    }
+  ]
+}

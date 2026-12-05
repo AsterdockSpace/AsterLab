@@ -1,0 +1,1083 @@
+/* The paper system of the report pages (docs/战略与研发规划.html and its kind). It began as the stylesheet of
+   docs/AsterWorm模型发布报告.html, which keeps a copy of its own. */
+
+    /* ==========================================================================
+       1. MUSEUM-GRADE ARCHIVAL TOKENS (FABLE 5.2 · SPACEX · PI 0.7 AESTHETIC)
+       ========================================================================== */
+    :root {
+      --space-void: #060606;
+      --paper-bg: #F7F6F2;
+      --plate-bg: #FAF9F5;
+      --limestone-bg: #EFEEE8;
+      --limestone-border: #CFCDC4;
+      --ink-primary: #141413;
+      --ink-body: #262523;
+      --ink-muted: #5C5B56;
+      --rule-hairline: #141413;
+      --rule-subtle: #D8D6CE;
+      --sage-primary: #5B8C7A;
+      --sage-tint: #D4E3DC;
+      --sage-header: #E3ECE8;
+      --celadon-stone: #C2D4CC;
+      --warm-stone: #DDDAD1;
+      --win-cell-stone: #EAE8E0;
+      --font-serif: "Newsreader", "Source Serif 4", Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16.5px;
+      line-height: 1.84;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .mono, code, pre {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: opacity 0.16s ease;
+    }
+
+    a:hover {
+      opacity: 0.68;
+    }
+
+    /* ==========================================================================
+       2. PITCH-BLACK DEEP SPACE HERO (#060606 + TERMINATOR LIMB + DOTTED TOC)
+       ========================================================================== */
+    .hero-space {
+      position: relative;
+      width: 100%;
+      min-height: 84vh;
+      background-color: var(--space-void);
+      color: #FFFFFF;
+      overflow: hidden;
+      padding: 28px 32px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-topbar {
+      position: relative;
+      z-index: 3;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-wordmark {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 1.35;
+      color: #E5E4DE;
+      background: transparent;
+      text-decoration: none;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .hero-pill:hover {
+      border-color: rgba(255, 255, 255, 0.58);
+      color: #FFFFFF;
+      opacity: 1;
+    }
+
+    .hero-centerpiece {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      margin: 64px auto 0;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .hero-date {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: #D8D6CE;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+      line-height: 1.18;
+      color: #FFFFFF;
+      max-width: 820px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: #C8C6BE;
+      max-width: 720px;
+      margin: 22px auto 0;
+      font-weight: 400;
+    }
+
+    /* Planetary Atmospheric Terminator Horizon Arc */
+    .hero-horizon-svg {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      min-width: 1100px;
+      height: 460px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Dotted Leader Table of Contents Index */
+    .hero-toc {
+      position: relative;
+      z-index: 3;
+      max-width: 500px;
+      width: 100%;
+      margin: 112px auto 0;
+    }
+
+    .toc-row {
+      display: flex;
+      align-items: baseline;
+      text-decoration: none;
+      padding: 4px 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .toc-row:hover {
+      opacity: 0.72;
+    }
+
+    .toc-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #B8B6AE;
+      min-width: 30px;
+      flex-shrink: 0;
+    }
+
+    .toc-leader {
+      flex: 1;
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.36);
+      margin: 0 12px 5px;
+    }
+
+    .toc-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: #F5F4F0;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       3. LEFT-EDGE MINIMALIST CHAPTER TICK SCALE (PI 0.7 / FABLE 5.2)
+       ========================================================================== */
+    .left-ticks {
+      position: fixed;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tick-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      padding: 2px 0;
+    }
+
+    .tick-bar {
+      display: block;
+      width: 10px;
+      height: 1px;
+      background-color: #C2C0B8;
+      transition: width 0.2s ease, background-color 0.2s ease, height 0.2s ease;
+    }
+
+    .tick-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .tick-link:hover .tick-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tick-link.active .tick-bar {
+      width: 22px;
+      height: 1.5px;
+      background-color: var(--ink-primary);
+    }
+
+    @media screen and (max-width: 1120px) {
+      .left-ticks {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       4. WARM PAPER EDITORIAL BODY (#F7F6F2 + NARROW MEASURE 720PX / WIDE 880PX)
+       ========================================================================== */
+    .paper-body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      padding: 64px 24px 96px;
+    }
+
+    .prose-measure {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .wide-measure {
+      max-width: 880px;
+      margin: 2.8rem auto;
+    }
+
+    /* Metadata Block & Epigraph */
+    .meta-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 28px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--rule-subtle);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .meta-item-k {
+      color: var(--ink-muted);
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .meta-item-v {
+      color: var(--ink-primary);
+      word-break: break-all;
+    }
+
+    .paper-epigraph {
+      margin: 0 0 36px;
+      padding: 2px 0 2px 20px;
+      border-left: 1.5px solid var(--ink-primary);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.82;
+      color: var(--ink-body);
+    }
+
+    /* 4-Column Hairline Executive Telemetry Strip */
+    .telemetry-strip-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-hairline);
+      border-bottom: 1px solid var(--rule-hairline);
+    }
+
+    .telemetry-cell {
+      padding: 18px 16px 18px 0;
+    }
+
+    .telemetry-cell + .telemetry-cell {
+      padding-left: 16px;
+      border-left: 1px solid var(--rule-subtle);
+    }
+
+    .telemetry-k {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .telemetry-num {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .telemetry-num.sage-accent {
+      color: var(--sage-primary);
+    }
+
+    .telemetry-unit {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .telemetry-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Sections & Headings */
+    .doc-section {
+      margin-top: 3.6rem;
+      scroll-margin-top: 36px;
+    }
+
+    h2.chapter-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.72rem;
+      line-height: 1.32;
+      color: var(--ink-primary);
+      margin: 0 0 1.15rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule-hairline);
+      letter-spacing: -0.005em;
+    }
+
+    h2.chapter-heading .ch-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-right: 12px;
+      font-weight: 400;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.24rem;
+      line-height: 1.4;
+      color: var(--ink-primary);
+      margin: 2rem 0 0.7rem;
+    }
+
+    p {
+      margin: 0 0 1.12rem;
+      color: var(--ink-body);
+    }
+
+    p strong, li strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    ul.editorial-list, ol.editorial-list {
+      margin: 0.6rem 0 1.25rem;
+      padding-left: 1.35rem;
+      color: var(--ink-body);
+    }
+
+    ul.editorial-list li, ol.editorial-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    p code, li code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background-color: rgba(20, 20, 19, 0.042);
+      border: none;
+      border-radius: 2px;
+      padding: 1px 4px;
+      color: var(--ink-primary);
+    }
+
+    /* Architectural Hairline Note Grids (Sec 1 & Sec 9) */
+    .arch-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--rule-hairline);
+      background: var(--plate-bg);
+      margin: 1.5rem 0;
+    }
+
+    .arch-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--rule-hairline);
+      background: var(--plate-bg);
+      margin: 1.5rem 0;
+    }
+
+    .arch-cell {
+      padding: 18px 20px;
+    }
+
+    .arch-grid-3 .arch-cell + .arch-cell {
+      border-left: 1px solid var(--rule-hairline);
+    }
+
+    .arch-grid-2 .arch-cell:nth-child(2n) {
+      border-left: 1px solid var(--rule-hairline);
+    }
+
+    .arch-grid-2 .arch-cell:nth-child(n+3) {
+      border-top: 1px solid var(--rule-hairline);
+    }
+
+    .arch-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .arch-cell h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.06rem;
+      color: var(--ink-primary);
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+
+    .arch-cell p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-body);
+    }
+
+    /* Limestone Formula & Code Blocks (#EFEEE8 + 1px solid #CFCDC4) */
+    .limestone-box {
+      background-color: var(--limestone-bg);
+      border: 1px solid var(--limestone-border);
+      border-radius: 0;
+      padding: 18px 22px;
+      margin: 1.4rem 0;
+    }
+
+    .limestone-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .formula-display {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      color: var(--ink-primary);
+      text-align: center;
+      padding: 12px 10px;
+      margin: 8px 0;
+      background-color: var(--plate-bg);
+      border: 1px solid var(--limestone-border);
+      overflow-x: auto;
+    }
+
+    pre.code-block {
+      background-color: var(--limestone-bg);
+      border: 1px solid var(--limestone-border);
+      border-radius: 0;
+      padding: 16px 20px;
+      margin: 1rem 0 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    .platform-note {
+      background-color: var(--limestone-bg);
+      border-left: 2px solid var(--ink-primary);
+      padding: 12px 18px;
+      margin: 1.2rem 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-body);
+    }
+
+    /* ==========================================================================
+       5. MUSEUM-GRADE SVG PLATES (#FAF9F5 + 1PX SOLID #141413 + EXTERNAL CAPTION)
+       ========================================================================== */
+    figure.plate-figure {
+      margin: 2.6rem auto;
+    }
+
+    .plate-frame {
+      background-color: var(--plate-bg);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 0;
+      padding: 20px 24px;
+    }
+
+    .plate-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption.plate-caption {
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 680px;
+      margin: 10px auto 0;
+    }
+
+    /* ==========================================================================
+       6. ARCHITECTURAL MODEL CONSTELLATION CARDS & FILTER BAR
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 1.4rem 0 1rem;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 5px 12px;
+      border-radius: 0;
+      border: 1px solid var(--rule-hairline);
+      background-color: var(--plate-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--ink-primary);
+      color: var(--plate-bg);
+    }
+
+    .constellation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 1rem 0 2rem;
+    }
+
+    .model-card {
+      background-color: var(--plate-bg);
+      border: 1px solid var(--rule-hairline);
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .model-card.hidden-by-filter {
+      display: none;
+    }
+
+    .model-card-header {
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--rule-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    /* ONLY Flagship VLA-450M receives subtle mineral sage header band */
+    .model-card.flagship-card .model-card-header {
+      background-color: var(--sage-header);
+    }
+
+    .model-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.18rem;
+      color: var(--ink-primary);
+    }
+
+    .model-tier-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .model-card-body {
+      padding: 14px 18px;
+    }
+
+    .model-runid {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .model-arch {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink-body);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule-subtle);
+    }
+
+    .spec-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .spec-kv {
+      padding: 6px 8px;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--rule-subtle);
+    }
+
+    .spec-k {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .spec-v {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .metric-bars {
+      margin: 8px 0 4px;
+    }
+
+    .metric-row {
+      margin-bottom: 7px;
+    }
+
+    .metric-row-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-body);
+      margin-bottom: 3px;
+    }
+
+    .metric-track {
+      height: 6px;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--rule-hairline);
+    }
+
+    .metric-fill {
+      height: 100%;
+      background-color: var(--celadon-stone);
+    }
+
+    .model-card.flagship-card .metric-fill {
+      background-color: var(--sage-primary);
+    }
+
+    .cli-snippet-box {
+      border-top: 1px solid var(--rule-hairline);
+      background-color: var(--limestone-bg);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cli-snippet-box code {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      background: transparent;
+      border: none;
+      padding: 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 0;
+      border: 1px solid var(--rule-hairline);
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--ink-primary);
+      color: var(--plate-bg);
+    }
+
+    /* ==========================================================================
+       7. FABLE 5.2 HAIRLINE COMPARISON TABLES (1PX SOLID #141413 + #D4E3DC COL)
+       ========================================================================== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1.4rem 0;
+    }
+
+    table.hairline-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      background-color: var(--plate-bg);
+      color: var(--ink-primary);
+      font-size: 12.8px;
+      line-height: 1.54;
+      border: 1px solid var(--rule-hairline);
+    }
+
+    table.hairline-table th,
+    table.hairline-table td {
+      border: 1px solid var(--rule-hairline);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    table.hairline-table td.mono,
+    table.hairline-table tbody.mono td,
+    table.hairline-table tr.mono td {
+      overflow-wrap: anywhere;
+    }
+
+    table.hairline-table td.break-any {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+    }
+
+    table.hairline-table thead th {
+      background-color: var(--limestone-bg);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+
+    /* Single-Column Mineral Sage Tint ONLY on Flagship AsterWorm-VLA-450M */
+    table.hairline-table th.col-flagship {
+      background-color: var(--sage-tint);
+    }
+
+    table.hairline-table td.col-flagship {
+      background-color: var(--sage-tint);
+    }
+
+    /* Quiet Warm-Stone Tint on Row-Winning Cells in Non-Flagship Columns */
+    table.hairline-table td.cell-win {
+      background-color: var(--win-cell-stone);
+    }
+
+    /* Colophon Footer */
+    .colophon {
+      max-width: 880px;
+      margin: 4rem auto 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      line-height: 1.68;
+      color: var(--ink-muted);
+    }
+
+    .colophon-meta {
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media screen and (max-width: 860px) {
+      .hero-space { padding: 20px 18px 54px; min-height: auto; }
+      .hero-centerpiece { margin-top: 40px; }
+      .hero-toc { margin-top: 64px; }
+      .meta-ledger { grid-template-columns: 1fr; }
+      .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
+      .telemetry-cell:nth-child(3) { padding-left: 0; border-left: none; }
+      .telemetry-cell:nth-child(n+3) { border-top: 1px solid var(--rule-subtle); }
+      .arch-grid-3, .arch-grid-2, .constellation-grid { grid-template-columns: 1fr; }
+      .arch-grid-3 .arch-cell + .arch-cell,
+      .arch-grid-2 .arch-cell:nth-child(2n) { border-left: none; border-top: 1px solid var(--rule-hairline); }
+      .colophon-meta { text-align: left; }
+    }
+
+    /* ==========================================================================
+       9. CHROMIUM A4 PDF PRINT PERFECTION (@media print)
+       ========================================================================== */
+    @page {
+      size: A4;
+      margin: 11mm 12mm;
+      /* Paint the paper tone into the page margins too, so no white frame shows. */
+      background: #F7F6F2;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background-color: #F7F6F2 !important;
+        color: #141413 !important;
+        font-size: 10pt !important;
+        line-height: 1.58 !important;
+      }
+
+      .left-ticks,
+      .filter-bar,
+      .copy-btn,
+      .hero-pill {
+        display: none !important;
+      }
+
+      /* Compact Pitch-Black Hero Cover on Page 1 */
+      .hero-space {
+        min-height: auto !important;
+        padding: 28px 30px 26px !important;
+        background-color: #060606 !important;
+        color: #FFFFFF !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .hero-topbar {
+        justify-content: center !important;
+      }
+
+      .hero-centerpiece {
+        margin-top: 18px !important;
+      }
+
+      .hero-title {
+        font-size: 21pt !important;
+        color: #FFFFFF !important;
+      }
+
+      .hero-subtitle {
+        font-size: 9.6pt !important;
+        margin-top: 10px !important;
+      }
+
+      .hero-horizon-svg {
+        height: 290px !important;
+        min-width: 100% !important;
+      }
+
+      .hero-toc {
+        margin-top: 26px !important;
+        max-width: 440px !important;
+      }
+
+      .toc-row {
+        padding: 1.8px 0 !important;
+      }
+
+      .toc-idx, .toc-name {
+        font-size: 8.8pt !important;
+      }
+
+      /* Paper Body Transitions Cleanly Below Hero */
+      /* A hair of side padding keeps the right-hand borders of frames and tables inside the page box. */
+      .paper-body {
+        padding: 20px 0.4mm 0 !important;
+        background-color: #F7F6F2 !important;
+      }
+
+      .prose-measure,
+      .wide-measure,
+      .colophon {
+        max-width: 100% !important;
+      }
+
+      .wide-measure {
+        margin: 14pt 0 !important;
+      }
+
+      .telemetry-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+
+      .telemetry-num {
+        font-size: 16pt !important;
+      }
+
+      .telemetry-desc {
+        font-size: 7.8pt !important;
+      }
+
+      .doc-section {
+        margin-top: 24pt !important;
+      }
+
+      /* The summary strip above already closes with a rule; a second one right under it reads as a double line. */
+      .doc-section:first-of-type h2.chapter-heading {
+        border-top: none !important;
+        padding-top: 0 !important;
+      }
+
+      h2.chapter-heading {
+        font-size: 13.5pt !important;
+        padding-top: 8pt !important;
+        margin-bottom: 7pt !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      h3.sub-heading {
+        font-size: 10.8pt !important;
+        margin: 10pt 0 4pt !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p, ul.editorial-list, ol.editorial-list {
+        font-size: 9.6pt !important;
+        margin-bottom: 6.5pt !important;
+      }
+
+      /* Force All 4 Model Cards Visible & Avoid Page Splits */
+      .constellation-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 9pt !important;
+      }
+
+      .model-card,
+      .model-card.hidden-by-filter {
+        display: flex !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      figure.plate-figure,
+      .plate-frame,
+      .limestone-box,
+      .arch-grid-3,
+      .arch-grid-2,
+      .telemetry-grid,
+      .table-wrap {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        overflow: visible !important;
+      }
+
+      .plate-frame {
+        padding: 12px 14px !important;
+      }
+
+      table.hairline-table {
+        font-size: 8.2pt !important;
+        word-break: break-word !important;
+      }
+
+      table.hairline-table th,
+      table.hairline-table td {
+        padding: 4.5pt 5.5pt !important;
+      }
+
+      table.hairline-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      pre.code-block,
+      .cli-snippet-box code {
+        white-space: pre-wrap !important;
+        word-break: break-all !important;
+        overflow: visible !important;
+        font-size: 7.8pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Additions for the strategy plan: prose headings inside lists of sources, card index, wrapped hero meta. */
+    .hero-subtitle-en { display: block; margin-top: 8px; font-size: 12.5px; letter-spacing: 0.08em; color: #A9A79F; }
+    .status-note { border-left: 2px solid var(--sage-primary); padding: 2px 0 2px 16px; margin: 0 0 2.2rem; font-size: 14.5px; line-height: 1.75; color: var(--ink-muted); }
+    table.hairline-table td, table.hairline-table th { vertical-align: top; }
+    ul.source-list { list-style: none; padding: 0; margin: 0 0 1.4rem; font-size: 14px; line-height: 1.9; color: var(--ink-muted); }
+    @media print { .left-ticks { display: none !important; } }

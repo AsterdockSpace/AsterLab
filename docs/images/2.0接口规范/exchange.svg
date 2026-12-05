@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>从工具座取作业部的三段运动</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d2b3a"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3b7fc4"/></marker>
+<g id="holder">
+<rect x="0" y="300" width="230" height="10" fill="#dfe6ee" stroke="#c9d3de"/>
+<rect x="74" y="292" width="92" height="8" rx="2" fill="#8a97a6" stroke="#6b7a8c"/>
+<rect x="160" y="150" width="8" height="142" fill="#8a97a6" stroke="#6b7a8c"/>
+<rect x="76" y="146" width="14" height="10" fill="#aab6c4" stroke="#6b7a8c"/><rect x="150" y="146" width="18" height="10" fill="#aab6c4" stroke="#6b7a8c"/>
+</g>
+</defs>
+<rect width="960" height="400" rx="10" fill="#fbfcfe" stroke="#c9d3de"/>
+
+
+<!-- panel 1 -->
+<g transform="translate(40,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">① 到进入点</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">法兰在工具座轴线上、离安装面 80 mm</text>
+<use href="#holder"/>
+<rect x="99" y="118" width="42" height="22" rx="3" fill="#5a6470" stroke="#1d2b3a"/><rect x="102" y="140" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/><rect x="129" y="140" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/>
+<rect x="95" y="62" width="50" height="8" fill="#c9d3de" stroke="#6b7a8c"/><rect x="103" y="34" width="34" height="28" fill="#eef1f5" stroke="#6b7a8c"/>
+<line x1="120" y1="74" x2="120" y2="112" stroke="#3b7fc4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<text x="150" y="70" font-size="12" fill="#6b7a8c">末端的法兰</text>
+<text x="176" y="134" font-size="12" fill="#6b7a8c">存放的作业部</text>
+<text x="0" y="336" font-size="12" fill="#1d2b3a">规划器只选能走完下一段直线的姿态</text>
+</g>
+
+<!-- panel 2 -->
+<g transform="translate(360,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">② 直线进入并交接</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">姿态不变，沿轴线走到安装面贴合</text>
+<use href="#holder"/>
+<rect x="99" y="118" width="42" height="22" rx="3" fill="#5a6470" stroke="#1d2b3a"/><rect x="102" y="140" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/><rect x="129" y="140" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/>
+<rect x="95" y="110" width="50" height="8" fill="#c9d3de" stroke="#6b7a8c"/><rect x="103" y="82" width="34" height="28" fill="#eef1f5" stroke="#6b7a8c"/>
+<text x="176" y="118" font-size="12" fill="#1d2b3a">对正后才交接：</text>
+<text x="176" y="136" font-size="12" fill="#1d2b3a">位置 3 mm，轴线 2°，</text>
+<text x="176" y="154" font-size="12" fill="#1d2b3a">滚转 3°，已停稳</text>
+<text x="0" y="336" font-size="12" fill="#1d2b3a">只转对接接口的那个关节全程锁住</text>
+</g>
+
+<!-- panel 3 -->
+<g transform="translate(680,40)">
+<text x="0" y="0" font-size="14" font-weight="600" fill="#1d2b3a">③ 直线退出</text>
+<text x="0" y="20" font-size="12" fill="#6b7a8c">带着作业部退到它完全离开工具座</text>
+<use href="#holder"/>
+<rect x="99" y="48" width="42" height="22" rx="3" fill="#5a6470" stroke="#1d2b3a"/><rect x="102" y="70" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/><rect x="129" y="70" width="9" height="50" fill="#e89a2c" stroke="#b9741a"/>
+<rect x="95" y="40" width="50" height="8" fill="#c9d3de" stroke="#6b7a8c"/><rect x="103" y="34" width="34" height="6" fill="#eef1f5" stroke="#6b7a8c"/>
+<line x1="56" y1="140" x2="56" y2="70" stroke="#3b7fc4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<text x="180" y="90" font-size="12" fill="#6b7a8c">退出距离：</text>
+<text x="180" y="108" font-size="12" fill="#6b7a8c">工作点长度</text>
+<text x="180" y="126" font-size="12" fill="#6b7a8c">+ 40 mm</text>
+<text x="0" y="336" font-size="12" fill="#1d2b3a">放回时三段反过来走</text>
+</g>
+</svg>

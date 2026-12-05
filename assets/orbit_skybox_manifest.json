@@ -1,0 +1,48 @@
+{
+  "kind": "NASA_earth_with_precomputed_single_scattering",
+  "generator": "tools/build_orbit_sky.py",
+  "layout": "RLUDFB",
+  "gridsize": [
+    6,
+    1
+  ],
+  "face_size": 4096,
+  "earth_center": [
+    -0.489865037472083,
+    0.489865037472083,
+    -1.00422332681777
+  ],
+  "sun_direction": [
+    -0.2549803185377742,
+    0.9628645102430683,
+    -0.0887523074221242
+  ],
+  "sun_radius_deg": 0.26600000000000007,
+  "view_integration_steps": 48,
+  "sunlight_integration_steps": 64,
+  "rayleigh_scale_height_km": 8,
+  "mie_scale_height_km": 1.2,
+  "atmosphere_height_km": 80,
+  "tone_mapping": "ACES approximation + sRGB, fixed exposure",
+  "sources_sha256": {
+    "earth/nasa_blue_marble_200412_21600.jpg": "3006c58b1272362db0a8c2df02dc07cea4b12dfe820b7dc4a159a075caf5d4d4",
+    "earth/nasa_black_marble_2016_3km.jpg": "230aac448ae68c358be433dd518888cccb3a85ccf66f7b44326441c324ad6725",
+    "earth/nasa_clouds_2048.jpg": "6480a5c2a404ddd95a9a34c1a3694d6cbdb30ebf1385a71bdf5b39a2798360e4",
+    "space/nasa_deep_star_map_16k.jpg": "4e6e4cc870f220cafa2534c3d3d86eeac509169ef7338223e9de8c354132eb37"
+  },
+  "limitations": "Fixed-origin directional cubemap, historical NASA day/night/cloud composites; the star field is the real sky but its orientation to the Earth is chosen for the view; direct single scattering plus a low-frequency diffuse approximation. Not ephemerides or calibrated radiance.",
+  "sensor_glare": "Post-attenuation baked optical glare: .72, 2.8, 7.5 degree scales; artistic fixed exposure.",
+  "workbench_lighting": "Restored 0.3.5 headlight and overhead light; independent of the decorative solar direction.",
+  "deep_space": {
+    "asset": "assets/space/nasa_deep_star_map_16k.jpg",
+    "source": "NASA/Goddard Space Flight Center Scientific Visualization Studio, Deep Star Maps (SVS 3895): Tycho-2 and Hipparcos stars with the Milky Way",
+    "projection": "2:1 equirectangular in celestial coordinates; direction-only cubemap sampling",
+    "rotation_xyz_deg": [
+      32,
+      -24,
+      70
+    ],
+    "linear_exposure": 4.0,
+    "changes_scene_lights": false
+  }
+}
