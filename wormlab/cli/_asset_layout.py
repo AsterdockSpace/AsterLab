@@ -28,6 +28,7 @@ from wormlab.anchor_layout import (
     apply_layout_to_scene,
     audit_anchor_layout,
 )
+from ..i18n import tr
 
 
 def _cmd_audit(args) -> int:
@@ -109,25 +110,25 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_audit = sub.add_parser("audit", help="校核场景或航天器资产上的多表面锚点通道与路线可达性")
-    p_audit.add_argument("target", help="场景 JSON 文件，或航天器资产文件夹 / manifest.json")
-    p_audit.add_argument("--robot", default="default", help="机器人型号 ID 或配置路径，多个用逗号分隔（如 default,worm_2_0_077）")
-    p_audit.add_argument("--all-robots", action="store_true", help="对目录中登记的全部机器人型号逐一校核")
-    p_audit.add_argument("--fast", action="store_true", help="仅校核起始姿态、80mm 通道与选路连通性，跳过全路线轨迹规划")
-    p_audit.add_argument("--max-legs", type=int, default=0, help="全路线规划最多检查前若干段（0 为全部）")
-    p_audit.add_argument("--workers", type=int, default=1, help="多机型并行校核工作进程数（默认 1）")
-    p_audit.add_argument("--json", action="store_true", help="在标准输出仅打印完整 JSON（含 robots 明细）")
-    p_audit.add_argument("--out", help="将完整 JSON 报告写入指定路径")
+    p_audit = sub.add_parser("audit", help=tr("校核场景或航天器资产上的多表面锚点通道与路线可达性"))
+    p_audit.add_argument("target", help=tr("场景 JSON 文件，或航天器资产文件夹 / manifest.json"))
+    p_audit.add_argument("--robot", default="default", help=tr("机器人型号 ID 或配置路径，多个用逗号分隔（如 default,worm_2_0_077）"))
+    p_audit.add_argument("--all-robots", action="store_true", help=tr("对目录中登记的全部机器人型号逐一校核"))
+    p_audit.add_argument("--fast", action="store_true", help=tr("仅校核起始姿态、80mm 通道与选路连通性，跳过全路线轨迹规划"))
+    p_audit.add_argument("--max-legs", type=int, default=0, help=tr("全路线规划最多检查前若干段（0 为全部）"))
+    p_audit.add_argument("--workers", type=int, default=1, help=tr("多机型并行校核工作进程数（默认 1）"))
+    p_audit.add_argument("--json", action="store_true", help=tr("在标准输出仅打印完整 JSON（含 robots 明细）"))
+    p_audit.add_argument("--out", help=tr("将完整 JSON 报告写入指定路径"))
 
-    p_layout = sub.add_parser("layout", help="按指定机器人型号在航天器资产或场景上自动重排多表面跨平面锚点")
-    p_layout.add_argument("target", help="场景 JSON 文件，或航天器资产文件夹 / manifest.json")
-    p_layout.add_argument("--robot", default="default", help="目标机器人型号 ID 或配置路径（默认 default）")
-    p_layout.add_argument("--surfaces", choices=("multi", "single"), default="multi", help="多表面跨平面布设或单最大面布设")
-    p_layout.add_argument("--max-anchors", type=int, default=20, help="锚点数量上限（2–32，默认 20）")
-    p_layout.add_argument("--out", help="输出资产文件夹或场景 JSON 路径")
-    p_layout.add_argument("--in-place", action="store_true", help="原地覆盖目标资产的 interfaces.json 或目标场景 JSON")
-    p_layout.add_argument("--no-verify", action="store_true", help="仅按几何规则生成，跳过运动学通道复检")
-    p_layout.add_argument("--max-legs", type=int, default=8, help="生成后抽检路线规划的段数（默认 8）")
+    p_layout = sub.add_parser("layout", help=tr("按指定机器人型号在航天器资产或场景上自动重排多表面跨平面锚点"))
+    p_layout.add_argument("target", help=tr("场景 JSON 文件，或航天器资产文件夹 / manifest.json"))
+    p_layout.add_argument("--robot", default="default", help=tr("目标机器人型号 ID 或配置路径（默认 default）"))
+    p_layout.add_argument("--surfaces", choices=("multi", "single"), default="multi", help=tr("多表面跨平面布设或单最大面布设"))
+    p_layout.add_argument("--max-anchors", type=int, default=20, help=tr("锚点数量上限（2–32，默认 20）"))
+    p_layout.add_argument("--out", help=tr("输出资产文件夹或场景 JSON 路径"))
+    p_layout.add_argument("--in-place", action="store_true", help=tr("原地覆盖目标资产的 interfaces.json 或目标场景 JSON"))
+    p_layout.add_argument("--no-verify", action="store_true", help=tr("仅按几何规则生成，跳过运动学通道复检"))
+    p_layout.add_argument("--max-legs", type=int, default=8, help=tr("生成后抽检路线规划的段数（默认 8）"))
 
     args = parser.parse_args()
     return _cmd_audit(args) if args.command == "audit" else _cmd_layout(args)

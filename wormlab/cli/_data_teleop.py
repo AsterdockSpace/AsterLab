@@ -10,6 +10,7 @@ import time
 from urllib.parse import unquote
 
 from wormlab.cli._service import Handler as Answering, Service
+from ..i18n import tr
 
 #: The fastest the simulation is let run ahead of the wall when it has fallen behind, so that answers keep coming.
 MOST_S = .1
@@ -99,7 +100,7 @@ def main(args) -> int:
         desk = Teleop(args.base, args.support, args.robot, args.seed, args.library, args.pod, args.operator)
         server = serve(desk, args.host, args.port)
     except Refused as refused:
-        print(f"错误：{refused}", file=sys.stderr)
+        print(tr("错误：{refused}", refused=tr(refused)), file=sys.stderr)
         return 2
     print(f"遥操作服务（{desk.c.scene.id}，{desk.told['robot']}）在 {server.address} 提供服务，Ctrl+C 结束", flush=True)
     try:

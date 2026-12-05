@@ -27,6 +27,7 @@ from pathlib import Path
 from . import ROOT
 import numpy as np
 from scipy.spatial.transform import Rotation
+from ..i18n import tr
 
 #: The scene takes no more obstacles than this; a few are left for what a scene adds of its own.
 MOST_BOXES=56
@@ -573,19 +574,19 @@ def build(source,out,ident,name,kind,faces,mass_kg,tolerance_mm,profile="auto",a
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description="把航天器的 STEP 模型或公开发布的 GLB 模型导入成资产")
+    parser=argparse.ArgumentParser(description=tr("把航天器的 STEP 模型或公开发布的 GLB 模型导入成资产"))
     parser.add_argument("source");parser.add_argument("--id",required=True);parser.add_argument("--name",required=True)
-    parser.add_argument("--class",dest="kind",default="");parser.add_argument("--out",help="资产文件夹，默认 assets/imported/<id>（不进仓库）")
-    parser.add_argument("--faces",type=int,default=30000,help="画出来的面数上限，默认 30000");parser.add_argument("--mass-kg",type=float,default=0.)
-    parser.add_argument("--tolerance-mm",type=float,default=2.,help="曲面离散的弦高，毫米")
-    parser.add_argument("--profile",choices=("auto","generic","t5"),default="auto",help="按整星工程布局生成，默认按模型自动匹配")
-    parser.add_argument("--anchors",choices=("multi","single"),default="multi",help="未知包络的锚点布设方式：跨多表面（默认）或最大单平面")
-    parser.add_argument("--robot",default="default",help="锚点布设与通道校核所用的机器人型号 ID 或配置路径")
-    parser.add_argument("--max-anchors",type=int,default=20,help="未知包络自动布设的锚点数量上限（默认 20）")
-    parser.add_argument("--scale",type=float,default=1.,help="GLB 模型的尺寸倍数，模型不是按实际尺寸做的时候用（默认 1）")
-    parser.add_argument("--credit",default="",help="GLB 模型的来源与许可，写入资产的来源说明")
-    parser.add_argument("--environment",default="",help="资产默认所在的环境 ID（如 orbit、moon），不给时按航天器在轨处理")
-    parser.add_argument("--anchors-at",default="",help="人工指定锚点位置的 JSON 文件：一个列表，每项给 near（大致位置，米）、normal（表面朝向），可加 name 与 forward")
+    parser.add_argument("--class",dest="kind",default="");parser.add_argument("--out",help=tr("资产文件夹，默认 assets/imported/<id>（不进仓库）"))
+    parser.add_argument("--faces",type=int,default=30000,help=tr("画出来的面数上限，默认 30000"));parser.add_argument("--mass-kg",type=float,default=0.)
+    parser.add_argument("--tolerance-mm",type=float,default=2.,help=tr("曲面离散的弦高，毫米"))
+    parser.add_argument("--profile",choices=("auto","generic","t5"),default="auto",help=tr("按整星工程布局生成，默认按模型自动匹配"))
+    parser.add_argument("--anchors",choices=("multi","single"),default="multi",help=tr("未知包络的锚点布设方式：跨多表面（默认）或最大单平面"))
+    parser.add_argument("--robot",default="default",help=tr("锚点布设与通道校核所用的机器人型号 ID 或配置路径"))
+    parser.add_argument("--max-anchors",type=int,default=20,help=tr("未知包络自动布设的锚点数量上限（默认 20）"))
+    parser.add_argument("--scale",type=float,default=1.,help=tr("GLB 模型的尺寸倍数，模型不是按实际尺寸做的时候用（默认 1）"))
+    parser.add_argument("--credit",default="",help=tr("GLB 模型的来源与许可，写入资产的来源说明"))
+    parser.add_argument("--environment",default="",help=tr("资产默认所在的环境 ID（如 orbit、moon），不给时按航天器在轨处理"))
+    parser.add_argument("--anchors-at",default="",help=tr("人工指定锚点位置的 JSON 文件：一个列表，每项给 near（大致位置，米）、normal（表面朝向），可加 name 与 forward"))
     args=parser.parse_args()
     report=build(args.source,args.out or ROOT/"assets"/"imported"/args.id,args.id,args.name,args.kind,args.faces,args.mass_kg,args.tolerance_mm,args.profile,args.anchors,args.robot,args.max_anchors,args.scale,args.credit,args.environment,
                  json.loads(Path(args.anchors_at).read_text(encoding="utf-8")) if args.anchors_at else None)

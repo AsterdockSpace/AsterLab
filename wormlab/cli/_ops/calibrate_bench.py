@@ -39,14 +39,15 @@ import argparse
 import json
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--base", default="ground_rectangle", help="实验台图纸：scenes/benches 下的名称、内置场景名或场景文件路径")
-    parser.add_argument("--seed", type=int, default=0, help="实验台偏差的随机种子")
-    parser.add_argument("--no-beam", action="store_true", help="实验台上不挂图纸里没有的横梁")
-    parser.add_argument("--no-range-sensor", action="store_true", help="末端没有测距：只有机械臂自己经过的地方算看过，结果另写到 <实验台>_no_range_sensor")
+    parser.add_argument("--base", default="ground_rectangle", help=tr("实验台图纸：scenes/benches 下的名称、内置场景名或场景文件路径"))
+    parser.add_argument("--seed", type=int, default=0, help=tr("实验台偏差的随机种子"))
+    parser.add_argument("--no-beam", action="store_true", help=tr("实验台上不挂图纸里没有的横梁"))
+    parser.add_argument("--no-range-sensor", action="store_true", help=tr("末端没有测距：只有机械臂自己经过的地方算看过，结果另写到 <实验台>_no_range_sensor"))
     args = parser.parse_args(argv)
 
     import numpy as np

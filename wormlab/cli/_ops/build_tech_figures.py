@@ -17,6 +17,7 @@ from functools import cache
 from pathlib import Path
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 FOLDER=ROOT/'docs'/'images'/'技术方案'
 INK='#141413';MUTE='#5C5B56';LINE='#D8D6CE';BG='#FAF9F5';BLUE='#2f6fb3';TEAL='#17877f';ORANGE='#d9822b';RED='#c8463c';PURPLE='#7a5bb5';PALE='#EFEEE8'
@@ -482,9 +483,9 @@ FIGURES={figure.__name__:figure for figure in (architecture,gait,geometry,postur
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser=argparse.ArgumentParser(description='绘制 docs/技术方案.md 的 SVG 配图')
-    parser.add_argument('names',nargs='*',metavar='图名',help='只画这些；不给则全部。可选：'+'、'.join(FIGURES))
-    parser.add_argument('--out',type=Path,default=FOLDER,help='输出目录，默认 docs/images/技术方案')
+    parser=argparse.ArgumentParser(description=tr('绘制 docs/技术方案.md 的 SVG 配图'))
+    parser.add_argument('names',nargs='*',metavar=tr('图名'),help='只画这些；不给则全部。可选：'+'、'.join(FIGURES))
+    parser.add_argument('--out',type=Path,default=FOLDER,help=tr('输出目录，默认 docs/images/技术方案'))
     args=parser.parse_args(argv)
     unknown=[name for name in args.names if name not in FIGURES]
     if unknown:parser.error('没有这张图：'+'、'.join(unknown))

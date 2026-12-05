@@ -234,7 +234,7 @@ def vlm_decompose(text, scene, *, endpoint=None, model="qwen2.5-vl-7b", api_key=
         return decompose(text, scene)
     skills_spec = [{"skill": item["skill"], "params": item["params"]} for item in catalogue() if item["skill"] != "task"]
     prompt = (
-        "你是空间在轨机器人的高层任务规划器。仅输出 JSON 对象 {\"steps\": [{\"skill\": ..., \"params\": {...}}]}，"
+        "你是空间在轨机器人的高层任务规划器。仅输出 JSON 对象 {\"steps\": [{\"skill\": ..., \"params\": {...}}]}，"  # i18n: keep  (sent to the model, never shown)
         "不得编造不存在的技能或场景编号。\n"
         f"可用技能：{json.dumps(skills_spec, ensure_ascii=False)}\n"
         f"当前场景对象：{json.dumps(_scene_inventory(scene), ensure_ascii=False)}\n"

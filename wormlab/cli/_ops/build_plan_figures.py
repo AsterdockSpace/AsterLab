@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 
 from .build_tech_figures import BG,BLUE,INK,LINE,MUTE,ORANGE,PURPLE,RED,ROOT,TEAL,Canvas,esc
+from wormlab.i18n import tr
 
 FOLDER=ROOT/'docs'/'images'/'2.0研发规划'
 GREY='#8E8C83'
@@ -166,9 +167,9 @@ FIGURES={figure.__name__:figure for figure in (loop,roadmap,architecture,priorit
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser=argparse.ArgumentParser(description='绘制 docs/2.0研发规划.md 的 SVG 配图')
-    parser.add_argument('names',nargs='*',metavar='图名',help='只画这些；不给则全部。可选：'+'、'.join(FIGURES))
-    parser.add_argument('--out',type=Path,default=FOLDER,help='输出目录，默认 docs/images/2.0研发规划')
+    parser=argparse.ArgumentParser(description=tr('绘制 docs/2.0研发规划.md 的 SVG 配图'))
+    parser.add_argument('names',nargs='*',metavar=tr('图名'),help='只画这些；不给则全部。可选：'+'、'.join(FIGURES))
+    parser.add_argument('--out',type=Path,default=FOLDER,help=tr('输出目录，默认 docs/images/2.0研发规划'))
     args=parser.parse_args(argv)
     unknown=[name for name in args.names if name not in FIGURES]
     if unknown:parser.error('没有这张图：'+'、'.join(unknown))

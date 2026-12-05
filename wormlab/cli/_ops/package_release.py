@@ -22,6 +22,7 @@ import zipfile
 
 from wormlab import __version__
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 # What a package holds, of the files the repository keeps or would keep.
 DIRECTORIES = ("wormlab", "wormcontrol", "config", "scenes", "assets", "docs", "tests", "tools", ".agents")
@@ -182,9 +183,9 @@ def build():
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="构建 WormLab 发布源码包 (.zip 与 .tar.gz)")
-    parser.add_argument("--dry-run", action="store_true", help="打印待打包文件数与校验状态并退出")
-    parser.add_argument("--list-files", action="store_true", help="列出全部待打包文件并退出")
+    parser = argparse.ArgumentParser(description=tr("构建 WormLab 发布源码包 (.zip 与 .tar.gz)"))
+    parser.add_argument("--dry-run", action="store_true", help=tr("打印待打包文件数与校验状态并退出"))
+    parser.add_argument("--list-files", action="store_true", help=tr("列出全部待打包文件并退出"))
     args = parser.parse_args(argv)
     if args.dry_run or args.list_files:
         files = kept_files()

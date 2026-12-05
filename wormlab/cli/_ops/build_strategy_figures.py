@@ -5,6 +5,7 @@ They are drawings of an argument, not plots of measurements: the numbers in them
 import argparse
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 OUT = ROOT / "docs" / "images" / "战略规划"
 INK, BODY, MUTED = "#141413", "#262523", "#5C5B56"
@@ -272,8 +273,8 @@ PLATES = {"assets_in_orbit": assets, "timeline": timeline, "layered_control": la
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 docs/images/战略规划/ 下的矢量 SVG 配图")
-    parser.add_argument("names", nargs="*", help="指定图名；缺省生成全部五幅")
+    parser = argparse.ArgumentParser(description=tr("生成 docs/images/战略规划/ 下的矢量 SVG 配图"))
+    parser.add_argument("names", nargs="*", help=tr("指定图名；缺省生成全部五幅"))
     args = parser.parse_args(argv)
     for name in args.names or PLATES:
         if name not in PLATES:

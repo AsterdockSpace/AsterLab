@@ -30,6 +30,7 @@ from wormlab.report_font import caption_font
 from wormlab.scenarios import SceneSpec, load_scene
 from wormlab.scene import CollisionChecker
 from wormlab.templates import offers
+from ..i18n import tr
 
 #: Six principal camera angles around lookat: (label, azimuth_deg, elevation_deg).
 SIX_VIEWS = (
@@ -153,11 +154,11 @@ def inspect_target(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("target", help="场景 JSON 文件，或航天器资产文件夹 / manifest.json")
-    parser.add_argument("--robot", default="default", help="机器人型号 ID 或配置路径（默认 default）")
-    parser.add_argument("--environment", default=None, help="换到这个环境里看（ground、orbit、moon），不给时用场景自己的环境")
-    parser.add_argument("--sun", nargs=2, type=float, default=None, metavar=("方位角", "高度角"), help="光照来向：方位角与高度角，度")
-    parser.add_argument("--out", default=None, help="输出目录，默认 outputs/inspect/<scene>_<robot>")
+    parser.add_argument("target", help=tr("场景 JSON 文件，或航天器资产文件夹 / manifest.json"))
+    parser.add_argument("--robot", default="default", help=tr("机器人型号 ID 或配置路径（默认 default）"))
+    parser.add_argument("--environment", default=None, help=tr("换到这个环境里看（ground、orbit、moon），不给时用场景自己的环境"))
+    parser.add_argument("--sun", nargs=2, type=float, default=None, metavar=(tr("方位角"), tr("高度角")), help=tr("光照来向：方位角与高度角，度"))
+    parser.add_argument("--out", default=None, help=tr("输出目录，默认 outputs/inspect/<scene>_<robot>"))
     args = parser.parse_args()
     report = inspect_target(args.target, robot=args.robot, environment=args.environment, sun=tuple(args.sun) if args.sun else None, out_dir=args.out)
     print(json.dumps(report, ensure_ascii=False, indent=2))

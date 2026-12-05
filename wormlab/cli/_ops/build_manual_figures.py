@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 OUT = ROOT / "docs" / "images" / "操作手册"
 WIDTH = 1600
@@ -220,7 +221,7 @@ def build(w,only=None):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else "生成操作手册配图")
-    parser.add_argument("--only", nargs="*", help="只截这几组：pages channel gauges tasks wing policy calibration record data lighting")
+    parser.add_argument("--only", nargs="*", help=tr("只截这几组：pages channel gauges tasks wing policy calibration record data lighting"))
     args = parser.parse_args(argv)
     try:
         from wormlab.qt_runtime import prepare_qt_plugins

@@ -23,9 +23,10 @@ from typing import Any
 from wormlab.benchmark import CASES as _RAW_BENCHMARK_CASES, REST_DEG_S
 from wormlab.cli import DOMAINS, ROOT
 from wormlab.evaluation import CATEGORIES as _EVAL_CATEGORIES
+from wormlab.i18n import N_, tr
 
 DOMAIN: str = "eval"
-SUMMARY: str = DOMAINS.get(DOMAIN, "策略与专项技能评测、规划耗时基准与整星多任务基准")
+SUMMARY: str = DOMAINS.get(DOMAIN, N_("策略与专项技能评测、规划耗时基准与整星多任务基准"))
 
 # 单一真源：直接自 wormlab.evaluation.CATEGORIES 派生（两模块顶层均零 mujoco/scipy 导入）
 POLICY_CATEGORIES: tuple[str, ...] = tuple(_EVAL_CATEGORIES.keys())
@@ -125,33 +126,33 @@ def _run_ordered_pool(workers: int, fn: Any, items: list[Any], on_item: Any = No
 def build_policy_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} policy",
-        description="未见布置下策略与规划基线闭环对照评测。记录成功率、末端对接偏差、仿真用时、安全拒绝数与响应延迟。",
+        description=tr("未见布置下策略与规划基线闭环对照评测。记录成功率、末端对接偏差、仿真用时、安全拒绝数与响应延迟。"),
     )
-    parser.add_argument("--policy", help="local:<名称> 或策略服务的地址；不给时只跑规划基线")
-    parser.add_argument("--checkpoint", help="LeRobot 检查点：评测期间自己起服务、评完关掉（与 --policy 只给一个）")
-    parser.add_argument("--serve", help="配合 --checkpoint 传给推理服务的参数，整体加引号，如 \"--steps 4 --fp16\"")
-    parser.add_argument("--seeds", help="种子：范围或单个数，多段用逗号隔开，如 100-111 或 3001,3007-3010（与 --dataset 互斥）")
-    parser.add_argument("--dataset", help="数据集清单路径，取其测试部分评测（与 --seeds 互斥）")
-    parser.add_argument("--part", default="test", help="数据集清单划分分区（默认 test）")
-    parser.add_argument("--privileged", action="store_true", help="观测包内包含目标位姿真值，仅供无视觉脚本替身验证链路使用")
+    parser.add_argument("--policy", help=tr("local:<名称> 或策略服务的地址；不给时只跑规划基线"))
+    parser.add_argument("--checkpoint", help=tr("LeRobot 检查点：评测期间自己起服务、评完关掉（与 --policy 只给一个）"))
+    parser.add_argument("--serve", help=tr("配合 --checkpoint 传给推理服务的参数，整体加引号，如 \"--steps 4 --fp16\""))
+    parser.add_argument("--seeds", help=tr("种子：范围或单个数，多段用逗号隔开，如 100-111 或 3001,3007-3010（与 --dataset 互斥）"))
+    parser.add_argument("--dataset", help=tr("数据集清单路径，取其测试部分评测（与 --seeds 互斥）"))
+    parser.add_argument("--part", default="test", help=tr("数据集清单划分分区（默认 test）"))
+    parser.add_argument("--privileged", action="store_true", help=tr("观测包内包含目标位姿真值，仅供无视觉脚本替身验证链路使用"))
     parser.add_argument(
         "--assist",
         action="store_true",
-        help="开着对接辅助执行策略（警告：评估模型真实能力时严禁开启 --assist，辅助会强行纠正末端姿态并掩盖策略缺陷！）",
+        help=tr("开着对接辅助执行策略（警告：评估模型真实能力时严禁开启 --assist，辅助会强行纠正末端姿态并掩盖策略缺陷！）"),
     )
-    parser.add_argument("--budget", type=float, default=180.0, help="每次尝试的时间预算，仿真秒（默认 180.0）")
-    parser.add_argument("--no-baseline", action="store_true", help="不运行规划器对照基线")
-    parser.add_argument("--record", help="录制策略的每次尝试，存放于该目录（相对仓库根目录）")
+    parser.add_argument("--budget", type=float, default=180.0, help=tr("每次尝试的时间预算，仿真秒（默认 180.0）"))
+    parser.add_argument("--no-baseline", action="store_true", help=tr("不运行规划器对照基线"))
+    parser.add_argument("--record", help=tr("录制策略的每次尝试，存放于该目录（相对仓库根目录）"))
     parser.add_argument(
         "--category",
         default="new_position",
         choices=POLICY_CATEGORIES,
-        help="测试类别：new_position（已见技能新位置）、unseen_scene（墙面场景，训练集含墙面时不算未见场景）、support_b（B端支撑对接）",
+        help=tr("测试类别：new_position（已见技能新位置）、unseen_scene（墙面场景，训练集含墙面时不算未见场景）、support_b（B端支撑对接）"),
     )
-    parser.add_argument("--workers", type=int, default=1, help="多进程并发评测工作进程数（默认 1）")
-    parser.add_argument("--robot", default=None, help="机器人型号 ID（如 worm_2_0_077）或配置文件路径；不给时用默认型号")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径或输出目录（默认 outputs/evaluation/policy_<name>.json）")
+    parser.add_argument("--workers", type=int, default=1, help=tr("多进程并发评测工作进程数（默认 1）"))
+    parser.add_argument("--robot", default=None, help=tr("机器人型号 ID（如 worm_2_0_077）或配置文件路径；不给时用默认型号"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径或输出目录（默认 outputs/evaluation/policy_<name>.json）"))
     return parser
 
 
@@ -177,18 +178,18 @@ def _run_policy_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     if bool(args.seeds) == bool(args.dataset):
-        print("错误：--seeds 与 --dataset 给且只给一个", file=sys.stderr)
+        print(tr("错误：--seeds 与 --dataset 给且只给一个"), file=sys.stderr)
         return 2
 
     if args.seeds:
         try:
             seeds = seeds_listed(args.seeds)
         except ValueError:
-            print("错误：种子写成 起-止 或单个数，多段用逗号隔开，如 100-111 或 3001,3007-3010", file=sys.stderr)
+            print(tr("错误：种子写成 起-止 或单个数，多段用逗号隔开，如 100-111 或 3001,3007-3010"), file=sys.stderr)
             return 2
     else:
         dataset_path = Path(args.dataset) if Path(args.dataset).is_absolute() else ROOT / args.dataset
@@ -208,7 +209,7 @@ def _run_policy_subcommand(args: argparse.Namespace) -> int:
     record_path = ROOT / args.record if args.record else None
     checkpoint = getattr(args, "checkpoint", None)
     if checkpoint and args.policy:
-        print("错误：--checkpoint 与 --policy 只给一个", file=sys.stderr)
+        print(tr("错误：--checkpoint 与 --policy 只给一个"), file=sys.stderr)
         return 2
 
     def run(policy):
@@ -239,7 +240,7 @@ def _run_policy_subcommand(args: argparse.Namespace) -> int:
             with serving.served(path, options, log=f"eval_{_run_name(path)}.log", patience_s=600.) as host:
                 report = run(host.address)
         except serving.Refused as failure:
-            print(f"错误：{failure}", file=sys.stderr)
+            print(tr("错误：{failure}", failure=tr(failure)), file=sys.stderr)
             return 1
         report["checkpoint"], report["serve_options"] = str(checkpoint), options
     else:
@@ -297,14 +298,14 @@ _run_policy_subcommand_alias = _run_policy_subcommand
 def build_assist_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} assist",
-        description="评测脚本操作员在有无对接辅助下的对接成功率、耗时与拒绝数，以及全场景整轮行走路线完成度。",
+        description=tr("评测脚本操作员在有无对接辅助下的对接成功率、耗时与拒绝数，以及全场景整轮行走路线完成度。"),
     )
-    parser.add_argument("--hands", type=int, default=4, help="每个场景、每种设置下换几只“手”（随机种子数，默认 4）")
-    parser.add_argument("--only", nargs="*", default=[], help="仅评测指定场景（如 01_ground 02_wall）")
-    parser.add_argument("--skip-walking", action="store_true", help="跳过整轮行走评测，仅执行对接对比")
-    parser.add_argument("--workers", type=int, default=1, help="多进程并发评测工作进程数（默认 1）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径（默认 outputs/evaluation/assist.json）")
+    parser.add_argument("--hands", type=int, default=4, help=tr("每个场景、每种设置下换几只“手”（随机种子数，默认 4）"))
+    parser.add_argument("--only", nargs="*", default=[], help=tr("仅评测指定场景（如 01_ground 02_wall）"))
+    parser.add_argument("--skip-walking", action="store_true", help=tr("跳过整轮行走评测，仅执行对接对比"))
+    parser.add_argument("--workers", type=int, default=1, help=tr("多进程并发评测工作进程数（默认 1）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径（默认 outputs/evaluation/assist.json）"))
     return parser
 
 
@@ -382,7 +383,7 @@ def _run_assist_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     import numpy as np
@@ -475,12 +476,12 @@ def assist_main(argv: list[str] | None = None) -> int:
 def build_observe_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} observe",
-        description="评估内置场景下机械臂行走到各锚点并执行抵近观察的可达性与画面成像质量。",
+        description=tr("评估内置场景下机械臂行走到各锚点并执行抵近观察的可达性与画面成像质量。"),
     )
-    parser.add_argument("targets", nargs="*", help="指定场景或特定目标（如 01_ground 或 07:t4，不给时测试全部内置场景）")
-    parser.add_argument("--workers", type=int, default=1, help="按场景并发评测的工作进程数（默认 1）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径（默认 outputs/evaluation/observe.json 或 observe_partial.json）")
+    parser.add_argument("targets", nargs="*", help=tr("指定场景或特定目标（如 01_ground 或 07:t4，不给时测试全部内置场景）"))
+    parser.add_argument("--workers", type=int, default=1, help=tr("按场景并发评测的工作进程数（默认 1）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径（默认 outputs/evaluation/observe.json 或 observe_partial.json）"))
     return parser
 
 
@@ -583,7 +584,7 @@ def _run_observe_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     from wormlab.controller import Controller
@@ -660,11 +661,11 @@ def observe_main(argv: list[str] | None = None) -> int:
 def build_grasp_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} grasp",
-        description="评测机械臂在多种基座/模块布置与偏航角下的夹取、提起、保持与放回能力。",
+        description=tr("评测机械臂在多种基座/模块布置与偏航角下的夹取、提起、保持与放回能力。"),
     )
-    parser.add_argument("--workers", type=int, default=1, help="多进程并发评测工作进程数（默认 1）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径（默认 outputs/evaluation/grasp.json）")
+    parser.add_argument("--workers", type=int, default=1, help=tr("多进程并发评测工作进程数（默认 1）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径（默认 outputs/evaluation/grasp.json）"))
     return parser
 
 
@@ -729,7 +730,7 @@ def _run_grasp_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     from wormlab import tooling
@@ -785,11 +786,11 @@ def grasp_main(argv: list[str] | None = None) -> int:
 def build_insert_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} insert",
-        description="评测插座位置偏差下有无侧向柔顺让位的插拔能力与峰值接触力。",
+        description=tr("评测插座位置偏差下有无侧向柔顺让位的插拔能力与峰值接触力。"),
     )
-    parser.add_argument("--workers", type=int, default=1, help="多进程并发评测工作进程数（默认 1）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径（默认 outputs/evaluation/insert.json）")
+    parser.add_argument("--workers", type=int, default=1, help=tr("多进程并发评测工作进程数（默认 1）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径（默认 outputs/evaluation/insert.json）"))
     return parser
 
 
@@ -848,7 +849,7 @@ def _run_insert_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     from wormlab.controller import Controller
@@ -915,11 +916,11 @@ def insert_main(argv: list[str] | None = None) -> int:
 def build_wing_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} wing",
-        description="评测太阳翼在多种卡滞角与阻力矩下的自主展开与机械臂推展辅助能力。",
+        description=tr("评测太阳翼在多种卡滞角与阻力矩下的自主展开与机械臂推展辅助能力。"),
     )
-    parser.add_argument("--workers", type=int, default=1, help="多进程并发评测工作进程数（默认 1）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="结果报告保存路径（默认 outputs/evaluation/wing.json）")
+    parser.add_argument("--workers", type=int, default=1, help=tr("多进程并发评测工作进程数（默认 1）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("结果报告保存路径（默认 outputs/evaluation/wing.json）"))
     return parser
 
 
@@ -977,7 +978,7 @@ def _run_wing_subcommand(args: argparse.Namespace) -> int:
     workers = getattr(args, "workers", 1)
     as_json = bool(getattr(args, "json", False))
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     from wormlab.controller import Controller
@@ -1039,14 +1040,14 @@ def wing_main(argv: list[str] | None = None) -> int:
 def build_planning_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} planning",
-        description="固定规划输入集串行耗时基准复测，不使用轨迹缓存。",
+        description=tr("固定规划输入集串行耗时基准复测，不使用轨迹缓存。"),
     )
-    parser.add_argument("--capture", action="store_true", help="从当前场景采集规划测试基准输入并覆盖 inputs.json")
-    parser.add_argument("--source", type=Path, help="自定义 wormlab 源码根目录（用于跨分支规划器性能对比）")
-    parser.add_argument("--name", default="optimized", help="报告名称（默认 optimized，生成 outputs/performance_v036/<name>.json）")
-    parser.add_argument("--repeats", type=int, default=3, help="每个用例重复规划测量次数（默认 3）")
-    parser.add_argument("--json", action="store_true", help="过程进度输出至 stderr，stdout 仅输出完整纯净 JSON 报告")
-    parser.add_argument("--out", help="结果保存目录或文件路径（默认 outputs/performance_v036）")
+    parser.add_argument("--capture", action="store_true", help=tr("从当前场景采集规划测试基准输入并覆盖 inputs.json"))
+    parser.add_argument("--source", type=Path, help=tr("自定义 wormlab 源码根目录（用于跨分支规划器性能对比）"))
+    parser.add_argument("--name", default="optimized", help=tr("报告名称（默认 optimized，生成 outputs/performance_v036/<name>.json）"))
+    parser.add_argument("--repeats", type=int, default=3, help=tr("每个用例重复规划测量次数（默认 3）"))
+    parser.add_argument("--json", action="store_true", help=tr("过程进度输出至 stderr，stdout 仅输出完整纯净 JSON 报告"))
+    parser.add_argument("--out", help=tr("结果保存目录或文件路径（默认 outputs/performance_v036）"))
     return parser
 
 
@@ -1187,13 +1188,13 @@ def planning_main(argv: list[str] | None = None) -> int:
 def build_benchmark_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN} benchmark",
-        description="四型占位卫星 13 用例并行基准评测及末态静止校核。结束时航天器姿态角速度必须小于 0.05°/s 方为通过。",
+        description=tr("四型占位卫星 13 用例并行基准评测及末态静止校核。结束时航天器姿态角速度必须小于 0.05°/s 方为通过。"),
     )
-    parser.add_argument("--list", action="store_true", help="快速打印全部 13 个基准用例清单与说明后退出（无需启动仿真）")
-    parser.add_argument("--only", help="只跑名称以此开头的用例（如 patrol、walk、replace_module、deploy）")
-    parser.add_argument("--workers", type=int, default=3, help="同时运行的进程数（默认 3）")
-    parser.add_argument("--json", action="store_true", help="进度输出至 stderr，stdout 仅输出纯净 JSON")
-    parser.add_argument("--out", help="报告输出目录（默认 outputs/benchmark）")
+    parser.add_argument("--list", action="store_true", help=tr("快速打印全部 13 个基准用例清单与说明后退出（无需启动仿真）"))
+    parser.add_argument("--only", help=tr("只跑名称以此开头的用例（如 patrol、walk、replace_module、deploy）"))
+    parser.add_argument("--workers", type=int, default=3, help=tr("同时运行的进程数（默认 3）"))
+    parser.add_argument("--json", action="store_true", help=tr("进度输出至 stderr，stdout 仅输出纯净 JSON"))
+    parser.add_argument("--out", help=tr("报告输出目录（默认 outputs/benchmark）"))
     return parser
 
 
@@ -1227,7 +1228,7 @@ def run_benchmark_cmd(
     as_json: bool = False,
 ) -> int:
     if workers < 1:
-        print("错误：--workers 须不小于 1", file=sys.stderr)
+        print(tr("错误：--workers 须不小于 1"), file=sys.stderr)
         return 2
 
     from wormlab.benchmark import run
@@ -1278,9 +1279,9 @@ def benchmark_main(argv: list[str] | None = None) -> int:
 def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN}",
-        description="WormLab 统一评测与基准领域命令行入口（策略评测、专项技能评测、规划耗时基准与卫星多任务基准）。",
+        description=tr("WormLab 统一评测与基准领域命令行入口（策略评测、专项技能评测、规划耗时基准与卫星多任务基准）。"),
     )
-    subparsers = parser.add_subparsers(dest="subcommand", metavar="<command>", help="评测子命令")
+    subparsers = parser.add_subparsers(dest="subcommand", metavar="<command>", help=tr("评测子命令"))
 
     sub_parsers = [
         ("policy", build_policy_parser(prog=f"python -m wormlab.cli {DOMAIN} policy")),
@@ -1298,7 +1299,7 @@ def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
             name,
             parents=[sub],
             conflict_handler="resolve",
-            help=sub.description.split("。")[0] if sub.description else None,
+            help=sub.description.split("。")[0].split(". ")[0] if sub.description else None,
             description=sub.description,
         )
 
@@ -1341,7 +1342,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sub = getattr(parsed, "subcommand", None)
     if not sub or sub not in dispatch:
-        print(f"错误：未知评测子命令 '{subcommand}'。运行 'python -m wormlab.cli eval --help' 查看可用子命令。", file=sys.stderr)
+        print(tr("错误：未知评测子命令 '{subcommand}'。运行 'python -m wormlab.cli eval --help' 查看可用子命令。", subcommand=subcommand), file=sys.stderr)
         return 2
 
     _, handler = dispatch[sub]

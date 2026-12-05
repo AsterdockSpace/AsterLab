@@ -27,6 +27,7 @@ from wormlab.cli import (
     find_venv_python,
 )
 from wormlab.policy import HOLD_ABOVE, LOCAL, Policy, serve, unpack, unpack_depth
+from wormlab.i18n import tr
 
 _SIM_REEXEC_ENV = "WORMLAB_CLI_SIM_REEXEC"
 DEFAULT_SCRIPTED_CHOICES = ("servo", "teacher")
@@ -267,17 +268,17 @@ class Trained(Policy):
 def build_lerobot_server_parser(prog: str | None = None, description: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog,
-        description=description or "加载 LeRobot 检查点并提供 wormlab.policy/3 闭环推理服务。",
+        description=description or tr("加载 LeRobot 检查点并提供 wormlab.policy/3 闭环推理服务。"),
     )
-    parser.add_argument("checkpoint", nargs="?", help="检查点里的 pretrained_model 目录")
-    parser.add_argument("--checkpoint", dest="checkpoint_opt", help="检查点里的 pretrained_model 目录（与位置参数等价）")
-    parser.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
-    parser.add_argument("--port", type=int, default=8766, help="监听端口（默认 8766）")
-    parser.add_argument("--device", help="推理设备，默认沿用训练时配置")
-    parser.add_argument("--steps", type=int, help="每次返回的动作步数，默认使用模型的 n_action_steps")
-    parser.add_argument("--fp16", action="store_true", help="在 CUDA 或 MPS 上启用 float16 混合精度推理加速")
-    parser.add_argument("--ddim-steps", type=int, default=12, help="Diffusion 模型推理时的 DDIM 去噪步数，默认 12")
-    parser.add_argument("--lock-above", type=float, default=0.5, help="触发活动端锁紧的第 7 维阈值（默认 0.5）")
+    parser.add_argument("checkpoint", nargs="?", help=tr("检查点里的 pretrained_model 目录"))
+    parser.add_argument("--checkpoint", dest="checkpoint_opt", help=tr("检查点里的 pretrained_model 目录（与位置参数等价）"))
+    parser.add_argument("--host", default="127.0.0.1", help=tr("监听地址（默认 127.0.0.1）"))
+    parser.add_argument("--port", type=int, default=8766, help=tr("监听端口（默认 8766）"))
+    parser.add_argument("--device", help=tr("推理设备，默认沿用训练时配置"))
+    parser.add_argument("--steps", type=int, help=tr("每次返回的动作步数，默认使用模型的 n_action_steps"))
+    parser.add_argument("--fp16", action="store_true", help=tr("在 CUDA 或 MPS 上启用 float16 混合精度推理加速"))
+    parser.add_argument("--ddim-steps", type=int, default=12, help=tr("Diffusion 模型推理时的 DDIM 去噪步数，默认 12"))
+    parser.add_argument("--lock-above", type=float, default=0.5, help=tr("触发活动端锁紧的第 7 维阈值（默认 0.5）"))
     return parser
 
 
@@ -337,11 +338,11 @@ def build_scripted_server_parser(prog: str | None = None, description: str | Non
     choices = _try_register_local_policies()
     parser = argparse.ArgumentParser(
         prog=prog,
-        description=description or "将内置脚本替身策略以独立进程运行为 wormlab.policy/3 网络服务。",
+        description=description or tr("将内置脚本替身策略以独立进程运行为 wormlab.policy/3 网络服务。"),
     )
-    parser.add_argument("--policy", default="servo", choices=choices, help="内置脚本替身名称（默认 servo）")
-    parser.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
-    parser.add_argument("--port", type=int, default=8765, help="监听端口（默认 8765）")
+    parser.add_argument("--policy", default="servo", choices=choices, help=tr("内置脚本替身名称（默认 servo）"))
+    parser.add_argument("--host", default="127.0.0.1", help=tr("监听地址（默认 127.0.0.1）"))
+    parser.add_argument("--port", type=int, default=8765, help=tr("监听端口（默认 8765）"))
     return parser
 
 

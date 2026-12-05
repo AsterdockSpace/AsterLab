@@ -15,6 +15,7 @@ from pathlib import Path
 import sys
 
 from . import DOMAINS, ROOT, ensure_train_python
+from ..i18n import tr
 
 DOMAIN = "data"
 SUMMARY = DOMAINS["data"]
@@ -1132,171 +1133,171 @@ def _cmd_export(args: argparse.Namespace, export_argv: list[str]) -> int:
 
 
 def _populate_record_parser(p: argparse.ArgumentParser) -> None:
-    p.add_argument("--count", type=int, default=20, help="录多少条")
-    p.add_argument("--first-seed", type=int, default=0, help="第一条的随机种子，之后逐条加一")
-    p.add_argument("--out", default="outputs/episodes/dock_demos", help="片段库目录，相对仓库根目录")
+    p.add_argument("--count", type=int, default=20, help=tr("录多少条"))
+    p.add_argument("--first-seed", type=int, default=0, help=tr("第一条的随机种子，之后逐条加一"))
+    p.add_argument("--out", default="outputs/episodes/dock_demos", help=tr("片段库目录，相对仓库根目录"))
     p.add_argument(
         "--base",
         default="01_ground",
-        help="场景编号或逗号分隔列表，例如 01_ground,02_wall,03_transition,09_cylinder",
+        help=tr("场景编号或逗号分隔列表，例如 01_ground,02_wall,03_transition,09_cylinder"),
     )
-    p.add_argument("--support", default="A", choices=("A", "B", "AB"), help="支撑端：A、B 或 AB 交替")
+    p.add_argument("--support", default="A", choices=("A", "B", "AB"), help=tr("支撑端：A、B 或 AB 交替"))
     p.add_argument(
         "--mix",
         default="none",
         choices=_MIX_CHOICES,
-        help="多场景多支撑配比预设（如 s1：40%% 地面 + 30%% 墙面 + 15%% 折角 + 15%% 圆柱，覆盖 A/B 双端）",
+        help=tr("多场景多支撑配比预设（如 s1：40%% 地面 + 30%% 墙面 + 15%% 折角 + 15%% 圆柱，覆盖 A/B 双端）"),
     )
-    p.add_argument("--robot", default="default", help="机器人型号 ID（如 default、anchor_05m）或配置文件路径")
-    p.add_argument("--task", default="dock_to_anchor", help="示范任务 ID（默认 dock_to_anchor）")
-    p.add_argument("--tag-lost", type=float, default=0., help="末端相机丢失目标二维码的时间占比（0 到 1）；大于 0 时由读不到码就请求驻留的教师示范，片段结果可能为 stood_off")
-    p.add_argument("--workers", type=int, default=1, help="多进程并发采集工作进程数（推荐 4）")
+    p.add_argument("--robot", default="default", help=tr("机器人型号 ID（如 default、anchor_05m）或配置文件路径"))
+    p.add_argument("--task", default="dock_to_anchor", help=tr("示范任务 ID（默认 dock_to_anchor）"))
+    p.add_argument("--tag-lost", type=float, default=0., help=tr("末端相机丢失目标二维码的时间占比（0 到 1）；大于 0 时由读不到码就请求驻留的教师示范，片段结果可能为 stood_off"))
+    p.add_argument("--workers", type=int, default=1, help=tr("多进程并发采集工作进程数（推荐 4）"))
     p.add_argument(
         "--compact",
         dest="compact",
         action="store_true",
         default=True,
-        help="紧凑模式（默认）：存 160x160 ROI 与三尺度可视深度，锁紧触发留 5 帧后立停",
+        help=tr("紧凑模式（默认）：存 160x160 ROI 与三尺度可视深度，锁紧触发留 5 帧后立停"),
     )
     p.add_argument(
         "--full",
         dest="compact",
         action="store_false",
-        help="全量模式：存 480x320 全幅画面与 16 位深度，跑完 44 秒完整交接流程",
+        help=tr("全量模式：存 480x320 全幅画面与 16 位深度，跑完 44 秒完整交接流程"),
     )
-    p.add_argument("--overview", action="store_true", help="同时保存总览画面（每条体积增大）")
+    p.add_argument("--overview", action="store_true", help=tr("同时保存总览画面（每条体积增大）"))
 
 
 def _populate_export_parser(p: argparse.ArgumentParser) -> None:
-    p.add_argument("manifest", nargs="?", default=None, help="数据集清单路径（相对仓库根目录或绝对路径）")
-    p.add_argument("--out", default="outputs/lerobot", help="导出目录，相对仓库根目录")
+    p.add_argument("manifest", nargs="?", default=None, help=tr("数据集清单路径（相对仓库根目录或绝对路径）"))
+    p.add_argument("--out", default="outputs/lerobot", help=tr("导出目录，相对仓库根目录"))
     p.add_argument(
         "--trim",
         default="lock",
         choices=("lock", "none"),
-        help="lock：要求夹紧后再留几个样本就截断；none：整条保留",
+        help=tr("lock：要求夹紧后再留几个样本就截断；none：整条保留"),
     )
-    p.add_argument("--threads", type=int, default=DEFAULT_THREADS, help="并发读图、编码与回读校验线程数")
+    p.add_argument("--threads", type=int, default=DEFAULT_THREADS, help=tr("并发读图、编码与回读校验线程数"))
     p.add_argument(
         "--verify-only",
         metavar="EXPORT_DIR",
         default=None,
-        help="仅快速核验已有导出目录（检查 export.json、meta/wormlab.json、meta/info.json 与数据文件一致性）",
+        help=tr("仅快速核验已有导出目录（检查 export.json、meta/wormlab.json、meta/info.json 与数据文件一致性）"),
     )
 
 
 def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN}",
-        description=SUMMARY,
+        description=tr(SUMMARY),
     )
     sub = parser.add_subparsers(dest="command", required=True, metavar="<command>")
 
     rec = sub.add_parser(
         "record",
         aliases=["generate"],
-        help="自动示范批量录制生成（默认紧凑模式，支持 --mix s1 多场景配比）",
-        description="在多表面场景、A/B 双端支撑与多机型下批量录制漏斗纠偏示范片段。",
+        help=tr("自动示范批量录制生成（默认紧凑模式，支持 --mix s1 多场景配比）"),
+        description=tr("在多表面场景、A/B 双端支撑与多机型下批量录制漏斗纠偏示范片段。"),
     )
     _populate_record_parser(rec)
 
     idx = sub.add_parser(
         "index",
         aliases=["stats"],
-        help="片段库列出、键值条件筛选统计与完整性校验（--check）",
-        description="扫描片段库目录生成 index.json，支持按 字段=值 条件筛选与逐帧图像完整性校验。",
+        help=tr("片段库列出、键值条件筛选统计与完整性校验（--check）"),
+        description=tr("扫描片段库目录生成 index.json，支持按 字段=值 条件筛选与逐帧图像完整性校验。"),
     )
-    idx.add_argument("root", help="片段库目录路径")
-    idx.add_argument("where", nargs="*", help="可选筛选条件（格式：字段=值，多值逗号分隔）")
-    idx.add_argument("--where", dest="filter_opt", action="append", default=[], help="附加筛选条件（字段=值）")
-    idx.add_argument("--check", action="store_true", help="逐条打开图像与观测文件执行完整性校验")
-    idx.add_argument("--workers", type=int, default=1, help="--check 完整性校验时的并发线程数（默认 1）")
-    idx.add_argument("--include-discarded", action="store_true", help="筛选统计时包含已标记废弃的片段")
-    idx.add_argument("--list", dest="list_episodes", action="store_true", help="在输出中附带匹配的片段条目明细")
+    idx.add_argument("root", help=tr("片段库目录路径"))
+    idx.add_argument("where", nargs="*", help=tr("可选筛选条件（格式：字段=值，多值逗号分隔）"))
+    idx.add_argument("--where", dest="filter_opt", action="append", default=[], help=tr("附加筛选条件（字段=值）"))
+    idx.add_argument("--check", action="store_true", help=tr("逐条打开图像与观测文件执行完整性校验"))
+    idx.add_argument("--workers", type=int, default=1, help=tr("--check 完整性校验时的并发线程数（默认 1）"))
+    idx.add_argument("--include-discarded", action="store_true", help=tr("筛选统计时包含已标记废弃的片段"))
+    idx.add_argument("--list", dest="list_episodes", action="store_true", help=tr("在输出中附带匹配的片段条目明细"))
 
     rev = sub.add_parser(
         "review",
         aliases=["annotate"],
-        help="片段回看元数据查看与录后标注（labels.json）读写管理",
-        description="查看单条或批量片段的回看元数据，或更新旁挂 labels.json（绝不修改原始观测文件）。",
+        help=tr("片段回看元数据查看与录后标注（labels.json）读写管理"),
+        description=tr("查看单条或批量片段的回看元数据，或更新旁挂 labels.json（绝不修改原始观测文件）。"),
     )
-    rev.add_argument("paths", nargs="+", help="单条或多条片段目录，或包含多个片段的片段库目录")
-    rev.add_argument("--where", action="append", default=[], help="传入片段库目录时的筛选条件（字段=值）")
-    rev.add_argument("--check", action="store_true", help="同时校验片段数据与图像完整性")
-    rev.add_argument("--stages", action="store_true", help="批量查看时一并输出按控制器阶段切分的区间")
-    rev.add_argument("--discard", action="store_true", help="将片段标记为废弃（写入 labels.json）")
-    rev.add_argument("--keep", action="store_true", help="取消废弃标记，恢复片段可用")
-    rev.add_argument("--reason", default=None, help="废弃原因说明")
-    rev.add_argument("--tag", action="append", default=None, help="设置标签列表（逗号分隔或多次指定）")
-    rev.add_argument("--add-tag", action="append", default=None, help="在已有标签基础上追加标签")
-    rev.add_argument("--clear-tags", action="store_true", help="清空全部标签")
-    rev.add_argument("--takeover", action="append", default=None, metavar="FROM:TO", help="标记人工接管样本区间，如 40:60")
+    rev.add_argument("paths", nargs="+", help=tr("单条或多条片段目录，或包含多个片段的片段库目录"))
+    rev.add_argument("--where", action="append", default=[], help=tr("传入片段库目录时的筛选条件（字段=值）"))
+    rev.add_argument("--check", action="store_true", help=tr("同时校验片段数据与图像完整性"))
+    rev.add_argument("--stages", action="store_true", help=tr("批量查看时一并输出按控制器阶段切分的区间"))
+    rev.add_argument("--discard", action="store_true", help=tr("将片段标记为废弃（写入 labels.json）"))
+    rev.add_argument("--keep", action="store_true", help=tr("取消废弃标记，恢复片段可用"))
+    rev.add_argument("--reason", default=None, help=tr("废弃原因说明"))
+    rev.add_argument("--tag", action="append", default=None, help=tr("设置标签列表（逗号分隔或多次指定）"))
+    rev.add_argument("--add-tag", action="append", default=None, help=tr("在已有标签基础上追加标签"))
+    rev.add_argument("--clear-tags", action="store_true", help=tr("清空全部标签"))
+    rev.add_argument("--takeover", action="append", default=None, metavar="FROM:TO", help=tr("标记人工接管样本区间，如 40:60"))
     rev.add_argument(
         "--segment",
         action="append",
         default=None,
         metavar="FROM:TO:LABEL",
-        help="标记命名分段区间，如 0:39:接近",
+        help=tr("标记命名分段区间，如 0:39:接近"),
     )
-    rev.add_argument("--auto-stages", action="store_true", help="按控制器阶段自动切分并写入 labels.json segments")
-    rev.add_argument("--clear-marks", action="store_true", help="清空 labels.json 中的接管段与分段标记")
+    rev.add_argument("--auto-stages", action="store_true", help=tr("按控制器阶段自动切分并写入 labels.json segments"))
+    rev.add_argument("--clear-marks", action="store_true", help=tr("清空 labels.json 中的接管段与分段标记"))
 
     spl = sub.add_parser(
         "split",
         aliases=["build"],
-        help="按整条片段、目标网格或场景防泄漏划分训练/验证/测试数据集清单",
-        description="从片段库筛选可用片段，按整条片段防泄漏划分为 train/val/test 并写出带指纹的数据集清单。",
+        help=tr("按整条片段、目标网格或场景防泄漏划分训练/验证/测试数据集清单"),
+        description=tr("从片段库筛选可用片段，按整条片段防泄漏划分为 train/val/test 并写出带指纹的数据集清单。"),
     )
-    spl.add_argument("root", help="片段库目录路径")
-    spl.add_argument("where", nargs="*", help="可选筛选条件（如 outcome=success）")
-    spl.add_argument("--where", dest="filter_opt", action="append", default=[], help="附加筛选条件（字段=值）")
-    spl.add_argument("--name", required=True, help="数据集名称（如 funnel、dock）")
-    spl.add_argument("--version", required=True, help="数据集版本号（如 2.2、0.1）")
-    spl.add_argument("--by", default="episode", choices=("episode", "target", "scene", "pod"), help="防泄漏分组方式；pod 按采集舱整舱划分，留出舱固定进验证或测试")
+    spl.add_argument("root", help=tr("片段库目录路径"))
+    spl.add_argument("where", nargs="*", help=tr("可选筛选条件（如 outcome=success）"))
+    spl.add_argument("--where", dest="filter_opt", action="append", default=[], help=tr("附加筛选条件（字段=值）"))
+    spl.add_argument("--name", required=True, help=tr("数据集名称（如 funnel、dock）"))
+    spl.add_argument("--version", required=True, help=tr("数据集版本号（如 2.2、0.1）"))
+    spl.add_argument("--by", default="episode", choices=("episode", "target", "scene", "pod"), help=tr("防泄漏分组方式；pod 按采集舱整舱划分，留出舱固定进验证或测试"))
     spl.add_argument(
         "--shares",
         type=float,
         nargs=3,
         default=(0.8, 0.1, 0.1),
         metavar=("TRAIN", "VAL", "TEST"),
-        help="训练、验证、测试三部分比例（默认 0.8 0.1 0.1）",
+        help=tr("训练、验证、测试三部分比例（默认 0.8 0.1 0.1）"),
     )
-    spl.add_argument("--seed", type=int, default=0, help="划分随机种子")
-    spl.add_argument("--cell-m", type=float, default=0.03, help="--by target 时的空间网格边长（米，默认 0.03）")
-    spl.add_argument("--note", default="", help="写入清单的备注说明")
+    spl.add_argument("--seed", type=int, default=0, help=tr("划分随机种子"))
+    spl.add_argument("--cell-m", type=float, default=0.03, help=tr("--by target 时的空间网格边长（米，默认 0.03）"))
+    spl.add_argument("--note", default="", help=tr("写入清单的备注说明"))
 
     exp = sub.add_parser(
         "export",
-        help="导出为 LeRobot v3 数据集并执行首中尾 DataLoader 回读校验",
-        description="在 .venv-train 环境中将数据集清单导出为 LeRobot v3 数据集并回读校验，支持 --verify-only 快速核验。",
+        help=tr("导出为 LeRobot v3 数据集并执行首中尾 DataLoader 回读校验"),
+        description=tr("在 .venv-train 环境中将数据集清单导出为 LeRobot v3 数据集并回读校验，支持 --verify-only 快速核验。"),
     )
     _populate_export_parser(exp)
 
     mined = sub.add_parser(
         "mine",
-        help="错题回流：从评测录下的失败尝试里，由教师自受阻前的姿态接手完成对接并录成示范",
-        description="扫描评测 --record 录下的目录，对失败或多次被拒的尝试，按原布置把机器人摆到受阻前的姿态，由教师完成对接并录成片段。",
+        help=tr("错题回流：从评测录下的失败尝试里，由教师自受阻前的姿态接手完成对接并录成示范"),
+        description=tr("扫描评测 --record 录下的目录，对失败或多次被拒的尝试，按原布置把机器人摆到受阻前的姿态，由教师完成对接并录成片段。"),
     )
-    mined.add_argument("recorded", help="评测 --record 录下的目录，相对仓库根目录")
-    mined.add_argument("--out", default="outputs/episodes/mined", help="片段库目录，相对仓库根目录（默认 outputs/episodes/mined）")
-    mined.add_argument("--refused", type=int, default=3, help="成功的尝试里被拒不少于这么多次也算错题（默认 3）")
-    mined.add_argument("--back-s", type=float, default=1.5, help="自受阻前多少秒的姿态接手（默认 1.5）")
-    mined.add_argument("--limit", type=int, default=None, help="最多回流多少条")
+    mined.add_argument("recorded", help=tr("评测 --record 录下的目录，相对仓库根目录"))
+    mined.add_argument("--out", default="outputs/episodes/mined", help=tr("片段库目录，相对仓库根目录（默认 outputs/episodes/mined）"))
+    mined.add_argument("--refused", type=int, default=3, help=tr("成功的尝试里被拒不少于这么多次也算错题（默认 3）"))
+    mined.add_argument("--back-s", type=float, default=1.5, help=tr("自受阻前多少秒的姿态接手（默认 1.5）"))
+    mined.add_argument("--limit", type=int, default=None, help=tr("最多回流多少条"))
 
     tel = sub.add_parser(
         "teleop",
-        help="遥操作采集服务：操作员经浏览器读取的空间鼠标带动仿真机器人并录成示范片段",
-        description="在本机提供遥操作服务（wormlab.teleop/1）。布置与自动示范相同（场景、支撑端、种子），设备映射取自 config/spacemouse.json。",
+        help=tr("遥操作采集服务：操作员经浏览器读取的空间鼠标带动仿真机器人并录成示范片段"),
+        description=tr("在本机提供遥操作服务（wormlab.teleop/1）。布置与自动示范相同（场景、支撑端、种子），设备映射取自 config/spacemouse.json。"),
     )
-    tel.add_argument("--base", default="01_ground", help="场景名或场景文件路径（默认 01_ground）")
-    tel.add_argument("--support", default="A", choices=("A", "B"), help="保持支撑的一端（默认 A）")
-    tel.add_argument("--robot", default="default", help="机器人型号（默认 default）")
-    tel.add_argument("--seed", type=int, default=0, help="首个布置的种子（默认 0）")
-    tel.add_argument("--library", default="outputs/teleop", help="片段库目录，相对仓库根目录（默认 outputs/teleop）")
-    tel.add_argument("--pod", default=None, help="采集舱编号，写入片段")
-    tel.add_argument("--operator", default=None, help="操作员，写入片段")
-    tel.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
-    tel.add_argument("--port", type=int, default=0, help="监听端口（默认由系统分配）")
+    tel.add_argument("--base", default="01_ground", help=tr("场景名或场景文件路径（默认 01_ground）"))
+    tel.add_argument("--support", default="A", choices=("A", "B"), help=tr("保持支撑的一端（默认 A）"))
+    tel.add_argument("--robot", default="default", help=tr("机器人型号（默认 default）"))
+    tel.add_argument("--seed", type=int, default=0, help=tr("首个布置的种子（默认 0）"))
+    tel.add_argument("--library", default="outputs/teleop", help=tr("片段库目录，相对仓库根目录（默认 outputs/teleop）"))
+    tel.add_argument("--pod", default=None, help=tr("采集舱编号，写入片段"))
+    tel.add_argument("--operator", default=None, help=tr("操作员，写入片段"))
+    tel.add_argument("--host", default="127.0.0.1", help=tr("监听地址（默认 127.0.0.1）"))
+    tel.add_argument("--port", type=int, default=0, help=tr("监听端口（默认由系统分配）"))
 
     # 兼容 tools/dataset.py 原有 stages 与 label 子命令
     stg = sub.add_parser("stages", help=argparse.SUPPRESS)

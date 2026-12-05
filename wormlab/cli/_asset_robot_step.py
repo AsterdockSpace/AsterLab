@@ -16,6 +16,7 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from . import ROOT
+from ..i18n import tr
 
 ROBOT_STEP_SOURCE_ENV = "WORMLAB_ROBOT_STEP_SOURCE"
 DEFAULT_SOURCE: Path | None = None
@@ -824,7 +825,7 @@ def main() -> None:
         "--source",
         type=Path,
         default=None,
-        help="冻结机械臂 STEP 源文件目录（未指定时读取环境变量 WORMLAB_ROBOT_STEP_SOURCE）",
+        help=tr("冻结机械臂 STEP 源文件目录（未指定时读取环境变量 WORMLAB_ROBOT_STEP_SOURCE）"),
     )
     parser.add_argument("--out", type=Path, default=OUT_DIR)
     args = parser.parse_args()
@@ -843,7 +844,7 @@ def main() -> None:
     try:
         result = build_assets(Path(raw_source), args.out)
     except (FileNotFoundError, PermissionError, ValueError, OSError) as exc:
-        print(f"错误：{exc}", file=sys.stderr)
+        print(tr("错误：{exc}", exc=tr(exc)), file=sys.stderr)
         raise SystemExit(2) from None
     sync_robot_scale_tiers(result["visual_map"], result["lock_gears"], result["logo_decal"], result["collision_pieces"])
     record_collision_pieces(result["collision_pieces"])

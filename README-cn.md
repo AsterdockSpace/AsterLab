@@ -58,6 +58,8 @@ AsterLab 是七自由度尺蠖机器人的仿真控制台：两端各一副锁�
 ./start.sh
 ```
 
+界面默认是中文。点标题栏右端的按钮可切换到英文，也可以用 `./start.sh --lang en`（或环境变量 `WORMLAB_LANG=en`）启动；`python -m wormlab.cli` 同样支持这个参数。
+
 不开窗口执行一个任务：
 
 ```bash

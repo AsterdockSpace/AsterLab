@@ -7,6 +7,7 @@ import argparse
 from wormlab.cli import ROOT
 
 from .build_strategy_figures import HAIR, INK, LIME, MUTED, PAPER, SAGE, STONE, TINT, Plate
+from wormlab.i18n import tr
 
 OUT = ROOT / "docs" / "images" / "行业调研"
 
@@ -193,8 +194,8 @@ PLATES = {"platform_status": platforms, "robot_hours": robot_hours, "servicing_m
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 docs/images/行业调研/ 下的矢量 SVG 配图")
-    parser.add_argument("names", nargs="*", help="指定图名；缺省生成全部五幅")
+    parser = argparse.ArgumentParser(description=tr("生成 docs/images/行业调研/ 下的矢量 SVG 配图"))
+    parser.add_argument("names", nargs="*", help=tr("指定图名；缺省生成全部五幅"))
     args = parser.parse_args(argv)
     for name in args.names or PLATES:
         if name not in PLATES:

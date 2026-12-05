@@ -266,13 +266,22 @@
       "summary": "检查键盘末端点动、底部关节条拖拽、双端锁定状态与按钮样式"
     },
     {
+      "id": "i18n_coverage",
+      "path": "tools/i18n_coverage.py",
+      "cli": "python -m wormlab.cli ops i18n",
+      "category": "verification",
+      "env": ".venv",
+      "gui_entry": null,
+      "summary": "统计界面中文接入翻译的情况：按命令行帮助、主窗口、运行时消息与 wormcontrol 界面四层列出各文件的文案数、经 tr 接入、已有英文译文与剩余"
+    },
+    {
       "id": "verify_hud_text_layout",
       "path": "tools/verify_hud_text_layout.py",
       "cli": "python -m wormlab.cli ops verify hud-text-layout",
       "category": "verification",
       "env": ".venv",
       "gui_entry": null,
-      "summary": "检查左侧面板各页面文案不裁切、无空行且不超出面板宽度（无横向滚动条）"
+      "summary": "检查左侧面板各页面文案不裁切、无空行且不超出面板宽度（无横向滚动条），中文与英文界面各查一遍"
     },
     {
       "id": "verify_hud_v040",
@@ -645,8 +654,18 @@
       ]
     },
     "ui": {
-      "description": "窗口样式、HUD 文本宽度、暂停与手动交互",
+      "description": "窗口样式、HUD 文本宽度、界面语言、暂停与手动交互",
       "commands": [
+        [
+          "-m",
+          "pytest",
+          "tests/test_i18n.py",
+          "-q"
+        ],
+        [
+          "tools/i18n_coverage.py",
+          "--check"
+        ],
         [
           "tools/verify_hud_text_layout.py"
         ],

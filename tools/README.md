@@ -114,6 +114,7 @@ WormLab 将全部研发、资产、数据、训练、评测与运维工具收敛
 | `python -m wormlab.cli ops run-task` | `tools/run_task.py` | `.venv` | 无窗口执行任务 JSON 或自然语言指令，支持 `--scene`、`--robot` 与 `--faults` 故障注入 |
 | `python -m wormlab.cli ops calibrate` | `tools/calibrate_bench.py` | `.venv` | 仿真实验台手动巡测平差、未观测空间保守避障与规划复验 |
 | `python -m wormlab.cli ops checks` | `tools/run_checks.py` | `.venv` | 按 `AGENTS.md` 改动范围执行分级回归（`--scope`）、清单校验（`--validate-manifest`）与文案审计（`--copy-audit`） |
+| `python -m wormlab.cli ops i18n` | `tools/i18n_coverage.py` | `.venv` | 统计界面中文接入翻译的情况：分命令行帮助、主窗口、运行时消息与 wormcontrol 界面四层，列出经 `tr` 接入、已有英文译文与剩余的文案（`--missing` 逐条列出，`--check` 有缺译时以 1 退出） |
 | `python -m wormlab.cli ops verify` | `tools/verify_*.py` | `.venv` | 统一调度窗口与基线回归检查（支持 `--list` 查看全部短名） |
 | `python -m wormlab.cli ops docs` | `tools/build_tech_doc.py` | `.venv` | 核心 Markdown 文档转同名 HTML 网页及 `--check` 一致性校验 |
 | `python -m wormlab.cli ops figures` | `tools/build_*_figures.py` | `.venv` | 统一生成操作手册窗口截图与资产/技术方案/研发规划矢量配图（支持 `--list`） |

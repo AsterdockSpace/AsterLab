@@ -13,19 +13,20 @@ from pathlib import Path
 import time
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("task", help="任务文件，或一句话")
-    parser.add_argument("--scene", default=str(ROOT / "scenes" / "01_ground.json"), help="场景文件，或资产的文件夹")
-    parser.add_argument("--robot", default="default", help="机器人型号 ID 或配置路径（默认 default）")
+    parser.add_argument("task", help=tr("任务文件，或一句话"))
+    parser.add_argument("--scene", default=str(ROOT / "scenes" / "01_ground.json"), help=tr("场景文件，或资产的文件夹"))
+    parser.add_argument("--robot", default="default", help=tr("机器人型号 ID 或配置路径（默认 default）"))
     parser.add_argument(
         "--faults",
         default="[]",
-        help='注入的故障，JSON 列表，例如 \'[{"kind":"wing_stuck","wing":"w1","at_deg":35,"torque_nm":0.6}]\'',
+        help=tr('注入的故障，JSON 列表，例如 \'[{"kind":"wing_stuck","wing":"w1","at_deg":35,"torque_nm":0.6}]\''),
     )
-    parser.add_argument("--out", help="结果保存路径 (JSON)")
+    parser.add_argument("--out", help=tr("结果保存路径 (JSON)"))
     args = parser.parse_args(argv)
 
     from wormlab import catalog

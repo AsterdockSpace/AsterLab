@@ -16,6 +16,7 @@ import sys
 import tempfile
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 # The specification documents and the long reading documents (the survey), in the standard sidebar layout.
 # Flagship standalone HTML showcases/monographs (e.g. 2.0演示.html, AsterWorm*.html)
 # have bespoke visual designs and are intentionally excluded from DOCUMENTS so they are
@@ -323,9 +324,9 @@ def _resolve_pdf_sources(raw_items: list[str]) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="把 docs 下的 Markdown 文档转成同名网页（可选同步导出 PDF）")
-    parser.add_argument("--check", action="store_true", help="只检查网页是否与 Markdown 一致，不写文件")
-    parser.add_argument("--pdf", nargs="*", metavar="DOC", help="将指定文档（缺省为 AsterWorm 两份报告）同步导出为同名 PDF")
+    parser = argparse.ArgumentParser(description=tr("把 docs 下的 Markdown 文档转成同名网页（可选同步导出 PDF）"))
+    parser.add_argument("--check", action="store_true", help=tr("只检查网页是否与 Markdown 一致，不写文件"))
+    parser.add_argument("--pdf", nargs="*", metavar="DOC", help=tr("将指定文档（缺省为 AsterWorm 两份报告）同步导出为同名 PDF"))
     args = parser.parse_args(argv)
     stale = 0
     # Reference documents take the sidebar layout here; the reports take the layout of build_report.
@@ -344,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
             target.write_text(wanted, encoding="utf-8")
             print(f"已写入 {name}")
         elif not target.is_file() or target.read_text(encoding="utf-8") != wanted:
-            print(f"{name} 与 Markdown 不一致；运行 tools/build_tech_doc.py 更新。", file=sys.stderr)
+            print(tr("{name} 与 Markdown 不一致；运行 tools/build_tech_doc.py 更新。", name=name), file=sys.stderr)
             stale += 1
         else:
             print(f"{name} 与 Markdown 一致。")

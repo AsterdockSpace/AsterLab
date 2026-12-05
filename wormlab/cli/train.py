@@ -20,9 +20,10 @@ import sys
 from typing import Any
 
 from wormlab.cli import ROOT, ensure_train_python, find_venv_python
+from wormlab.i18n import N_, tr
 
 DOMAIN = "train"
-SUMMARY = "AsterWorm 策略模型训练、检查点校验与策略推理服务"
+SUMMARY = N_("AsterWorm 策略模型训练、检查点校验与策略推理服务")
 MODEL_BRAND = "AsterWorm"
 MODEL_CATALOG_PATH = ROOT / "config" / "models" / "asterworm_s1.json"
 
@@ -908,19 +909,19 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if frames is None:
         if args.dataset_root and not ds_info["exists"]:
             print(
-                f"错误：数据集目录不存在或缺少 meta/info.json：{args.dataset_root}（预演可传入 --frames <N>）。",
+                tr("错误：数据集目录不存在或缺少 meta/info.json：{dataset_root}（预演可传入 --frames <N>）。", dataset_root=args.dataset_root),
                 file=sys.stderr,
             )
             return 2
         if args.dry_run:
             frames = DEFAULT_DRY_FRAMES
         else:
-            print("错误：正式启动训练须通过 --dataset-root 指定有效 LeRobot 数据集目录。", file=sys.stderr)
+            print(tr("错误：正式启动训练须通过 --dataset-root 指定有效 LeRobot 数据集目录。"), file=sys.stderr)
             return 2
 
     if not args.dry_run and not ds_info["exists"] and not args.resume:
         print(
-            f"错误：未找到有效本地数据集（缺少 meta/info.json）：{args.dataset_root or '<未指定>'}。",
+            tr("错误：未找到有效本地数据集（缺少 meta/info.json）：{value}。", value=args.dataset_root or tr('<未指定>')),
             file=sys.stderr,
         )
         return 2
@@ -994,7 +995,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         return 0
 
     if not train_py.is_file():
-        print("错误：未找到训练环境解释器 .venv-train，请按 requirements-train.txt 配置训练环境。", file=sys.stderr)
+        print(tr("错误：未找到训练环境解释器 .venv-train，请按 requirements-train.txt 配置训练环境。"), file=sys.stderr)
         return 1
 
     env = dict(os.environ)
@@ -1006,7 +1007,7 @@ def _cmd_check_log(args: argparse.Namespace) -> int:
     try:
         report = analyze_training_log(args.log_file, policy_type=args.policy_type, tail=args.tail)
     except FileNotFoundError as exc:
-        print(f"错误：{exc}", file=sys.stderr)
+        print(tr("错误：{exc}", exc=tr(exc)), file=sys.stderr)
         return 2
 
     if args.json:
@@ -1042,7 +1043,7 @@ def _cmd_check_ckpt(args: argparse.Namespace) -> int:
     target = raw_target if raw_target.is_absolute() or raw_target.exists() else (ROOT / raw_target)
 
     if explicit and not target.exists():
-        print(f"错误：指定的检查点或目录不存在：{args.path}", file=sys.stderr)
+        print(tr("错误：指定的检查点或目录不存在：{path}", path=args.path), file=sys.stderr)
         return 2
 
     ckpt_dirs = _discover_checkpoint_dirs(target, explicit=explicit)
@@ -1087,10 +1088,10 @@ def _cmd_check_ckpt(args: argparse.Namespace) -> int:
 def _cmd_serve(args: argparse.Namespace) -> int:
     ckpt = args.checkpoint_opt or args.checkpoint
     if ckpt and args.policy:
-        print("错误：检查点路径与内置脚本策略 --policy 不能同时指定。", file=sys.stderr)
+        print(tr("错误：检查点路径与内置脚本策略 --policy 不能同时指定。"), file=sys.stderr)
         return 2
     if not ckpt and not args.policy:
-        print("错误：请传入检查点目录（如 outputs/train/.../pretrained_model）或指定 --policy servo。", file=sys.stderr)
+        print(tr("错误：请传入检查点目录（如 outputs/train/.../pretrained_model）或指定 --policy servo。"), file=sys.stderr)
         return 2
 
     if args.policy:
@@ -1205,132 +1206,132 @@ def _cmd_serve_scripted(args: argparse.Namespace) -> int:
 def build_parser(prog: str | None = None) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog=prog or f"python -m wormlab.cli {DOMAIN}",
-        description=f"{SUMMARY}。",
+        description=tr("{summary}。", summary=tr(SUMMARY)),
     )
     subparsers = parser.add_subparsers(dest="command", metavar="<command>")
 
     # 1. presets
     p_presets = subparsers.add_parser(
         "presets",
-        help="列出 ACT / Diffusion / SmolVLA 预设详情并计算四参数联动缩放超参",
-        description="列出内置策略训练预设详情及四参数联动缩放计算器。",
+        help=tr("列出 ACT / Diffusion / SmolVLA 预设详情并计算四参数联动缩放超参"),
+        description=tr("列出内置策略训练预设详情及四参数联动缩放计算器。"),
     )
-    p_presets.add_argument("--preset", choices=tuple(PRESETS), help="仅查看指定预设")
-    p_presets.add_argument("--dataset-root", help="本地 LeRobot 数据集目录（自动读取 meta/info.json 中的 total_frames）")
-    p_presets.add_argument("--frames", type=int, help=f"总有效帧数（默认读取数据集或取 {DEFAULT_DRY_FRAMES}）")
-    p_presets.add_argument("--batch-size", type=int, help="批大小（默认按设备自动推荐：CPU=16, MPS=64, CUDA=128）")
-    p_presets.add_argument("--epochs", type=float, help="目标训练轮数（默认 28~32）")
-    p_presets.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu"), help="目标计算设备")
-    p_presets.add_argument("--json", action="store_true", help="以 JSON 格式输出完整预设与超参推导结果")
+    p_presets.add_argument("--preset", choices=tuple(PRESETS), help=tr("仅查看指定预设"))
+    p_presets.add_argument("--dataset-root", help=tr("本地 LeRobot 数据集目录（自动读取 meta/info.json 中的 total_frames）"))
+    p_presets.add_argument("--frames", type=int, help=tr("总有效帧数（默认读取数据集或取 {default_dry_frames}）", default_dry_frames=DEFAULT_DRY_FRAMES))
+    p_presets.add_argument("--batch-size", type=int, help=tr("批大小（默认按设备自动推荐：CPU=16, MPS=64, CUDA=128）"))
+    p_presets.add_argument("--epochs", type=float, help=tr("目标训练轮数（默认 28~32）"))
+    p_presets.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu"), help=tr("目标计算设备"))
+    p_presets.add_argument("--json", action="store_true", help=tr("以 JSON 格式输出完整预设与超参推导结果"))
     p_presets.set_defaults(_handler=_cmd_presets)
 
     # 2. run / start
     p_run = subparsers.add_parser(
         "run",
         aliases=["start"],
-        help="启动 LeRobot 模型训练（支持四参数自动缩放、--dry-run 预演与日志同步落盘）",
-        description="使用内置预设与四参数联动缩放法则启动 .venv-train 训练进程。",
+        help=tr("启动 LeRobot 模型训练（支持四参数自动缩放、--dry-run 预演与日志同步落盘）"),
+        description=tr("使用内置预设与四参数联动缩放法则启动 .venv-train 训练进程。"),
     )
-    p_run.add_argument("--preset", default="diffusion_slim", choices=tuple(PRESETS), help="训练预设（默认 diffusion_slim）")
-    p_run.add_argument("--dataset-root", help="导出的 LeRobot 训练集目录（如 outputs/lerobot/funnel-2.1/train）")
-    p_run.add_argument("--repo-id", help="数据集标识 repo_id（默认根据数据集目录自动推导）")
-    p_run.add_argument("--output-dir", help="训练产物输出目录（默认 outputs/train/<preset>）")
-    p_run.add_argument("--frames", type=int, help="显式指定数据集帧数（配合 --dry-run 可无盘预演超参）")
-    p_run.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu"), help="训练设备（默认 auto）")
-    p_run.add_argument("--batch-size", type=int, help="批大小（放大 k=B/16 倍时自动按 sqrt(k) 缩放学习率）")
-    p_run.add_argument("--epochs", type=float, help="目标训练轮数（用于反推总训练步数 steps）")
-    p_run.add_argument("--steps", type=int, help="显式覆盖总训练步数")
-    p_run.add_argument("--lr", type=float, help="显式覆盖 --policy.optimizer_lr")
-    p_run.add_argument("--warmup-steps", type=int, help="显式覆盖学习率预热步数")
-    p_run.add_argument("--save-freq", type=int, default=5000, help="检查点保存间隔步数（默认 5000）")
-    p_run.add_argument("--log-freq", type=int, default=200, help="日志打印间隔步数（默认 200）")
-    p_run.add_argument("--num-workers", type=int, help="DataLoader 进程数（默认按平台与设备自动选择）")
+    p_run.add_argument("--preset", default="diffusion_slim", choices=tuple(PRESETS), help=tr("训练预设（默认 diffusion_slim）"))
+    p_run.add_argument("--dataset-root", help=tr("导出的 LeRobot 训练集目录（如 outputs/lerobot/funnel-2.1/train）"))
+    p_run.add_argument("--repo-id", help=tr("数据集标识 repo_id（默认根据数据集目录自动推导）"))
+    p_run.add_argument("--output-dir", help=tr("训练产物输出目录（默认 outputs/train/<preset>）"))
+    p_run.add_argument("--frames", type=int, help=tr("显式指定数据集帧数（配合 --dry-run 可无盘预演超参）"))
+    p_run.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu"), help=tr("训练设备（默认 auto）"))
+    p_run.add_argument("--batch-size", type=int, help=tr("批大小（放大 k=B/16 倍时自动按 sqrt(k) 缩放学习率）"))
+    p_run.add_argument("--epochs", type=float, help=tr("目标训练轮数（用于反推总训练步数 steps）"))
+    p_run.add_argument("--steps", type=int, help=tr("显式覆盖总训练步数"))
+    p_run.add_argument("--lr", type=float, help=tr("显式覆盖 --policy.optimizer_lr"))
+    p_run.add_argument("--warmup-steps", type=int, help=tr("显式覆盖学习率预热步数"))
+    p_run.add_argument("--save-freq", type=int, default=5000, help=tr("检查点保存间隔步数（默认 5000）"))
+    p_run.add_argument("--log-freq", type=int, default=200, help=tr("日志打印间隔步数（默认 200）"))
+    p_run.add_argument("--num-workers", type=int, help=tr("DataLoader 进程数（默认按平台与设备自动选择）"))
     p_run.add_argument(
         "--use-amp",
         "--amp",
         dest="use_amp",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="启用或关闭混合精度训练（--use-amp / --no-amp，默认开启）",
+        help=tr("启用或关闭混合精度训练（--use-amp / --no-amp，默认开启）"),
     )
     p_run.add_argument(
         "--compile",
         dest="compile",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="启用或关闭 torch.compile（默认在 Linux CUDA 上自动开启）",
+        help=tr("启用或关闭 torch.compile（默认在 Linux CUDA 上自动开启）"),
     )
-    p_run.add_argument("--seed", type=int, help="随机种子")
-    p_run.add_argument("--resume", action="store_true", help="从已有检查点断点续训")
-    p_run.add_argument("--log-file", help="同步 tee 写入的训练日志文件路径")
-    p_run.add_argument("--extra", action="append", default=[], metavar="FLAG", help="透传给 lerobot-train 的额外参数覆盖项")
-    p_run.add_argument("--dry-run", action="store_true", help="仅校验环境与参数并输出完整命令 JSON，不实际启动训练")
+    p_run.add_argument("--seed", type=int, help=tr("随机种子"))
+    p_run.add_argument("--resume", action="store_true", help=tr("从已有检查点断点续训"))
+    p_run.add_argument("--log-file", help=tr("同步 tee 写入的训练日志文件路径"))
+    p_run.add_argument("--extra", action="append", default=[], metavar="FLAG", help=tr("透传给 lerobot-train 的额外参数覆盖项"))
+    p_run.add_argument("--dry-run", action="store_true", help=tr("仅校验环境与参数并输出完整命令 JSON，不实际启动训练"))
     p_run.set_defaults(_handler=_cmd_run)
 
     # 3. check-log
     p_log = subparsers.add_parser(
         "check-log",
-        help="解析训练日志并按 5.4 节标准诊断 Loss、梯度范数与收敛健康度",
-        description="解析 LeRobot 训练日志，提取步数序列、损失、梯度范数与步速并输出健康诊断。",
+        help=tr("解析训练日志并按 5.4 节标准诊断 Loss、梯度范数与收敛健康度"),
+        description=tr("解析 LeRobot 训练日志，提取步数序列、损失、梯度范数与步速并输出健康诊断。"),
     )
-    p_log.add_argument("log_file", help="训练日志文件路径")
-    p_log.add_argument("--policy-type", default="auto", choices=("auto", "diffusion", "act", "smolvla"), help="策略类型（默认自动识别）")
-    p_log.add_argument("--tail", type=int, default=8, help="JSON 报告中附带的末尾曲线采样点数（默认 8）")
-    p_log.add_argument("--strict", action="store_true", help="存在健康度警示时返回退出码 1")
-    p_log.add_argument("--json", action="store_true", help="以 JSON 格式输出完整诊断报告")
+    p_log.add_argument("log_file", help=tr("训练日志文件路径"))
+    p_log.add_argument("--policy-type", default="auto", choices=("auto", "diffusion", "act", "smolvla"), help=tr("策略类型（默认自动识别）"))
+    p_log.add_argument("--tail", type=int, default=8, help=tr("JSON 报告中附带的末尾曲线采样点数（默认 8）"))
+    p_log.add_argument("--strict", action="store_true", help=tr("存在健康度警示时返回退出码 1"))
+    p_log.add_argument("--json", action="store_true", help=tr("以 JSON 格式输出完整诊断报告"))
     p_log.set_defaults(_handler=_cmd_check_log)
 
     # 4. check-ckpt
     p_ckpt = subparsers.add_parser(
         "check-ckpt",
-        help="扫描或校验检查点完整性、参数陷阱与导出契约（wormlab.lerobot_export/3，兼容 /2）",
-        description="扫描 outputs/train 或核验指定检查点目录的文件完整性、瘦身配置与契约兼容性。",
+        help=tr("扫描或校验检查点完整性、参数陷阱与导出契约（wormlab.lerobot_export/3，兼容 /2）"),
+        description=tr("扫描 outputs/train 或核验指定检查点目录的文件完整性、瘦身配置与契约兼容性。"),
     )
-    p_ckpt.add_argument("path", nargs="?", help="待检查的目录或检查点路径（默认扫描 outputs/train）")
-    p_ckpt.add_argument("--strict", action="store_true", help="存在参数配置警示或旧契约检查点时返回退出码 1")
-    p_ckpt.add_argument("--json", action="store_true", help="以 JSON 格式输出核验结果")
+    p_ckpt.add_argument("path", nargs="?", help=tr("待检查的目录或检查点路径（默认扫描 outputs/train）"))
+    p_ckpt.add_argument("--strict", action="store_true", help=tr("存在参数配置警示或旧契约检查点时返回退出码 1"))
+    p_ckpt.add_argument("--json", action="store_true", help=tr("以 JSON 格式输出核验结果"))
     p_ckpt.set_defaults(_handler=_cmd_check_ckpt)
 
     # 5. serve
     p_serve = subparsers.add_parser(
         "serve",
-        help="启动策略推理 HTTP 服务（支持 LeRobot 检查点或 --policy 内置脚本替身）",
-        description="在独立进程中启动 wormlab.policy/3 推理服务（检查点自动转发至 .venv-train）。",
+        help=tr("启动策略推理 HTTP 服务（支持 LeRobot 检查点或 --policy 内置脚本替身）"),
+        description=tr("在独立进程中启动 wormlab.policy/3 推理服务（检查点自动转发至 .venv-train）。"),
     )
-    p_serve.add_argument("checkpoint", nargs="?", help="LeRobot 检查点 pretrained_model 目录")
-    p_serve.add_argument("--checkpoint", dest="checkpoint_opt", help="LeRobot 检查点目录（与位置参数等价）")
-    p_serve.add_argument("--policy", help="启动内置脚本替身策略（如 servo、teacher，在 .venv 运行）")
-    p_serve.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
-    p_serve.add_argument("--port", type=int, default=None, help="监听端口（检查点默认 8766，脚本替身默认 8765）")
-    p_serve.add_argument("--device", help="推理设备（如 cuda、mps、cpu，默认沿用训练配置）")
-    p_serve.add_argument("--steps", type=int, help="单次请求返回的动作步数（默认取模型 n_action_steps）")
-    p_serve.add_argument("--fp16", action="store_true", help="在 CUDA 或 MPS 上开启 float16 混合精度低延迟推理")
-    p_serve.add_argument("--ddim-steps", type=int, default=12, help="Diffusion 推理 DDIM 采样步数（默认 12，推荐加速设为 8）")
-    p_serve.add_argument("--lock-above", type=float, default=0.5, help="触发锁紧动作的第 7 维阈值（默认 0.5）")
+    p_serve.add_argument("checkpoint", nargs="?", help=tr("LeRobot 检查点 pretrained_model 目录"))
+    p_serve.add_argument("--checkpoint", dest="checkpoint_opt", help=tr("LeRobot 检查点目录（与位置参数等价）"))
+    p_serve.add_argument("--policy", help=tr("启动内置脚本替身策略（如 servo、teacher，在 .venv 运行）"))
+    p_serve.add_argument("--host", default="127.0.0.1", help=tr("监听地址（默认 127.0.0.1）"))
+    p_serve.add_argument("--port", type=int, default=None, help=tr("监听端口（检查点默认 8766，脚本替身默认 8765）"))
+    p_serve.add_argument("--device", help=tr("推理设备（如 cuda、mps、cpu，默认沿用训练配置）"))
+    p_serve.add_argument("--steps", type=int, help=tr("单次请求返回的动作步数（默认取模型 n_action_steps）"))
+    p_serve.add_argument("--fp16", action="store_true", help=tr("在 CUDA 或 MPS 上开启 float16 混合精度低延迟推理"))
+    p_serve.add_argument("--ddim-steps", type=int, default=12, help=tr("Diffusion 推理 DDIM 采样步数（默认 12，推荐加速设为 8）"))
+    p_serve.add_argument("--lock-above", type=float, default=0.5, help=tr("触发锁紧动作的第 7 维阈值（默认 0.5）"))
     p_serve.set_defaults(_handler=_cmd_serve)
 
     p_check = subparsers.add_parser(
         "serve-check",
-        help="起服务并试跑几局，确认检查点能加载、能推理、动作能执行（不要求对接成功）",
-        description="新模型冒烟训练后、完整评测前用它把关：按评测的方式起服务，在新位置试跑几局，任何一局没有给出动作即不通过。",
+        help=tr("起服务并试跑几局，确认检查点能加载、能推理、动作能执行（不要求对接成功）"),
+        description=tr("新模型冒烟训练后、完整评测前用它把关：按评测的方式起服务，在新位置试跑几局，任何一局没有给出动作即不通过。"),
     )
-    p_check.add_argument("checkpoint", help="LeRobot 检查点 pretrained_model 目录或训练输出目录")
-    p_check.add_argument("--attempts", type=int, default=2, help=f"试跑局数（默认 2，种子从 {SERVE_CHECK_SEED} 起）")
-    p_check.add_argument("--steps", type=int, help="服务每次返回的动作步数，与评测时一致（默认取模型 n_action_steps）")
-    p_check.add_argument("--robot", help="机器人型号 ID（默认型号）")
-    p_check.add_argument("--patience", type=float, default=600., help="等待模型加载的秒数（默认 600）")
-    p_check.add_argument("--json", action="store_true", help="以 JSON 格式输出")
+    p_check.add_argument("checkpoint", help=tr("LeRobot 检查点 pretrained_model 目录或训练输出目录"))
+    p_check.add_argument("--attempts", type=int, default=2, help=tr("试跑局数（默认 2，种子从 {serve_check_seed} 起）", serve_check_seed=SERVE_CHECK_SEED))
+    p_check.add_argument("--steps", type=int, help=tr("服务每次返回的动作步数，与评测时一致（默认取模型 n_action_steps）"))
+    p_check.add_argument("--robot", help=tr("机器人型号 ID（默认型号）"))
+    p_check.add_argument("--patience", type=float, default=600., help=tr("等待模型加载的秒数（默认 600）"))
+    p_check.add_argument("--json", action="store_true", help=tr("以 JSON 格式输出"))
     p_check.set_defaults(_handler=_cmd_serve_check)
 
     # 6. serve-scripted
     p_scripted = subparsers.add_parser(
         "serve-scripted",
-        help="启动内置脚本替身策略服务（兼容原 tools/policy_server.py）",
-        description="将 wormlab/policies.py 中的内置脚本替身运行为 HTTP 策略服务。",
+        help=tr("启动内置脚本替身策略服务（兼容原 tools/policy_server.py）"),
+        description=tr("将 wormlab/policies.py 中的内置脚本替身运行为 HTTP 策略服务。"),
     )
-    p_scripted.add_argument("--policy", default="servo", help="内置脚本替身名称（如 servo、teacher，默认 servo）")
-    p_scripted.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1）")
-    p_scripted.add_argument("--port", type=int, default=8765, help="监听端口（默认 8765）")
+    p_scripted.add_argument("--policy", default="servo", help=tr("内置脚本替身名称（如 servo、teacher，默认 servo）"))
+    p_scripted.add_argument("--host", default="127.0.0.1", help=tr("监听地址（默认 127.0.0.1）"))
+    p_scripted.add_argument("--port", type=int, default=8765, help=tr("监听端口（默认 8765）"))
     p_scripted.set_defaults(_handler=_cmd_serve_scripted)
 
     return parser

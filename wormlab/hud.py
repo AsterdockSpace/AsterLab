@@ -5,10 +5,11 @@ import time
 from collections import deque
 import numpy as np
 from scipy.spatial.transform import Rotation
-from . import __version__
+from . import __version__,i18n
+from .i18n import N_,tr
 from .kinematics import rotation_vector
 from .qt_runtime import ui_font
-from PySide6.QtCore import QEvent,QPoint,QPointF,QRect,QRectF,Qt,QTimer,Signal
+from PySide6.QtCore import QCoreApplication,QEvent,QPoint,QPointF,QRect,QRectF,Qt,QTimer,Signal
 from PySide6.QtGui import QColor,QFont,QFontMetrics,QPainter,QPen,QPolygonF,QKeySequence,QShortcut
 from PySide6.QtWidgets import (QFrame,QHBoxLayout,QVBoxLayout,QWidget,QLabel,
     QPushButton,QTreeWidget,QTreeWidgetItem,QHeaderView,QSizePolicy)
@@ -214,14 +215,14 @@ class HudPanel(QFrame):
         layout=QVBoxLayout(self);layout.setContentsMargins(0,0,0,0);layout.setSpacing(0)
         header=QWidget();header.setObjectName('hudHeader');row=QHBoxLayout(header);row.setContentsMargins(10,4,7,4)
         self.heading=QLabel(title);self.heading.setObjectName('hudHeading');row.addWidget(self.heading,1)
-        self.collapse=QPushButton('收起');self.collapse.setObjectName('hudCollapse');self.collapse.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.collapse=QPushButton(tr('收起'));self.collapse.setObjectName('hudCollapse');self.collapse.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self.collapse.clicked.connect(self.toggle);row.addWidget(self.collapse);layout.addWidget(header)
         self.body=QWidget();self.content=QVBoxLayout(self.body);self.content.setContentsMargins(10,8,10,8);self.content.setSpacing(6);layout.addWidget(self.body,1)
         self.header_height=32
 
     def toggle(self):
         self.collapsed=not self.collapsed;self.body.setVisible(not self.collapsed)
-        self.collapse.setText('展开' if self.collapsed else '收起');self.collapsed_changed.emit()
+        self.collapse.setText(tr('展开') if self.collapsed else tr('收起'));self.collapsed_changed.emit()
 
     def place(self,x,y,w,h):
         self.setGeometry(int(x),int(y),int(w),self.header_height if self.collapsed else int(h))
@@ -263,7 +264,7 @@ class JointReadout(QWidget):
         self._font_8=QFont(ui_font(),8);self._font_9=QFont(ui_font(),9);self._font_12=QFont(ui_font(),12)
         # Recent momentum magnitudes, one sample per HUD refresh, for the traces.
         self._traces=(deque(maxlen=120),deque(maxlen=120))
-        self.setToolTip('关节条：手动操控时左右拖动以调整关节角，按住 Alt 微调；鼠标悬停时画面标出对应关节。路线运行、规划、保持与支撑交接期间不可拖动。\n两端方框：显示锁紧状态；夹紧、承载确认与松开期间显示阶段、锁紧扭矩与行程进度。点击活动端方框，将其锁紧于所在锚点并交接支撑。\n第二排为本段运动：各关节已转过的角度（刻线为规划值），左侧为七轴转角合计，右侧为机械臂扫掠距离，斜线后为规划值。\n上排角动量为机械臂绕支撑锚点的角动量，线动量为机械臂质心动量，均为世界系下的模；斜线前为当前值，斜线后为本段峰值；其下为累计交换量，分本段与复位以来两项；右侧曲线为近十秒的模。所在物体承受等量反向的动量。\n最下排为各电机当前输出扭矩，条长为其占扭矩上限的比例。')
+        self.setToolTip(tr('关节条：手动操控时左右拖动以调整关节角，按住 Alt 微调；鼠标悬停时画面标出对应关节。路线运行、规划、保持与支撑交接期间不可拖动。\n两端方框：显示锁紧状态；夹紧、承载确认与松开期间显示阶段、锁紧扭矩与行程进度。点击活动端方框，将其锁紧于所在锚点并交接支撑。\n第二排为本段运动：各关节已转过的角度（刻线为规划值），左侧为七轴转角合计，右侧为机械臂扫掠距离，斜线后为规划值。\n上排角动量为机械臂绕支撑锚点的角动量，线动量为机械臂质心动量，均为世界系下的模；斜线前为当前值，斜线后为本段峰值；其下为累计交换量，分本段与复位以来两项；右侧曲线为近十秒的模。所在物体承受等量反向的动量。\n最下排为各电机当前输出扭矩，条长为其占扭矩上限的比例。'))
 
     def _repaint(self):
         if self._gpu_active:self.workbench.canvas.update()
@@ -291,13 +292,13 @@ class JointReadout(QWidget):
         """
         c=self.workbench.controller;lock=c.backend.clamps[end];axis=c.config.anchor_axes[end]
         span=abs(float(axis['clamp_deg'])-float(axis['release_deg']));share=float(np.clip(np.rad2deg(lock['travel_rad'])/span,0,1)) if span else 0.
-        busy={'clamping':'夹紧中','releasing':'松开中','failed':'夹紧失败','stopped':'锁紧中止'}.get(lock['state'])
-        if busy is None and c.transfer==end and c.transfer_stage=='confirming':busy='承载确认'
-        if busy:return busy,f"{lock['torque_nm']:.1f} N·m",share
+        busy={'clamping':N_('夹紧中'),'releasing':N_('松开中'),'failed':N_('夹紧失败'),'stopped':N_('锁紧中止')}.get(lock['state'])
+        if busy is None and c.transfer==end and c.transfer_stage=='confirming':busy=N_('承载确认')
+        if busy:return tr(busy),f"{lock['torque_nm']:.1f} N·m",share
         if c.attached[end]:
             anchor=c.anchor_ids[end]
-            return '已锚定',c.scene.anchor(anchor).name if anchor is not None else '待确认',None
-        return '未锚定','握牌' if c.prop_held==end else '自由',None
+            return tr('已锚定'),c.scene.anchor(anchor).name if anchor is not None else tr('待确认'),None
+        return tr('未锚定'),tr('握牌') if c.prop_held==end else tr('自由'),None
 
     def mousePressEvent(self,event):
         end=self.end_at(event.position())
@@ -353,18 +354,20 @@ class JointReadout(QWidget):
         # what the body it stands on has to take up, with the opposite sign.
         motion=c.motion;width=self.width()
         angular=f'{np.linalg.norm(motion.angular):.2f}/{motion.peak_angular:.2f}';linear=f'{np.linalg.norm(motion.linear):.2f}/{motion.peak_linear:.2f}'
-        columns=((.024,.12,'支撑端',c.support),(.15,.12,'活动端',c.free_end),(.28,.20,'观察距离',f'{w.view.camera.distance:.2f} m'),
-                 (.49,.26,'角动量 N·m·s',angular),(.76,.24,'线动量 kg·m/s',linear))
-        for x,span,label,value in columns:
-            p.drawText(QRectF(x*width,7,span*width,18),Qt.AlignmentFlag.AlignLeft,label)
-            p.setFont(self._font_12);p.setPen(QColor('#e8bc79' if '动量' in label else '#dfedf5'));p.drawText(QRectF(x*width,26,span*width,22),Qt.AlignmentFlag.AlignLeft,str(value))
+        columns=((.024,.12,tr('支撑端'),c.support,False),(.15,.12,tr('活动端'),c.free_end,False),(.28,.20,tr('观察距离'),f'{w.view.camera.distance:.2f} m',False),
+                 (.49,.26,tr('角动量 N·m·s'),angular,True),(.76,.24,tr('线动量 kg·m/s'),linear,True))
+        # A translated heading longer than its column is cut short rather than run into the next one.
+        translated=i18n.current()!=i18n.SOURCE
+        for x,span,label,value,momentum in columns:
+            p.drawText(QRectF(x*width,7,span*width,18),Qt.AlignmentFlag.AlignLeft,p.fontMetrics().elidedText(label,Qt.TextElideMode.ElideRight,int(span*width)-4) if translated else label)
+            p.setFont(self._font_12);p.setPen(QColor('#e8bc79' if momentum else '#dfedf5'));p.drawText(QRectF(x*width,26,span*width,22),Qt.AlignmentFlag.AlignLeft,str(value))
             p.setFont(self._font_9);p.setPen(QColor('#8fafc3'))
         # Momentum handed back and forth: over this move, and since the scene
         # was reset. Beside it, the last ten seconds of the magnitude.
         totals=((.49,.26,motion.angular_exchange,motion.total_angular_exchange,self._traces[0]),(.76,.24,motion.linear_exchange,motion.total_linear_exchange,self._traces[1]))
         p.setFont(self._font_8)
         for x,span,move,total,trace in totals:
-            p.setPen(QColor('#8fafc3'));p.drawText(QRectF(x*width,49,span*width,15),Qt.AlignmentFlag.AlignLeft,f'单步 {move:.2f} · 累计 {total:.1f}')
+            p.setPen(QColor('#8fafc3'));p.drawText(QRectF(x*width,49,span*width,15),Qt.AlignmentFlag.AlignLeft,tr('单步 {move:.2f} · 累计 {total:.1f}',move=move,total=total))
             left=x*width+p.fontMetrics().horizontalAdvance('0.00/0.00')*1.5+10;right=(x+span)*width-8
             draw_trace(p,trace,left,right,45,17,QColor(232,188,121,170))
         p.setFont(self._font_9);p.setPen(QColor('#8fafc3'))
@@ -379,10 +382,10 @@ class JointReadout(QWidget):
             if share is not None:
                 # The lock at work: how far its ring has turned towards clamped.
                 p.fillRect(QRectF(x+3,104,50,2),QColor(85,120,144,150));p.fillRect(QRectF(x+3,104,50*share,2),QColor('#e8bc79'))
-            p.setFont(self._font_9);p.setPen(color);p.drawText(QRectF(x,57,56,16),Qt.AlignmentFlag.AlignCenter,f'{end} 端')
+            p.setFont(self._font_9);p.setPen(color);p.drawText(QRectF(x,57,56,16),Qt.AlignmentFlag.AlignCenter,tr('{end} 端',end=end))
             p.setFont(self._font_8);p.setPen(QColor('#cdeee3') if locked else QColor('#7894a5'))
             if share is not None:p.setPen(QColor('#e8bc79'))
-            p.drawText(QRectF(x,73,56,15),Qt.AlignmentFlag.AlignCenter,state)
+            p.drawText(QRectF(x-2,73,60,15),Qt.AlignmentFlag.AlignCenter,state)
             p.setPen(QColor('#e8bc79') if share is not None else QColor('#90afbf'));text=p.fontMetrics().elidedText(anchor,Qt.TextElideMode.ElideRight,50)
             p.drawText(QRectF(x+3,88,50,15),Qt.AlignmentFlag.AlignCenter,text)
         p.setFont(self._font_8)
@@ -416,7 +419,7 @@ class JointReadout(QWidget):
         total=float(turned.sum())
         rotation=f'{total:.0f}°' if expected is None else f'{total:.0f}/{float(expected.sum()):.0f}°'
         sweep=f'{motion.sweep:.2f}m' if planned is None else f"{motion.sweep:.2f}/{planned['sweep_m']:.2f}m"
-        for x,label,value in ((8,'转角',rotation),(self.width()-64,'扫掠',sweep)):
+        for x,label,value in ((8,tr('转角'),rotation),(self.width()-64,tr('扫掠'),sweep)):
             p.setPen(QColor('#8fafc3'));p.drawText(QRectF(x,113,56,15),Qt.AlignmentFlag.AlignCenter,label)
             p.setPen(QColor('#e8bc79'));p.drawText(QRectF(x-4,128,64,16),Qt.AlignmentFlag.AlignCenter,value)
         # What each motor is putting out right now, against its torque limit.
@@ -427,7 +430,7 @@ class JointReadout(QWidget):
             p.setPen(QPen(QColor(85,120,144,120),3));p.drawLine(int(start),153,int(start+length),153)
             p.setPen(QPen(colour,3));p.drawLine(int(start),153,int(start+length*share),153)
             p.setPen(colour if abs(torque[i])>=.05 else QColor('#688596'));p.drawText(QRectF(rect.x(),159,rect.width(),17),Qt.AlignmentFlag.AlignCenter,f'{torque[i]:+.1f}')
-        for x,label,value in ((8,'扭矩 N·m',f'限 {limit:.0f}'),(self.width()-64,'最大',f'{np.abs(torque).max():.1f}')):
+        for x,label,value in ((8,tr('扭矩 N·m'),tr('限 {limit:.0f}',limit=limit)),(self.width()-64,tr('最大'),f'{np.abs(torque).max():.1f}')):
             p.setPen(QColor('#8fafc3'));p.drawText(QRectF(x-4,145,64,15),Qt.AlignmentFlag.AlignCenter,label)
             p.setPen(QColor('#9fd3a6'));p.drawText(QRectF(x-4,160,64,16),Qt.AlignmentFlag.AlignCenter,value)
         p.restore()
@@ -464,10 +467,10 @@ class HostReadout(QWidget):
         self._circles=tuple(np.outer(np.cos(t),np.eye(3)[(a+1)%3])+np.outer(np.sin(t),np.eye(3)[(a+2)%3]) for a in range(3))
         # Recent angular and linear speed, and the highest of each since the scene was reset.
         self._traces=(deque(maxlen=120),deque(maxlen=120));self._peaks=[0.,0.]
-        self.setToolTip('所在物体相对初始状态的变化。\n'
+        self.setToolTip(tr('所在物体相对初始状态的变化。\n'
                         '左上 转角：按总览当前视角绘制，虚线为初始方向，实线为当前方向；转到球面即为右上角标出的量程。\n'
                         '右上 位移：球心为初始位置，圆点为当前位置，细线为走过的轨迹，点线是它在 XY 平面上的落点。\n'
-                        '下排 角速度、速度：斜线前为当前值，斜线后为复位以来的峰值，下方为最近一段的曲线和 X、Y、Z 分量；暂停时曲线停住。')
+                        '下排 角速度、速度：斜线前为当前值，斜线后为复位以来的峰值，下方为最近一段的曲线和 X、Y、Z 分量；暂停时曲线停住。'))
 
     def _ensure_fonts(self):
         if self._fonts is None:
@@ -524,7 +527,7 @@ class HostReadout(QWidget):
         camera=w.view._camera_projection()[0][:3,:3] if w.view.ready else np.eye(3)
         cam2=camera[:,:2]
         small,value,large,title=self._ensure_fonts()
-        p.setFont(title);p.setPen(QColor('#b5d2e2'));p.drawText(QRectF(10,3,self.width()-20,18),Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter,'所在物体偏移')
+        p.setFont(title);p.setPen(QColor('#b5d2e2'));p.drawText(QRectF(10,3,self.width()-20,18),Qt.AlignmentFlag.AlignLeft|Qt.AlignmentFlag.AlignVCenter,tr('所在物体偏移'))
         half=self.width()/2;radius=self.RADIUS
         def figure(column,top,colour,text):
             p.setFont(value);p.setPen(QColor(colour));p.drawText(QRectF(column*half,top,half,14),Qt.AlignmentFlag.AlignCenter,text)
@@ -556,7 +559,7 @@ class HostReadout(QWidget):
             start=QPointF(*centre)
             p.setPen(QPen(QColor(226,236,242,120),1,Qt.PenStyle.DashLine));p.drawLine(start,QPointF(*was_pts[axis]))
             p.setPen(QPen(QColor(colour),2));p.drawLine(start,QPointF(*now_pts[axis]))
-        name(0,self.GLOBES-radius-1,'转角');scale(0,self.GLOBES-radius-1,f'{90/gain:g}°');figure(0,below+3,self.TURN,f'{angle:.2f}°');parts(0,below+16,[f'{part:+.2f}' for part in turned])
+        name(0,self.GLOBES-radius-1,tr('转角'));scale(0,self.GLOBES-radius-1,f'{90/gain:g}°');figure(0,below+3,self.TURN,f'{angle:.2f}°');parts(0,below+16,[f'{part:+.2f}' for part in turned])
         # Offset: the dot inside a sphere whose radius is the full scale.
         trail_arr=np.asarray(self._trail) if self._trail else None
         far=max(float(np.linalg.norm(pose[:3,3])),float(np.linalg.norm(trail_arr,axis=1).max()) if trail_arr is not None else 0.)*1000
@@ -565,10 +568,10 @@ class HostReadout(QWidget):
             pts=centre+(trail_arr @ cam2)*(1000/span*radius)
             p.setPen(QPen(QColor(131,211,233,120),1));p.drawPolyline([QPointF(pt[0],pt[1]) for pt in pts.tolist()])
         self._vector(p,centre,cam2,moved/span,self.SHIFT)
-        name(1,self.GLOBES-radius-1,'位移');scale(1,self.GLOBES-radius-1,f'{span:g} mm');figure(1,below+3,self.SHIFT,f'{np.linalg.norm(moved):.1f} mm');parts(1,below+16,[f'{part:+.1f}' for part in moved])
+        name(1,self.GLOBES-radius-1,tr('位移'));scale(1,self.GLOBES-radius-1,f'{span:g} mm');figure(1,below+3,self.SHIFT,f'{np.linalg.norm(moved):.1f} mm');parts(1,below+16,[f'{part:+.1f}' for part in moved])
         # The two rates.
         p.setPen(QPen(QColor(125,176,202,45),1));p.drawLine(QPointF(8,self.RATES-4),QPointF(self.width()-8,self.RATES-4))
-        rate(0,'角速度 °/s',self.TURN,float(np.linalg.norm(spin)),3,spin);rate(1,'速度 mm/s',self.SHIFT,float(np.linalg.norm(speed)),2,speed)
+        rate(0,tr('角速度 °/s'),self.TURN,float(np.linalg.norm(spin)),3,spin);rate(1,tr('速度 mm/s'),self.SHIFT,float(np.linalg.norm(speed)),2,speed)
 
 
 class HistoryBar(QWidget):
@@ -584,7 +587,7 @@ class HistoryBar(QWidget):
     def __init__(self,w,parent):
         super().__init__(parent);self.workbench=w;self._hover=False;self._drag=False;self._gpu_active=False;self._font=None
         self.setCursor(Qt.CursorShape.PointingHandCursor);self.hide()
-        self.setToolTip('拖动、滚轮或左右方向键：查看过去 900 秒仿真时间内任一时刻的画面和全部状态，每 0.1 秒一个时刻。\n按住 ← / → 快退 / 快进，按得越久越快。\n右侧播放键：从所看时刻按快放倍率回放到当前。最右的键：直接回到当前。\n只是查看：继续、步进或停止都从当前状态接着走。总览里的黄线是活动端走过的轨迹。')
+        self.setToolTip(tr('拖动、滚轮或左右方向键：查看过去 900 秒仿真时间内任一时刻的画面和全部状态，每 0.1 秒一个时刻。\n按住 ← / → 快退 / 快进，按得越久越快。\n右侧播放键：从所看时刻按快放倍率回放到当前。最右的键：直接回到当前。\n只是查看：继续、步进或停止都从当前状态接着走。总览里的黄线是活动端走过的轨迹。'))
 
     def _repaint(self):
         if self._gpu_active:self.workbench.canvas.update()
@@ -651,7 +654,7 @@ class HistoryBar(QWidget):
         if self._font is None:
             font=QFont(ui_font());font.setPixelSize(11);self._font=font
         p.setFont(self._font);p.setPen(QColor('#ecd9b4' if reviewing else '#93adbd'))
-        text=f'{float(w.controller.physics.data.time)-w._present["time"]:+.1f} s' if reviewing else '当前'
+        text=f'{float(w.controller.physics.data.time)-w._present["time"]:+.1f} s' if reviewing else tr('当前')
         p.drawText(QRectF(last+8,0,self.LABEL,self.height()),Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter,text)
 
 
@@ -664,44 +667,46 @@ class HudDeck(QWidget):
         w.description.setParent(self.top);w.description.hide()
         w.scene_combo.setToolTip(w.description.text())
         self.version=QLabel(f'WORMLAB {__version__}   /   ORBITAL ROBOTICS');self.version.setObjectName('subtitle');self.top.layout().itemAt(0).widget().layout().insertWidget(1,self.version)
+        # The language the window is shown in: the button names the other one, and switches to it at once.
+        self.language=QPushButton();self.language.setObjectName('hudCollapse');self.language.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self.language.clicked.connect(lambda:self.switch_language());self.top.layout().itemAt(0).widget().layout().insertWidget(2,self.language);self.show_language()
         # One row, grouped left to right: which scene, run it, how it is shown, how fast.
         def divider():
             line=QFrame();line.setFixedSize(1,20);line.setStyleSheet('background:rgba(125,176,202,70);border:0;');return line
         row=QHBoxLayout();row.setSpacing(8);w.scene_combo.setMinimumWidth(180);row.addWidget(w.scene_combo,1)
-        w.start_button.setText('运行路线 / Enter');w.start_button.setToolTip('Enter：运行所选场景的路线；单步完成后按下则自当前步继续连续运行。输入框获得焦点时，Enter 用于确认输入。')
-        w.step_button.setText('单步 / ⇧Enter');w.stop_button.setText('停止 / Esc')
+        w.start_button.setText(tr('运行路线 / Enter'));w.start_button.setToolTip(tr('Enter：运行所选场景的路线；单步完成后按下则自当前步继续连续运行。输入框获得焦点时，Enter 用于确认输入。'))
+        w.step_button.setText(tr('单步 / ⇧Enter'));w.stop_button.setText(tr('停止 / Esc'))
         for button in (w.start_button,w.step_button,w.pause_button,w.stop_button):row.addWidget(button)
         row.addWidget(divider())
-        w.loop_box.setText('循环路线');w.follow_box.setText('镜头跟随')
+        w.loop_box.setText(tr('循环路线'));w.follow_box.setText(tr('镜头跟随'))
         for box in (w.loop_box,w.follow_box):row.addWidget(box)
         row.addWidget(divider())
         w.speed.setFixedWidth(118);row.addWidget(w.speed)
         presets=QHBoxLayout();presets.setSpacing(4)
         for rate in w.PLAYBACK_PRESETS:
-            preset=QPushButton(f'{rate}×');preset.setObjectName('hudRailButton');preset.setFixedWidth(40);preset.setToolTip(f'快放 {rate} 倍')
+            preset=QPushButton(f'{rate}×');preset.setObjectName('hudRailButton');preset.setFixedWidth(40);preset.setToolTip(tr('快放 {rate} 倍',rate=rate))
             preset.clicked.connect(lambda checked=False,rate=rate:w.speed.setValue(rate));presets.addWidget(preset)
         row.addLayout(presets)
         self.top.content.addLayout(row)
-        self.left=HudPanel('操控 / FLIGHT CONTROL',self);self.left.content.setContentsMargins(0,0,0,0)
+        self.left=HudPanel(tr('操控 / FLIGHT CONTROL'),self);self.left.content.setContentsMargins(0,0,0,0)
         # The rail on the left chooses the page; the panel's heading names it.
         w.tabs.tabBar().hide();w.tabs.setMinimumWidth(0);w.tabs.setMaximumWidth(16777215);self.left.content.addWidget(w.tabs)
-        self.telemetry=HudPanel('导航 / DOCKING STATUS',self)
+        self.telemetry=HudPanel(tr('导航 / DOCKING STATUS'),self)
         for item in (w.metrics,w.status,w.planning_metrics):self.telemetry.content.addWidget(item)
-        self.overview=HudPanel('锚点概览 / OVERVIEW',self)
-        self.anchor_table=AnchorTable();self.anchor_table.setColumnCount(3);self.anchor_table.setHeaderLabels(['锚点','距离 / mm','状态'])
+        self.overview=HudPanel(tr('锚点概览 / OVERVIEW'),self)
+        self.anchor_table=AnchorTable();self.anchor_table.setColumnCount(3);self.anchor_table.setHeaderLabels([tr('锚点'),tr('距离 / mm'),tr('状态')])
         self.anchor_table.setRootIsDecorated(False);self.anchor_table.setIndentation(0);self.anchor_table.setUniformRowHeights(True)
         header=self.anchor_table.header();header.setStretchLastSection(False)
         header.setSectionResizeMode(0,QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(1,QHeaderView.ResizeMode.Fixed);self.anchor_table.setColumnWidth(1,76)
-        header.setSectionResizeMode(2,QHeaderView.ResizeMode.Fixed);self.anchor_table.setColumnWidth(2,68)
+        header.setSectionResizeMode(1,QHeaderView.ResizeMode.Fixed);header.setSectionResizeMode(2,QHeaderView.ResizeMode.Fixed);self.fit_anchor_columns()
         self.anchor_table._on_dirty=self.canvas.update
         self.anchor_table.itemClicked.connect(lambda item,col:w.select_anchor(item.data(0,Qt.ItemDataRole.UserRole)))
         self.overview.content.addWidget(self.anchor_table)
-        self.eye_panel=HudPanel('末端图像 / END CAMERA',self)
+        self.eye_panel=HudPanel(tr('末端图像 / END CAMERA'),self)
         w.eye_title.setStyleSheet('font-size:12px;color:#9fbccd;');w.eye_title.setWordWrap(True);self.eye_panel.content.addWidget(w.eye_title)
         w.eye.setMinimumSize(1,1);w.eye.setMaximumHeight(16777215)
         self.eye_panel.content.addWidget(w.eye,1)
-        self.log_panel=HudPanel('事件 / EVENT LOG',self);w.logs.setMaximumHeight(16777215);self.log_panel.content.addWidget(w.logs)
+        self.log_panel=HudPanel(tr('事件 / EVENT LOG'),self);w.logs.setMaximumHeight(16777215);self.log_panel.content.addWidget(w.logs)
         self.gauges=JointReadout(w,self);self.host=HostReadout(w,self);self.history=HistoryBar(w,self)
         self.footer=w.footer;self.footer.setParent(self);self.footer.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.footer.setStyleSheet('color:#8da9bb;font-size:12px;background:transparent;')
@@ -709,7 +714,7 @@ class HudDeck(QWidget):
         for overlay in (self.gauges,self.host,self.history,self.footer,w.metrics,w.dock_label,self.anchor_table,w.eye):
             if hasattr(overlay,'_gpu_active'):overlay._gpu_active=True
         self.canvas.hud_painter=self.paint_gpu_overlays
-        self.hint=QLabel('右键旋转 · 滚轮缩放并保留跟随   /   F9 底部仪表 · F10 收起界面 · F11 全屏',self);self.hint.setStyleSheet('color:rgba(177,206,221,180);font-size:12px;');self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter);self.hint.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.hint=QLabel(tr('右键旋转 · 滚轮缩放并保留跟随   /   F9 底部仪表 · F10 收起界面 · {fullscreen} 全屏',fullscreen='F11'),self);self.hint.setStyleSheet('color:rgba(177,206,221,180);font-size:12px;');self.hint.setAlignment(Qt.AlignmentFlag.AlignCenter);self.hint.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         # What was asked for and turned down is said here, over the view, whichever page is open.
         self.notice=QLabel('',self);self.notice.setObjectName('hudNotice');self.notice.setWordWrap(True);self.notice.setAlignment(Qt.AlignmentFlag.AlignCenter);self.notice.setTextFormat(Qt.TextFormat.PlainText)
         self.notice.setStyleSheet('background:rgba(74,40,8,238);color:#ffe3b3;border:1px solid #f0a23c;border-radius:4px;padding:9px 16px;font-size:13px;');self.notice.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents);self.notice.hide()
@@ -719,7 +724,7 @@ class HudDeck(QWidget):
         # One button to a page. The rail lists them in the order they are used in; rail_buttons keeps them by page number.
         self.rail_buttons=[None]*len(self.PAGES)
         for page in self.RAIL:
-            label,_,tip=self.PAGES[page];button=QPushButton(label);button.setObjectName('hudRailButton');button.setCheckable(True);button.setMinimumHeight(32);button.setToolTip(tip)
+            label,_,tip=self.PAGES[page];button=QPushButton(tr(label));button.setObjectName('hudRailButton');button.setCheckable(True);button.setMinimumHeight(32);button.setToolTip(tr(tip))
             button.clicked.connect(lambda checked=False,n=page:self.select_tab(n));self.rail.content.addWidget(button);self.rail_buttons[page]=button
         w.tabs.currentChanged.connect(self.tab_changed);self.tab_changed(w.tabs.currentIndex())
         w.tabs.widget(w.CONTROL_PAGE).verticalScrollBar().valueChanged.connect(self.canvas.update)
@@ -734,30 +739,62 @@ class HudDeck(QWidget):
         for shortcut in self._shortcuts[1:]:shortcut.activated.connect(self.toggle_fullscreen)
         self._readouts_shortcut=QShortcut(QKeySequence('F9'),w);self._readouts_shortcut.activated.connect(self.toggle_readouts)
         fullscreen=' / '.join(key.toString(QKeySequence.SequenceFormat.NativeText) for key in keys.values())
-        self.hint.setText(f'右键旋转 · 滚轮缩放并保留跟随   /   F9 底部仪表 · F10 收起界面 · {fullscreen} 全屏')
+        self.hint.setText(tr('右键旋转 · 滚轮缩放并保留跟随   /   F9 底部仪表 · F10 收起界面 · {fullscreen} 全屏',fullscreen=fullscreen))
         self.canvas.lower()
 
     def notify(self,text,seconds=9.):
         """Say something over the view for a while: why a request was turned down, or what was done in its place."""
-        self.notice.setText(text);self.layout_hud();self.notice.show();self.notice.raise_();self._notice_timer.start(int(seconds*1000))
+        self.notice.setText(tr(text));self.layout_hud();self.notice.show();self.notice.raise_();self._notice_timer.start(int(seconds*1000))
+
+    def fit_anchor_columns(self):
+        """Widen the distance and status columns to what they say in the language in use, never narrower than in Chinese."""
+        font=QFont(ui_font());font.setPixelSize(12);fm=QFontMetrics(font)
+        statuses=[tr('{occupied} 支撑',occupied='A'),tr('未标定'),tr('目标'),tr('可用')]
+        self.anchor_table.setColumnWidth(1,max(76,fm.horizontalAdvance(tr('距离 / mm'))+16))
+        self.anchor_table.setColumnWidth(2,max(68,max(fm.horizontalAdvance(text) for text in statuses)+16))
+
+    def show_language(self):
+        other='en' if i18n.current()==i18n.SOURCE else i18n.SOURCE
+        self.language.setText(i18n.LANGUAGES[other]);self.language.setToolTip(tr('切换界面语言（中文 / English）：立即生效，并保存为本机设置'))
+
+    def switch_language(self,language=None):
+        """Show the window in the other language, or the one given, at once; and keep the choice on this machine.
+
+        Only what is shown changes: what is recorded, logged or written stays in Chinese.
+        """
+        w=self.workbench;before=i18n.current()
+        after=i18n.use(language or ('en' if before==i18n.SOURCE else i18n.SOURCE))
+        if w.local is not None:
+            w.local.language=None if after==i18n.SOURCE else after;w.local.save()
+        if after==before:return
+        i18n.retranslate(w,before,after)
+        w.show_log();self.tab_changed(w.tabs.currentIndex());self.show_language();self.fit_anchor_columns()
+        # Lists and notes the window writes only when what they show changes are written again in the new language.
+        w.sync_lists();w.fill_robots();w.sync_environment_controls();w.refresh_tools();w.show_state();w.show_benchmark()
+        if getattr(w,'_eval_wait',None) is None:w.show_evaluation()
+        if w.episode is not None:w.refresh_review()
+        for box in (w.loop_box,w.follow_box):box.setMinimumWidth(box.fontMetrics().horizontalAdvance(box.text())+34)
+        # The panels size to their new texts before they are placed.
+        QCoreApplication.sendPostedEvents(None,QEvent.Type.LayoutRequest)
+        w.refresh();self.layout_hud();QTimer.singleShot(0,self.layout_hud)
 
     def select_tab(self,index):
         if self.left.collapsed:self.left.toggle()
         self.left.show();self.workbench.tabs.setCurrentIndex(index)
 
     #: The pages of the left panel by number: the rail's label, the panel's heading, and what the page is for.
-    PAGES=(('环境','环境 / ENVIRONMENT','在轨环境、关节速度、表面尺寸、光照与启动设置'),('姿态','姿态 / POSTURE','关节姿态的选取权重与基座回正'),
-           ('操控','操控 / FLIGHT CONTROL','活动端目标设定、路径规划、对接与支撑交接'),('锚点','锚点与路线 / ROUTE','锚点增删、行走路线编排与场景保存'),
-           ('录制','录制与回看 / RECORD','片段录制、回看与标注'),('任务','任务与作业部 / TASKS','任务执行、技能卡、文本指令、作业部换装与故障注入'),
-           ('策略','策略 / POLICY','由已训练策略操控机器人，支持人工接管与同步录制'),('标定','标定 / CALIBRATION','在带误差实验台上实测登记锚点并生成标定场景'),
-           ('资源','机器人与场景 / LIBRARY','机器人型号选择、场景库与模型导入'),('数据','示范与数据集 / DATA','自动示范、片段库管理、数据集划分与导出'),
-           ('评测','评测 / EVALUATION','评测基准、策略评测与已训练模型列表'),('状态','实时状态 / STATE','控制后端、操控来源、当前观测与请求记录'))
+    PAGES=((N_('环境'),N_('环境 / ENVIRONMENT'),N_('在轨环境、关节速度、表面尺寸、光照与启动设置')),(N_('姿态'),N_('姿态 / POSTURE'),N_('关节姿态的选取权重与基座回正')),
+           (N_('操控'),N_('操控 / FLIGHT CONTROL'),N_('活动端目标设定、路径规划、对接与支撑交接')),(N_('锚点'),N_('锚点与路线 / ROUTE'),N_('锚点增删、行走路线编排与场景保存')),
+           (N_('录制'),N_('录制与回看 / RECORD'),N_('片段录制、回看与标注')),(N_('任务'),N_('任务与作业部 / TASKS'),N_('任务执行、技能卡、文本指令、作业部换装与故障注入')),
+           (N_('策略'),N_('策略 / POLICY'),N_('由已训练策略操控机器人，支持人工接管与同步录制')),(N_('标定'),N_('标定 / CALIBRATION'),N_('在带误差实验台上实测登记锚点并生成标定场景')),
+           (N_('资源'),N_('机器人与场景 / LIBRARY'),N_('机器人型号选择、场景库与模型导入')),(N_('数据'),N_('示范与数据集 / DATA'),N_('自动示范、片段库管理、数据集划分与导出')),
+           (N_('评测'),N_('评测 / EVALUATION'),N_('评测基准、策略评测与已训练模型列表')),(N_('状态'),N_('实时状态 / STATE'),N_('控制后端、操控来源、当前观测与请求记录')))
     #: The order of the rail: which robot and which scene first, then the settings, driving by hand, by task and by policy, then what is recorded,
     #: what is made of the recordings, how well it all does, and what is going on inside.
     RAIL=(8,0,1,2,3,5,6,7,4,9,10,11)
 
     def tab_changed(self,index):
-        self.left.heading.setText(self.PAGES[index][1])
+        self.left.heading.setText(tr(self.PAGES[index][1]))
         for i,button in enumerate(self.rail_buttons):button.setChecked(i==index)
         self.canvas.update()
 
@@ -812,7 +849,9 @@ class HudDeck(QWidget):
         readouts=self.hud_visible and self.readouts_visible;self.gauges.setVisible(readouts);self.host.setVisible(floating and readouts)
         if beside:self.host.setGeometry(gauge_x+gauge_width+10,height-bottom-HostReadout.HEIGHT,HostReadout.WIDTH,HostReadout.HEIGHT)
         else:self.host.setGeometry(gauge_x+gauge_width-HostReadout.WIDTH,gauge_y-above,HostReadout.WIDTH,HostReadout.HEIGHT)
-        self.hint.setGeometry(gauge_x,gauge_y-above-31 if self.readouts_visible else height-bottom-25,gauge_width,25)
+        # The hint is centred over the gauges, as wide as it needs within the room between the side panels.
+        hint_width=min(max(gauge_width,self.hint.sizeHint().width()),width-right-14-12-(left_x+left+12));hint_x=max(left_x+left+12,min(gauge_x+(gauge_width-hint_width)//2,width-right-26-hint_width))
+        self.hint.setGeometry(hint_x,gauge_y-above-31 if self.readouts_visible else height-bottom-25,hint_width,25)
         between=left_x+left+12;room=max(0,width-right-14-12-between);strip=min(HistoryBar.WIDTH,room)
         self.history.setGeometry(between+(room-strip)//2,top,strip,HistoryBar.HEIGHT)
         wide=max(120,min(620,room));self.notice.setFixedWidth(wide);self.notice.setGeometry(between+(room-wide)//2,top+HistoryBar.HEIGHT+10,wide,self.notice.heightForWidth(wide))
@@ -865,7 +904,7 @@ class HudDeck(QWidget):
         for a in anchors:
             occupied=next((e for e in ('A','B') if c.attached[e] and c.anchor_ids[e]==a.id),None)
             dist=f'{np.linalg.norm(a.pose[:3,3]-tip)*1000:.0f}'
-            status=f'{occupied} 支撑' if occupied else '未标定' if not a.surveyed else '目标' if a.id==c.selected_anchor_id else '可用'
+            status=tr('{occupied} 支撑',occupied=occupied) if occupied else tr('未标定') if not a.surveyed else tr('目标') if a.id==c.selected_anchor_id else tr('可用')
             colour='#7ddbc5' if occupied else '#e0be85' if a.id==c.selected_anchor_id else '#829faf'
             rows.append((a.id,a.name,dist,status,colour,a.id==c.selected_anchor_id))
         rebuilt=self.anchor_table.sync_rows(rows)

@@ -24,6 +24,7 @@ from . import library
 from .backend import ReplayBackend
 from .config import ROOT
 from .controller import Controller
+from .i18n import N_,tr
 from .intent import Refused
 
 
@@ -53,23 +54,23 @@ class TimeControl:
 
     def build_review_controls(self,layout):
         """The controls for looking back over a recorded episode and saying something about it, added to the recording page."""
-        self.section(layout,"回看与标注")
-        row=QHBoxLayout();self.episode_button=self.button("打开片段…",self.choose_episode);row.addWidget(self.episode_button)
-        self.episode_close=self.button("结束回看",self.close_episode);row.addWidget(self.episode_close);layout.addLayout(row)
-        self.episode_info=QLabel("打开片段后，←/→ 逐样本移动，空格回放。");self.episode_info.setWordWrap(True);self.episode_info.setObjectName("subtitle");layout.addWidget(self.episode_info)
-        row=QHBoxLayout();self.mark_button=self.button("设为区间起点",self.mark_sample);row.addWidget(self.mark_button)
-        self.mark_takeover_button=self.button("标记为人工接管段",self.mark_takeover);row.addWidget(self.mark_takeover_button);layout.addLayout(row)
-        row=QHBoxLayout();self.segment_name=QLineEdit();self.segment_name.setPlaceholderText("分段名称，例如：接近");row.addWidget(self.segment_name,1)
-        self.segment_button=self.button("标记为分段",self.mark_segment);row.addWidget(self.segment_button);layout.addLayout(row)
-        row=QHBoxLayout();self.stages_button=self.button("按阶段自动分段",self.cut_by_stages);row.addWidget(self.stages_button)
-        self.unmark_button=self.button("清除全部区间标记",self.clear_marks);row.addWidget(self.unmark_button);layout.addLayout(row)
-        self.episode_tags=QLineEdit();self.episode_tags.setPlaceholderText("标签，逗号分隔");self.episode_tags.editingFinished.connect(self.tags_edited);layout.addWidget(self.episode_tags)
-        self.discard_box=QCheckBox("废弃该片段");self.discard_box.clicked.connect(self.discard_edited);layout.addWidget(self.discard_box)
-        self.discard_reason=QLineEdit();self.discard_reason.setPlaceholderText("废弃原因");self.discard_reason.editingFinished.connect(self.discard_edited);layout.addWidget(self.discard_reason)
+        self.section(layout,tr("回看与标注"))
+        row=QHBoxLayout();self.episode_button=self.button(tr("打开片段…"),self.choose_episode);row.addWidget(self.episode_button)
+        self.episode_close=self.button(tr("结束回看"),self.close_episode);row.addWidget(self.episode_close);layout.addLayout(row)
+        self.episode_info=QLabel(tr("打开片段后，←/→ 逐样本移动，空格回放。"));self.episode_info.setWordWrap(True);self.episode_info.setObjectName("subtitle");layout.addWidget(self.episode_info)
+        row=QHBoxLayout();self.mark_button=self.button(tr("设为区间起点"),self.mark_sample);row.addWidget(self.mark_button)
+        self.mark_takeover_button=self.button(tr("标记为人工接管段"),self.mark_takeover);row.addWidget(self.mark_takeover_button);layout.addLayout(row)
+        row=QHBoxLayout();self.segment_name=QLineEdit();self.segment_name.setPlaceholderText(tr("分段名称，例如：接近"));row.addWidget(self.segment_name,1)
+        self.segment_button=self.button(tr("标记为分段"),self.mark_segment);row.addWidget(self.segment_button);layout.addLayout(row)
+        row=QHBoxLayout();self.stages_button=self.button(tr("按阶段自动分段"),self.cut_by_stages);row.addWidget(self.stages_button)
+        self.unmark_button=self.button(tr("清除全部区间标记"),self.clear_marks);row.addWidget(self.unmark_button);layout.addLayout(row)
+        self.episode_tags=QLineEdit();self.episode_tags.setPlaceholderText(tr("标签，逗号分隔"));self.episode_tags.editingFinished.connect(self.tags_edited);layout.addWidget(self.episode_tags)
+        self.discard_box=QCheckBox(tr("废弃该片段"));self.discard_box.clicked.connect(self.discard_edited);layout.addWidget(self.discard_box)
+        self.discard_reason=QLineEdit();self.discard_reason.setPlaceholderText(tr("废弃原因"));self.discard_reason.editingFinished.connect(self.discard_edited);layout.addWidget(self.discard_reason)
         self.refresh_review()
 
     def choose_episode(self):
-        folder=ROOT/"outputs"/"episodes";path=QFileDialog.getExistingDirectory(self,"打开片段",str(folder if folder.is_dir() else ROOT/"outputs"))
+        folder=ROOT/"outputs"/"episodes";path=QFileDialog.getExistingDirectory(self,tr("打开片段"),str(folder if folder.is_dir() else ROOT/"outputs"))
         if path:
             try:self.open_episode(path)
             except Exception as exc:self.error(exc)
@@ -77,9 +78,9 @@ class TimeControl:
     def open_episode(self,path):
         """Open a recorded episode in place of the scene: its samples become the history, held at the first."""
         path=Path(path)
-        if not (path/"observations.jsonl").is_file() or not (path/"scene.json").is_file():raise Refused("所选目录不是片段：缺少 observations.jsonl 或 scene.json")
+        if not (path/"observations.jsonl").is_file() or not (path/"scene.json").is_file():raise Refused(N_("所选目录不是片段：缺少 observations.jsonl 或 scene.json"))
         backend=ReplayBackend.open(path)
-        if len(backend.rows)>self._history.maxlen:raise Refused(f"片段共 {len(backend.rows)} 个样本，超出单次可回看的上限 {self._history.maxlen} 个")
+        if len(backend.rows)>self._history.maxlen:raise Refused(N_("片段共 {rows} 个样本，超出单次可回看的上限 {maxlen} 个").format(rows=len(backend.rows),maxlen=self._history.maxlen))
         back=self.episode["back"] if self.episode else self.controller.scene.clone()
         self.leave_review();self._history.clear();self._held=False
         replacement=Controller(backend.physics.config,backend.scene,backend=backend);self.install(replacement)
@@ -104,12 +105,13 @@ class TimeControl:
         opened=self.episode is not None
         for widget in (self.episode_close,self.mark_button,self.mark_takeover_button,self.segment_button,self.segment_name,self.stages_button,self.unmark_button,self.episode_tags,self.discard_box,self.discard_reason):widget.setEnabled(opened)
         if not opened:
-            self.episode_info.setText("打开片段后，←/→ 逐样本移动，空格回放。");return
+            self.episode_info.setText(tr("打开片段后，←/→ 逐样本移动，空格回放。"));return
         said=self.episode["said"];shown=self.shown_instant
         inside=lambda first,last:first<=shown<=last
-        here=[item["label"] for item in said["segments"] if inside(item["from"],item["to"])]+(["接管"] if any(inside(*pair) for pair in said["takeover"]) else [])
-        self.episode_info.setText(f"{self.episode['path'].name} · 样本 {shown} / {self.episode['samples']-1} · 起点 {self.episode['mark']}"+(f" · 此处：{'、'.join(here)}" if here else "")
-                                  +f"\n接管段 {len(said['takeover'])} 段 · 分段 {len(said['segments'])} 段"+(" · 已废弃" if said["discarded"] else ""))
+        here=[item["label"] for item in said["segments"] if inside(item["from"],item["to"])]+([tr("接管")] if any(inside(*pair) for pair in said["takeover"]) else [])
+        at=dict(name=self.episode['path'].name,shown=shown,last=self.episode['samples']-1,mark=self.episode['mark'],here=tr("、").join(here),takeover=len(said['takeover']),segments=len(said['segments']))
+        self.episode_info.setText((tr("{name} · 样本 {shown} / {last} · 起点 {mark} · 此处：{here}",**at) if here else tr("{name} · 样本 {shown} / {last} · 起点 {mark}",**at))+"\n"
+                                  +(tr("接管段 {takeover} 段 · 分段 {segments} 段 · 已废弃",**at) if said["discarded"] else tr("接管段 {takeover} 段 · 分段 {segments} 段",**at)))
 
     def _say(self,**what):
         """Write something about the open episode beside it."""

@@ -6,6 +6,7 @@ import json
 import time
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 
 OUTPUT = ROOT / "outputs/scene_refinements"
 
@@ -160,8 +161,8 @@ def verify_ui():
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else "Verify rectangular surfaces and docking")
-    parser.add_argument('--ui-only', action='store_true', help="仅运行 UI 交互验证")
-    parser.add_argument('--scene', action='append', help="指定测试场景名称")
+    parser.add_argument('--ui-only', action='store_true', help=tr("仅运行 UI 交互验证"))
+    parser.add_argument('--scene', action='append', help=tr("指定测试场景名称"))
     args = parser.parse_args(argv)
     report = verify_ui() if args.ui_only else verify_physics(None if args.scene is None else [ROOT/'scenes'/name for name in args.scene])
     print(json.dumps({key:value for key,value in report.items() if key!='scenes'}, ensure_ascii=False), flush=True)

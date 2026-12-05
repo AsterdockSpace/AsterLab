@@ -11,6 +11,7 @@ from pathlib import Path
 
 from wormlab.cli import ROOT
 from wormlab.cli._ops.build_tech_figures import Canvas
+from wormlab.i18n import tr
 
 INK = "#141413"
 MUTE = "#5C5B56"
@@ -241,8 +242,8 @@ FIGURES = {
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 AsterWorm 训练报告与发布报告矢量 SVG 图表")
-    parser.add_argument("names", nargs="*", help="指定图表名；缺省生成全部四幅")
+    parser = argparse.ArgumentParser(description=tr("生成 AsterWorm 训练报告与发布报告矢量 SVG 图表"))
+    parser.add_argument("names", nargs="*", help=tr("指定图表名；缺省生成全部四幅"))
     args = parser.parse_args(argv)
     FOLDER.mkdir(parents=True, exist_ok=True)
     chosen = args.names or list(FIGURES)

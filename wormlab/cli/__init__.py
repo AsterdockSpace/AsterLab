@@ -10,7 +10,7 @@
 
 2. **各领域模块 ``wormlab/cli/<domain>.py`` 统一接口契约**：
    - ``DOMAIN: str``：领域标识（如 ``"asset"``，须属于 :data:`DOMAINS`）。
-   - ``SUMMARY: str``：一句话中文领域简介（用于在根级 ``--help`` 中展示）。
+   - ``SUMMARY: str``：一句话中文领域简介（用于在根级 ``--help`` 中展示，显示时经 ``i18n.tr`` 翻译）。
    - ``build_parser(prog: str | None = None) -> argparse.ArgumentParser``：
      构建并返回该领域的参数解析器（``prog`` 默认为 ``f"python -m wormlab.cli {DOMAIN}"``）。
    - ``main(argv: list[str] | None = None) -> int``：
@@ -24,6 +24,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from ..i18n import N_
+
 # WormLab 运动学与姿态求解均为小规模矩阵，默认限制 OpenBLAS 单线程避免多进程自旋争用。
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
@@ -32,11 +34,11 @@ _VENV_ROOT_ENV = "WORMLAB_VENV_ROOT"
 _TRAIN_REEXEC_ENV = "WORMLAB_CLI_TRAIN_REEXEC"
 
 DOMAINS: dict[str, str] = {
-    "asset": "航天器与机械臂资产构建、STEP 导入、跨表面锚点排布与巡检",
-    "data": "自动示范录制、片段库索引校验、数据集划分与 LeRobot 导出",
-    "train": "ACT / Diffusion 策略模型训练、检查点校验与策略推理服务",
-    "eval": "策略与专项技能评测、规划耗时基准与整星多任务基准",
-    "ops": "无头任务执行、实验台标定、分级回归验收、文档配图与发布打包",
+    "asset": N_("航天器与机械臂资产构建、STEP 导入、跨表面锚点排布与巡检"),
+    "data": N_("自动示范录制、片段库索引校验、数据集划分与 LeRobot 导出"),
+    "train": N_("ACT / Diffusion 策略模型训练、检查点校验与策略推理服务"),
+    "eval": N_("策略与专项技能评测、规划耗时基准与整星多任务基准"),
+    "ops": N_("无头任务执行、实验台标定、分级回归验收、文档配图与发布打包"),
 }
 
 __all__ = [

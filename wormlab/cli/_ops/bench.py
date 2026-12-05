@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import sys
 import time
+from wormlab.i18n import tr
 
 
 def main(args) -> int:
@@ -17,7 +18,7 @@ def main(args) -> int:
         desk = BenchDesk(args.base, args.seed, args.robot, beam=not args.no_beam)
         server = serve(desk, args.host, args.port)
     except Refused as refused:
-        print(f"错误：{refused}", file=sys.stderr)
+        print(tr("错误：{refused}", refused=tr(refused)), file=sys.stderr)
         return 2
     print(f"实验台标定服务（{desk.bench['world'].id}，{desk.told['robot']}）在 {server.address} 提供服务，Ctrl+C 结束", flush=True)
     try:

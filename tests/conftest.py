@@ -5,9 +5,13 @@ Three things are left out of the repository: the second-generation robots and th
 and research documents, and the training environment (``.venv-train``), which is installed
 separately. A test that needs one of them is skipped where it is absent and runs where it is present.
 """
+import os
 from pathlib import Path
 
 import pytest
+
+# The suite checks the program as it is shown by default: in Chinese, whatever language this machine has chosen.
+os.environ["WORMLAB_LANG"] = "zh"
 
 ROOT = Path(__file__).resolve().parents[1]
 

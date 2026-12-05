@@ -58,6 +58,8 @@ Requires Python 3.12 or newer. On Windows, double-click `SETUP.bat`, then `START
 ./start.sh
 ```
 
+The interface starts in Chinese. Switch to English with the button at the right end of the title bar, or start with `./start.sh --lang en` (or `WORMLAB_LANG=en`); the same flag works for `python -m wormlab.cli`.
+
 Run a task without a window:
 
 ```bash

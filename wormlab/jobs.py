@@ -34,6 +34,8 @@ class Job(QObject):
         if self.running:raise Refused("另一工具正在运行，请待其结束或先将其停止")
         if not (ROOT/"tools"/script).is_file():raise Refused("工具不存在："+script)
         process=QProcess(self);environment=QProcessEnvironment.systemEnvironment();environment.insert("PYTHONUNBUFFERED","1");environment.insert("PYTHONIOENCODING","utf-8")
+        # Tools speak Chinese to the window, which reads their output and translates what it shows.
+        environment.insert("WORMLAB_LANG","zh")
         process.setProcessEnvironment(environment);process.setWorkingDirectory(str(ROOT));process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
         process.readyReadStandardOutput.connect(self._read);process.finished.connect(self._finished);process.errorOccurred.connect(self._failed)
         self.process=process;self.key=key;self.lines=[];self._rest=""

@@ -1,4 +1,4 @@
-"""Verify that HUD text follows its content without clipping or empty rows."""
+"""Verify that HUD text follows its content without clipping or empty rows, in Chinese and in English."""
 from __future__ import annotations
 
 import argparse
@@ -72,11 +72,57 @@ def verify(window, output):
             assert states[0]['heights'][key] < states[3]['heights'][key], (width, key, states)
             assert states[0]['heights'][key] == states[-1]['heights'][key], (width, key, states)
         results.append(dict(width=width, height=height, states=states))
+    english = verify_english(window, output)
     report = dict(success=True, layouts=results, placeholders=True, text_fully_visible=True,
-                  content_expands_and_shrinks=True)
+                  content_expands_and_shrinks=True, english_fits=english)
     (output / 'verification.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     window.refresh()
     return report
+
+
+def clipped(page):
+    """The texts on a page that do not fit their widgets: buttons, check boxes and labels that do not wrap, each narrower than it asks to be."""
+    from PySide6.QtWidgets import QCheckBox, QLabel, QPushButton
+
+    found = []
+    for widget in page.findChildren(QPushButton) + page.findChildren(QCheckBox) + page.findChildren(QLabel):
+        if not widget.isVisible() or not widget.text() or isinstance(widget, QLabel) and (widget.wordWrap() or not widget.width()):
+            continue
+        if widget.sizeHint().width() > widget.width() + 1:
+            found.append((type(widget).__name__, widget.text(), widget.width(), widget.sizeHint().width()))
+    return found
+
+
+def verify_english(window, output):
+    """The same window switched to English: no page wider than the panel, no button, box or label cut short."""
+    from PySide6.QtWidgets import QApplication
+
+    from wormlab import i18n
+
+    app = QApplication.instance()
+    before = i18n.current()
+    window.hud.switch_language("en")
+    try:
+        found = {}
+        for width, height in ((1100, 720), (1600, 900)):
+            window.resize(width, height)
+            app.processEvents()
+            for page in range(window.tabs.count()):
+                window.hud.select_tab(page)
+                window.refresh()
+                app.processEvents()
+                scroll = window.tabs.widget(page)
+                assert scroll.widget().minimumSizeHint().width() <= scroll.viewport().width(), ("en", width, page, scroll.widget().minimumSizeHint().width(), scroll.viewport().width())
+                cut = clipped(scroll.widget()) + clipped(window.hud.top)
+                if cut:
+                    found[f"{width}x{height}/{page}"] = cut
+                window.grab().save(str(output / f"en_{width}x{height}_page{page:02d}.png"))
+        assert not found, found
+        return True
+    finally:
+        window.hud.switch_language(before)
+        window.tabs.setCurrentIndex(window.CONTROL_PAGE)
+        app.processEvents()
 
 
 def main(argv: list[str] | None = None) -> int:

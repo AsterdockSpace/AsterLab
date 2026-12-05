@@ -13,6 +13,7 @@ from PySide6.QtCore import QEvent,Qt
 from PySide6.QtWidgets import QApplication,QCheckBox,QComboBox,QDoubleSpinBox,QLineEdit,QPlainTextEdit
 
 from .gamepad import Gamepad,describe
+from .i18n import N_,tr
 from .intent import EndPose,JointTarget,Refused
 
 
@@ -25,15 +26,15 @@ class HandInput:
         # What the hand asks for and has not been submitted yet, who asked, and when the last one went in.
         # The target itself is the controller's: it is written there, where the request is taken up, and only read here.
         self._live_pending=None;self._live_source="panel";self._last_live=0
-        # The gamepad, once it has been asked for.
-        self.gamepad=None
+        # The gamepad, once it has been asked for, and whether it answered when it was last read.
+        self.gamepad=None;self._pad_connected=False
 
     def build_device_controls(self,layout):
         """The switches for the docking assist and the gamepad, added to the manual-control panel."""
-        self.assist_box=QCheckBox("对接辅助（接近锚点时向对接轴收敛）");self.assist_box.toggled.connect(self.set_assist);layout.addWidget(self.assist_box)
-        self.assist_box.setToolTip("活动端进入锚点上方区域后，下压动作先将目标引导至对接轴并校正姿态，再沿轴下行；接近锚点时自动减速。\n仅修正手动给定的目标，安全检查不变。末端相机画面显示对准偏差。")
-        self.gamepad_box=QCheckBox("启用手柄");self.gamepad_box.toggled.connect(self.set_gamepad);layout.addWidget(self.gamepad_box)
-        self.gamepad_box.setToolTip("手柄指令经与键盘、鼠标相同的入口提交并接受安全检查。长按 Back 为急停，该键位固定，不可改键。")
+        self.assist_box=QCheckBox(tr("对接辅助（接近锚点时向对接轴收敛）"));self.assist_box.toggled.connect(self.set_assist);layout.addWidget(self.assist_box)
+        self.assist_box.setToolTip(tr("活动端进入锚点上方区域后，下压动作先将目标引导至对接轴并校正姿态，再沿轴下行；接近锚点时自动减速。\n仅修正手动给定的目标，安全检查不变。末端相机画面显示对准偏差。"))
+        self.gamepad_box=QCheckBox(tr("启用手柄"));self.gamepad_box.toggled.connect(self.set_gamepad);layout.addWidget(self.gamepad_box)
+        self.gamepad_box.setToolTip(tr("手柄指令经与键盘、鼠标相同的入口提交并接受安全检查。长按 Back 为急停，该键位固定，不可改键。"))
 
     def set_assist(self,on):
         if self.controller.assist_on!=bool(on):self.controller.set_assist(on)
@@ -42,11 +43,10 @@ class HandInput:
     def set_gamepad(self,on):
         """Find the pad when it is asked for; say so if there is no way to read one."""
         if not on:
-            self.gamepad_box.setText("启用手柄");return
+            self._pad_connected=False;self.gamepad_box.setText(tr("启用手柄"));return
         try:
             if self.gamepad is None:self.gamepad=Gamepad()
-            if not self.gamepad.open():raise Refused("本机未安装可用的手柄读取库")
-            self.gamepad_box.setToolTip(describe(self.gamepad.table))
+            if not self.gamepad.open():raise Refused(N_("本机未安装可用的手柄读取库"))
         except Exception as exc:
             self.gamepad_box.blockSignals(True);self.gamepad_box.setChecked(False);self.gamepad_box.blockSignals(False);self.error(exc)
 
@@ -60,13 +60,23 @@ class HandInput:
             if state is not None and not state.pressed("back") and not (taking and str(self.controller.intent_source or "").startswith("policy:") or self.controller.takeover):state=type(state)()
             done=pad.feed(self.controller,state,now,dt)
         else:done=pad.poll(self.controller,now,dt)
-        self.gamepad_box.setText("启用手柄"+(f"（{'末端' if pad.frame=='end' else '场景'}坐标 · {pad.speed_m_s*1000:.0f} mm/s）" if done["connected"] else "（未连接）"))
+        self._pad_connected=done["connected"];drive=self.pad_drive()
+        self.gamepad_box.setText(tr("启用手柄（{drive}）",drive=drive) if drive else tr("启用手柄（未连接）"))
+        # Once the pad is listened to, the switch's tip is its table, in the language shown now.
+        tip=tr(describe(pad.table))
+        if self.gamepad_box.toolTip()!=tip:self.gamepad_box.setToolTip(tip)
         if done["stopped"]:self.stop_all();return
         if self.assist_box.isChecked()!=self.controller.assist_on:self.assist_box.setChecked(self.controller.assist_on)
         if done["submitted"]:
             if self.object_mode.currentIndex()!=0:self.object_mode.setCurrentIndex(0)
             self._live_pending=None;self._plan=None;self._token+=1
             self.show_pose(self.controller.target);self.canvas.update();self.refresh()
+
+    def pad_drive(self):
+        """How the pad drives the end, as the window says it: in which frame and how fast; None when no pad answered when it was last read."""
+        pad=self.gamepad
+        if pad is None or not self._pad_connected:return None
+        return tr("末端坐标 · {speed:.0f} mm/s",speed=pad.speed_m_s*1000) if pad.frame=="end" else tr("场景坐标 · {speed:.0f} mm/s",speed=pad.speed_m_s*1000)
 
     def alignment_mark(self):
         """What the end-camera view shows of the docking assist: where the anchor's seat lies in the picture and how far off its line the end is."""
@@ -76,7 +86,7 @@ class HandInput:
         seat=world[:3,:3].T @ (np.asarray(error["seat"])-world[:3,3])
         pixel=None if seat[2]<=1e-3 else (float(.5+focal*seat[0]/seat[2]/camera["width"]),float(.5+focal*seat[1]/seat[2]/camera["height"]))
         if pixel is not None and not (0<=pixel[0]<=1 and 0<=pixel[1]<=1):pixel=None
-        return {"pixel":pixel,"on_line":error["on_line"],"text":f"{error['anchor']} · 偏 {error['across_m']*1000:.1f} mm · 距 {error['height_m']*1000:.0f} mm · 角 {error['angle_deg']:.1f}°"}
+        return {"pixel":pixel,"on_line":error["on_line"],"text":tr("{anchor} · 偏 {across:.1f} mm · 距 {height:.0f} mm · 角 {angle:.1f}°",anchor=error['anchor'],across=error['across_m']*1000,height=error['height_m']*1000,angle=error['angle_deg'])}
 
     @property
     def hands_off(self):

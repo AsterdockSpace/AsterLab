@@ -9,6 +9,7 @@ from PySide6.QtCore import QPoint
 from PySide6.QtOpenGLWidgets import QOpenGLWidget
 from PySide6.QtWidgets import QSizePolicy,QWidget
 
+from .i18n import tr
 from .rendering import EYE_WIDTH,EYE_HEIGHT
 from .surfaces import resolved_obstacles,surface_layout
 
@@ -275,7 +276,7 @@ class SceneCanvas(QOpenGLWidget):
             painter.setPen(QPen(QColor("#f4c65a" if selected else "#5edbb2" if a.id in occupied else "#7fb4d1"),2))
             painter.setBrush(QColor(12,25,33,180))
             painter.drawEllipse(QPointF(*pixel),9 if selected else 6,9 if selected else 6)
-            painter.drawText(QPointF(pixel[0]+11,pixel[1]-9),a.name+(" · 支撑" if a.id in occupied else ""))
+            painter.drawText(QPointF(pixel[0]+11,pixel[1]-9),tr("{name} · 支撑",name=a.name) if a.id in occupied else a.name)
             self._paint_facing(painter,a.pose,painter.pen().color(),.07)
         pose=self.pose();origin=self.project(pose[:3,3])
         if origin is not None:
@@ -293,7 +294,7 @@ class SceneCanvas(QOpenGLWidget):
             self._paint_facing(painter,pose,QColor("#ffe0a0"),.10)
             if self.manipulation=="rotate" or self.rotation_keys:self._paint_turns(painter,pose[:3,3],colors,axes)
             if not getattr(self,'hud_mode',False):
-                hint="左键拖动坐标轴 / 中心点 · 右键转视角 · 滚轮缩放"
+                hint=tr("左键拖动坐标轴 / 中心点 · 右键转视角 · 滚轮缩放")
                 painter.setPen(Qt.PenStyle.NoPen);painter.setBrush(QColor(8,14,18,180))
                 painter.drawRoundedRect(QRectF(7,5,min(self.width()-14,painter.fontMetrics().horizontalAdvance(hint)+18),27),4,4)
                 painter.setPen(QColor("#e5edf1"));painter.drawText(14,24,hint)

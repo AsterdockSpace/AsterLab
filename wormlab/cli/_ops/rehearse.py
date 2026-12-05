@@ -11,6 +11,7 @@ import time
 from urllib.parse import unquote
 
 from wormlab.cli._service import Handler as Answering, Service
+from wormlab.i18n import tr
 
 
 def serve(rehearsal, host="127.0.0.1", port=0):
@@ -106,7 +107,7 @@ def main(args) -> int:
     from wormlab.tasks import Task, decompose, load_task
 
     if args.link not in PRESETS:
-        print(f"错误：没有链路预设 {args.link}（可选：{'、'.join(PRESETS)}）", file=sys.stderr)
+        print(tr("错误：没有链路预设 {link}（可选：{presets}）", link=args.link, presets='、'.join(PRESETS)), file=sys.stderr)
         return 2
     config = resolve_robot_config(args.robot)
     scene = catalog.stand_if_needed(load_scene(args.scene if Path(args.scene).is_absolute() else ROOT / args.scene, config=config), config)

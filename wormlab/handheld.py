@@ -31,9 +31,13 @@ PACES = (.25, .5, 1., 1.5, 2.)
 FRAMES = {"scene": "场景坐标", "end": "末端坐标", "view": "视角坐标"}
 
 
+#: A motion in words, by whether it is reversed and whether it moves (rather than turns); each whole, so that it can be shown in another language.
+MOTION_TEXTS = {(False, True): "平移 {axis}", (False, False): "转动 {axis}", (True, True): "反向 平移 {axis}", (True, False): "反向 转动 {axis}"}
+
+
 def motion_text(motion):
     """A motion in words, for whoever shows a table."""
-    return ("反向 " if motion.startswith("-") else "") + ("平移 " if "move" in motion else "转动 ") + motion[-1].upper()
+    return MOTION_TEXTS[(motion.startswith("-"), "move" in motion)].format(axis=motion[-1].upper())
 
 
 def check_numbers(table, keys, what):

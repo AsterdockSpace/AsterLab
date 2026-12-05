@@ -11,7 +11,6 @@ without ad-hoc scratch scripts.
 """
 
 import argparse
-import ast
 import json
 import os
 from pathlib import Path
@@ -20,6 +19,7 @@ import subprocess
 import sys
 
 from wormlab.cli import ROOT
+from wormlab.i18n import tr
 MANIFEST = ROOT / "tools" / "manifest.json"
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
@@ -66,28 +66,18 @@ def validate_manifest() -> dict:
 
 
 def extract_ui_strings() -> dict:
-    """Extract non-docstring Chinese literals across Workbench UI modules."""
-    targets = sorted((ROOT / "wormlab").glob("workbench*.py")) + [ROOT / "wormlab" / "hud.py"]
-    summary = {}
-    total = 0
-    for path in targets:
-        if not path.is_file():
-            continue
-        tree = ast.parse(path.read_text(encoding="utf-8"))
-        docs = set()
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef)) and node.body:
-                first = node.body[0]
-                if isinstance(first, ast.Expr) and isinstance(getattr(first, "value", None), ast.Constant):
-                    docs.add(id(first.value))
-        items = sorted(
-            (node.lineno, node.value)
-            for node in ast.walk(tree)
-            if isinstance(node, ast.Constant) and isinstance(node.value, str) and CJK.search(node.value) and id(node) not in docs
-        )
-        summary[path.relative_to(ROOT).as_posix()] = len(items)
-        total += len(items)
-    return {"files": summary, "total_strings": total}
+    """Chinese texts across the window's modules, and how many are routed through ``i18n.tr`` and have an English entry."""
+    from wormlab.cli._ops import i18n_coverage
+
+    tier = i18n_coverage.survey("en", {2})["tiers"][2]
+    totals = tier["totals"]
+    return {
+        "files": {path: counts["texts"] for path, counts in tier["files"].items()},
+        "total_strings": totals["texts"],
+        "routed": totals["routed"],
+        "translated": totals["translated"],
+        "remaining": totals["remaining"],
+    }
 
 
 def run_scopes(scopes: list[str], *, dry_run: bool = False) -> int:
@@ -154,12 +144,12 @@ def print_catalog(category: str | None = None) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--list", action="store_true", help="按分类列出全部工具资产与检查范围")
-    parser.add_argument("--category", help="配合 --list 仅显示指定分类")
-    parser.add_argument("--validate-manifest", action="store_true", help="校验 tools/ 下全部脚本与 manifest.json 一一对应")
-    parser.add_argument("--copy-audit", action="store_true", help="审计界面中文字符串分布并校验核心文档 HTML 同步")
-    parser.add_argument("--scope", help="按 AGENTS.md 执行指定范围的检查（逗号分隔，如 anchors,docs）")
-    parser.add_argument("--dry-run", action="store_true", help="配合 --scope 仅打印待执行命令")
+    parser.add_argument("--list", action="store_true", help=tr("按分类列出全部工具资产与检查范围"))
+    parser.add_argument("--category", help=tr("配合 --list 仅显示指定分类"))
+    parser.add_argument("--validate-manifest", action="store_true", help=tr("校验 tools/ 下全部脚本与 manifest.json 一一对应"))
+    parser.add_argument("--copy-audit", action="store_true", help=tr("审计界面中文字符串分布并校验核心文档 HTML 同步"))
+    parser.add_argument("--scope", help=tr("按 AGENTS.md 执行指定范围的检查（逗号分隔，如 anchors,docs）"))
+    parser.add_argument("--dry-run", action="store_true", help=tr("配合 --scope 仅打印待执行命令"))
     args = parser.parse_args(argv)
 
     if args.validate_manifest:

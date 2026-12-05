@@ -7,6 +7,7 @@ import argparse
 from wormlab.cli import ROOT
 
 from .build_strategy_figures import HAIR, INK, MUTED, PAPER, SAGE, STONE, TINT, Plate
+from wormlab.i18n import tr
 
 OUT = ROOT / "docs" / "images" / "开源仿真实测"
 
@@ -128,8 +129,8 @@ PLATES = {"landscape": landscape, "layers": layers}
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="生成 docs/images/开源仿真实测/ 下的矢量 SVG 配图")
-    parser.add_argument("names", nargs="*", help="指定图名；缺省生成全部")
+    parser = argparse.ArgumentParser(description=tr("生成 docs/images/开源仿真实测/ 下的矢量 SVG 配图"))
+    parser.add_argument("names", nargs="*", help=tr("指定图名；缺省生成全部"))
     args = parser.parse_args(argv)
     for name in args.names or PLATES:
         if name not in PLATES:
